@@ -130,8 +130,9 @@ function synthetic_commutation_trace(card::StudyFacet)
     timestep_resolution = AIMORA.Nonlinear.PowerSemiconductorTimestepResolution[]
     signatures = AIMORA.Nonlinear.PowerSemiconductorResultSignature[]
     episodes = Tuple{Float64,Int,AIMORA.Nonlinear.PowerSemiconductorRecoveryEpisode}[]
+    component_work = AIMORA.Nonlinear.PowerSemiconductorComponentWork[]
     for sample in 1:SAMPLE_COUNT
-        accepted = AIMORA.NonlinearNodal.advance_nonlinear_step_with_semiconductor_recovery_episodes!(
+        accepted = AIMORA.NonlinearNodal.advance_nonlinear_step_with_semiconductor_component_work!(
             nonlinear_system,
             time_s[sample],
             timestep_s,
@@ -141,6 +142,7 @@ function synthetic_commutation_trace(card::StudyFacet)
         append!(event_margins, accepted.event_margins)
         append!(timestep_resolution, accepted.timestep_resolution)
         append!(signatures, accepted.signatures)
+        append!(component_work, accepted.component_work)
         append_recovery_episodes!(episodes, time_s[sample], accepted.recovery_episodes)
         result.accepted || error(
             "private nonlinear commutation solve failed at sample $sample: $(result.failure)",
@@ -169,6 +171,7 @@ function synthetic_commutation_trace(card::StudyFacet)
         timestep_resolution,
         signatures,
         episodes,
+        component_work,
     )
 end
 
@@ -210,6 +213,7 @@ function gated_commutation_replay(card::StudyFacet; record_events::Bool=false)
     timestep_resolution = devices.PowerSemiconductorTimestepResolution[]
     signatures = devices.PowerSemiconductorResultSignature[]
     episodes = Tuple{Float64,Int,devices.PowerSemiconductorRecoveryEpisode}[]
+    component_work = devices.PowerSemiconductorComponentWork[]
     function accepted_row(sample)
         t = sample * dt
         if sample == 640
@@ -217,12 +221,13 @@ function gated_commutation_replay(card::StudyFacet; record_events::Bool=false)
                 earliest_transition_time_s=gate_on_s)
         end
         if record_events
-            accepted = nodal.advance_nonlinear_step_with_semiconductor_recovery_episodes!(network, t, dt)
+            accepted = nodal.advance_nonlinear_step_with_semiconductor_component_work!(network, t, dt)
             result = accepted.result
             append!(event_lookups, accepted.event_lookups)
             append!(event_margins, accepted.event_margins)
             append!(timestep_resolution, accepted.timestep_resolution)
             append!(signatures, accepted.signatures)
+            append!(component_work, accepted.component_work)
             append_recovery_episodes!(episodes, t, accepted.recovery_episodes)
         else
             result = nodal.advance_nonlinear_step!(network, t, dt)
@@ -276,12 +281,15 @@ function gated_commutation_replay(card::StudyFacet; record_events::Bool=false)
     first_replay_resolution = length(timestep_resolution) + 1
     first_replay_signature = length(signatures) + 1
     first_replay_episode = length(episodes) + 1
+    first_replay_work = length(component_work) + 1
     uninterrupted = map(accepted_row, 261:800)
     uninterrupted_lookups = copy(event_lookups)
     uninterrupted_margins = copy(event_margins)
     uninterrupted_resolution = copy(timestep_resolution)
     uninterrupted_signatures = copy(signatures)
     uninterrupted_episodes = copy(episodes)
+    uninterrupted_work = copy(component_work)
+    resize!(component_work, first_replay_work - 1)
     resize!(episodes, first_replay_episode - 1)
     resize!(signatures, first_replay_signature - 1)
     resize!(timestep_resolution, first_replay_resolution - 1)
@@ -300,6 +308,8 @@ function gated_commutation_replay(card::StudyFacet; record_events::Bool=false)
         error("gated commutation restart changed accepted result signatures")
     isequal(episodes, uninterrupted_episodes) ||
         error("gated commutation restart changed accepted recovery episodes")
+    isequal(component_work, uninterrupted_work) ||
+        error("gated commutation restart changed accepted component work")
     rows = vcat(before, uninterrupted)
     final = last(rows)
     rows[250].gate_on && !rows[251].gate_on && !rows[650].gate_on && rows[651].gate_on ||
@@ -326,7 +336,7 @@ function gated_commutation_replay(card::StudyFacet; record_events::Bool=false)
         all(t -> 200 <= t <= 600, row.diode_thermal), rows) ||
         error("gated commutation left the passive state domain")
     return rows, anchor, tail.last_cutoff_time_s,
-        devices.power_semiconductor_extended_result(igbt), event_lookups, event_margins, timestep_resolution, signatures, episodes
+        devices.power_semiconductor_extended_result(igbt), event_lookups, event_margins, timestep_resolution, signatures, episodes, component_work
 end
 
 function write_event_lookup_csv(path, traces)
@@ -410,6 +420,18 @@ function write_recovery_episode_csv(path, traces)
     return path
 end
 
+function write_component_work_csv(path, traces)
+    open(path, "w") do io
+        columns = fieldnames(AIMORA.Nonlinear.PowerSemiconductorComponentWork)
+        println(io, join((:trace, columns...), ','))
+        for (trace, rows) in traces, row in rows
+            values = map(column -> something(getfield(row, column), ""), columns)
+            println(io, join((trace, values...), ','))
+        end
+    end
+    return path
+end
+
 function main(args=ARGS)
     AIMORA.require_solver()
     length(args) <= 2 || throw(ArgumentError("usage: run.jl [output_directory [catalog_card]]"))
@@ -477,7 +499,7 @@ function main(args=ARGS)
         title="Electrothermal Accepted-State Evolution",
         y_label="temperature rise (mK) and energy (mJ)",
     )
-    coupled, anchor, cutoff_s, igbt, coupled_lookups, coupled_margins, coupled_resolution, coupled_signatures, coupled_episodes =
+    coupled, anchor, cutoff_s, igbt, coupled_lookups, coupled_margins, coupled_resolution, coupled_signatures, coupled_episodes, coupled_work =
         gated_commutation_replay(card; record_events=true)
     lookup_path = write_event_lookup_csv(
         joinpath(output_dir, "semiconductor_event_energy_lookups.csv"),
@@ -498,6 +520,10 @@ function main(args=ARGS)
     episode_path = write_recovery_episode_csv(
         joinpath(output_dir, "semiconductor_recovery_episodes_v1.csv"),
         ((:diode, trace.episodes), (:coupled, coupled_episodes)),
+    )
+    work_path = write_component_work_csv(
+        joinpath(output_dir, "semiconductor_component_work_v1.csv"),
+        ((:diode, trace.component_work), (:coupled, coupled_work)),
     )
     diode = AIMORA.Nonlinear.power_semiconductor_extended_result(trace.diode)
     diode_model = AIMORA.Nonlinear.power_semiconductor_public_provenance(diode.device_provenance)
@@ -548,6 +574,7 @@ function main(args=ARGS)
     println(resolution_path)
     println(signature_path)
     println(episode_path)
+    println(work_path)
     println(coupled_path)
     println("Restart matched ", length(coupled) - 260, " accepted rows at ", anchor.t,
         " s. Tail cutoff ", cutoff_s, " s. Maximum KCL residual ",
