@@ -1062,6 +1062,12 @@ state = "retained"
 reason = "Reproducible public commutation output with 1680 accepted device-result signature rows. The named catalog case verifies the versioned product and compares 1080 fresh-restart suffix digests."
 
 [[classification]]
+id = "semiconductor-commutation-recovery-episodes"
+path = "AIMORACases/examples/emt/extended_semiconductor_commutation/outputs/semiconductor_recovery_episodes_v1.csv"
+state = "retained"
+reason = "Reproducible public commutation output with 880 accepted observations of semiconductor recovery episodes. The named catalog case verifies the versioned report including onset, completion and duration."
+
+[[classification]]
 id = "generated-build-products"
 glob = "**/build/**"
 state = "external"
