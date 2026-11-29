@@ -57,7 +57,7 @@ This option supports independent type-0 statistical closes with no other users o
 
 ### Dependent statistical closes
 
-For uniform historical SANDNM closes with `ITEST=1`, columns 65–76 may name the ordered endpoint pair of an earlier type-0 STATISTICS closing switch. The child draws its own deviation in card order and adds its sampled offset to the parent’s requested closing time. Each switch still reaches the electrical solver on the fixed timestep grid. The scheduler rejects missing, reversed or ambiguous endpoint references and sampled dependent commands below the deck timestep. That last case reaches a separate fallback with extra RNG effects in the historical program.
+For uniform historical SANDNM closes with `ITEST=1`, columns 65–76 may name the ordered endpoint pair of an earlier type-0 STATISTICS closing switch. The child draws its own deviation in card order and adds its sampled offset to the parent’s requested closing time. Each switch still reaches the electrical solver on the fixed timestep grid. The scheduler rejects missing, reversed or ambiguous endpoint references. If a sampled dependent command is below one timestep, the historical mode records a zero closing command and resets that realization’s table position. A fresh first realization can detect that command at time zero. A restored realization first checks it at the first positive timestep. The waveform records the electrical result on the following row.
 
 ### Declared margin for a statistical opening
 
