@@ -61,7 +61,7 @@ For uniform historical SANDNM closes with `ITEST=1`, columns 65–76 may name th
 
 ### Shared statistical target
 
-In the same uniform historical mode, `TARGET` in columns 65–70 selects one independent statistical closing switch as the shared nominal clock. Independent switches use the shared clock in the nominal case and add their own spread in sampled realizations. A dependent close adds its local offset to its parent’s command in both cases and samples its own spread. Sampled switches consume the historical table in card order.
+In the same uniform historical mode, `TARGET` in columns 65–70 selects an independent statistical closing switch as the shared nominal clock. If more than one card marks a target, the last card supplies the clock. Independent switches use the shared clock in the nominal case and add their own spread in sampled realizations. A dependent close adds its local offset to its parent’s command in both cases and samples its own spread. Sampled switches consume the historical table in card order.
 
 ### Declared margin for a statistical opening
 
