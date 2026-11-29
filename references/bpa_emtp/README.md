@@ -75,6 +75,10 @@ The Julia ensemble uses the declared margin on every realization. Some compiled 
 
 The fixed output card selector `-2` requests peak current distributions for oriented branch and switch endpoint pairs with a current waveform output. The card’s base is in amperes and defaults to 1 A. The Julia report retains each realization’s signed peak in amperes and groups the magnitudes in per unit. A card with several pairs also reports the largest-magnitude peak across those pairs in each realization. Bins use the full-precision Julia samples. Samples near a bin edge can land on opposite sides in Julia and compiled BPA.
 
+### Statistical branch-voltage report
+
+The fixed output card selector `-1` requests peak voltage distributions for oriented endpoint pairs with a branch or switch voltage waveform output. Supply a positive voltage base. Report entries identify the endpoint pairs and retain signed samples in volts. A request for several pairs also reports the largest-magnitude peak across those pairs in each realization.
+
 ## Licensing and provenance
 
 The AIMORA-authored Julia wrapper, portability, build, test, and documentation files are distributed under the PolyForm Noncommercial License 1.0.0. Research, education, personal study, public-interest noncommercial use, and other purposes permitted by that licence are free; commercial use requires a separate written agreement with Ahmed Elkholy <ahmed_elkholy@f-eng.tanta.edu.eg>. Copies received under the earlier MIT licence retain those prior grants.
