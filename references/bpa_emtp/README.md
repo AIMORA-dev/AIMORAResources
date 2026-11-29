@@ -71,7 +71,7 @@ The historical table path also admits one independent, initially closed type-0 S
 
 The Julia ensemble uses the declared margin on every realization. Some compiled BPA runs restore the opening mean into the current threshold slot and skip reloading the declared margin when restart begins after step zero. As a result, a compiled restored run may stay closed even when the current satisfies the declared margin. Replay of an explicit Julia schedule preserves the requested clocks and uses the same declared margin.
 
-A fixed statistics output request can continue onto another card. Put the six-character ` CONT.` field in columns 75–80 on each card except the last. Continuations add output names in card order. The option and base come from the first card.
+A fixed statistics output request can continue onto another card. Put the six-character ` CONT.` field in columns 75–80 on each card except the last. Continuations add output names in card order. The option and base come from the first card. A blank or zero base selects one physical unit for the requested quantity, independently of other report requests. An explicit node-voltage request with no node names produces no distribution.
 
 In a fixed SYSTEMATIC report, a negative `AINCR` selects an adaptive histogram. Its magnitude gives the bin count, with fractional counts truncated. Each distribution uses its smallest positive peak magnitude as the base. Dividing the largest magnitude by that base and by the bin count minus one gives the per-unit bin width. A combined report uses bounds across all its constituent channels. Adaptive reports require at least two bins and a strictly positive minimum magnitude across the samples.
 
@@ -81,7 +81,7 @@ The fixed output card selector `-2` requests peak current distributions for orie
 
 ### Statistical branch-voltage report
 
-The fixed output card selector `-1` requests peak voltage distributions for oriented endpoint pairs with a branch or switch voltage waveform output. Supply a positive voltage base. Report entries identify the endpoint pairs and retain signed samples in volts. A request for several pairs also reports the largest-magnitude peak across those pairs in each realization.
+The fixed output card selector `-1` requests peak voltage distributions for oriented endpoint pairs with a branch or switch voltage waveform output. The voltage base defaults to 1 V. Report entries identify the endpoint pairs and retain signed samples in volts. A request for several pairs also reports the largest-magnitude peak across those pairs in each realization.
 
 ### Statistical branch power and energy
 
