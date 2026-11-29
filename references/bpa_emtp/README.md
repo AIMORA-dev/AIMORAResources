@@ -93,7 +93,7 @@ Julia reports identify these waveforms as power (W) and energy (J). The raw PL4 
 
 ### Reactance base for coupled R–L cards
 
-For direct coupled R–L card groups, the first phase row selects the reactance frequency from the active `$UNITS` directive or case defaults. A positive frequency interprets the entered values as reactance in ohms. Zero interprets them as inductance in millihenries. The same conversion applies to initial phasors and timestepping. A directive encountered later in the group applies to subsequent owners.
+For direct coupled R–L card groups, the first phase row selects the reactance frequency from the active `$UNITS` directive or case defaults. A positive frequency interprets the entered values as reactance in ohms. Zero interprets them as inductance in millihenries. The same conversion applies to initial phasors and timestepping. A directive encountered later in the group applies to subsequent owners. A coupled R–L COPY reuses the original group’s reactance base even when a different directive is active at the COPY card.
 
 ## Licensing and provenance
 
