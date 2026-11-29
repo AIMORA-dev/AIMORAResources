@@ -91,9 +91,11 @@ Fixed output selectors `-3` and `-4` request peak power and energy for oriented 
 
 Julia reports identify these waveforms as power (W) and energy (J). The raw PL4 layout uses the historical voltage and current storage slots for these quantities. For a typed read, use `AIMORA.ReportArtifacts.read_deck_binary_plot` with the generated `.channels.toml` companion alongside the PL4. The companion identifies each channel by ordinal, endpoints, quantity, and units and binds to the exact PL4 bytes. For independent schema verification, supply the originating bundle metadata. A bare historical file exposes raw storage slots. Trusted Julia checkpoints retain the original deck, which supplies the mode needed to migrate earlier waveform labels without changing stored values.
 
-### Reactance base for coupled R–L cards
+### Unit bases for coupled R–L and phase-π cards
 
 For direct coupled R–L card groups, the first phase row selects the reactance frequency from the active `$UNITS` directive or case defaults. A positive frequency interprets the entered values as reactance in ohms. Zero interprets them as inductance in millihenries. The same conversion applies to initial phasors and timestepping. A directive encountered later in the group applies to subsequent owners. A coupled R–L COPY reuses the original group’s reactance base even when a different directive is active at the COPY card.
+
+A fixed phase-π group takes both frequencies from its first phase row. With positive capacitance frequency, divide the entered shunt susceptance in microsiemens by angular frequency to obtain microfarads. With zero capacitance frequency, the card already gives microfarads. COPY reuses the original group’s converted series and shunt matrices.
 
 ## Licensing and provenance
 
