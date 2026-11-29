@@ -53,7 +53,7 @@ table = BPAEMTPReference.sandnm_uniform_table()
 result = AIMORA.EMTStudy.run_deck_emt_ensemble(deck; bpa_sandnm_table = table)
 ```
 
-This option supports independent type-0 statistical closes with `ITEST=1` and no other users of the random stream. Each energization discards the first draw in its switch-count stride. Supply the table only when generating a historical schedule. Ordinary operation and replay of an explicit schedule do not need the reference package or its data.
+This option supports independent type-0 statistical closes with no other users of the random stream. Each energization discards the first draw in its switch-count stride. With `ITEST=0`, the phase angle delays the requested close time and appears as `reference_angle_deg` in the schedule. Random phase consumes a table value before the switch draws. The `LINEAR BIAS USAGE` request selects a deterministic phase ramp and leaves the first switch draw unchanged. Direct-machine frequency selection is outside this compatibility path. Supply the table only when generating a historical schedule. Ordinary operation and replay of an explicit schedule do not need the reference package or its data.
 
 ## Licensing and provenance
 
