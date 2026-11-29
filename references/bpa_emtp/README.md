@@ -41,6 +41,20 @@ Equivalent shell commands are available through `make check`, `make build`, `mak
 
 This package is an oracle. `AIMORA.jl` must never call it from a production study, solver, timestep, or report path.
 
+### Historical STATISTICS table
+
+BPA fixed-card STATISTICS cases with negative `XMAXMX` can use the historical SANDNM table explicitly. The application reads the 100 default-real constants from the preserved `MAIN00.FOR` source and supplies the values to the Julia ensemble. The engine verifies their identity and performs the schedule and solve in Julia.
+
+```julia
+using AIMORA, BPAEMTPReference
+# Activate the intended AIMORA solver before preparing the case.
+deck = AIMORA.DeckParser.parse_deck_file("historical-statistics.deck")
+table = BPAEMTPReference.sandnm_uniform_table()
+result = AIMORA.EMTStudy.run_deck_emt_ensemble(deck; bpa_sandnm_table = table)
+```
+
+This option supports independent type-0 statistical closes with `ITEST=1` and no other users of the random stream. Each energization discards the first draw in its switch-count stride. Supply the table only when generating a historical schedule. Ordinary operation and replay of an explicit schedule do not need the reference package or its data.
+
 ## Licensing and provenance
 
 The AIMORA-authored Julia wrapper, portability, build, test, and documentation files are distributed under the PolyForm Noncommercial License 1.0.0. Research, education, personal study, public-interest noncommercial use, and other purposes permitted by that licence are free; commercial use requires a separate written agreement with Ahmed Elkholy <ahmed_elkholy@f-eng.tanta.edu.eg>. Copies received under the earlier MIT licence retain those prior grants.

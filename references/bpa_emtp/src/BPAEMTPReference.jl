@@ -7,6 +7,7 @@ export ReferenceRunResult,
        report_excerpt,
        report_status,
        run_deck,
+       sandnm_uniform_table,
        source_dir
 
 Base.@kwdef struct ReferenceRunResult
@@ -22,6 +23,17 @@ end
 package_root() = normpath(joinpath(@__DIR__, ".."))
 source_dir() = joinpath(package_root(), "src", "fortran")
 executable_path() = joinpath(package_root(), "build", "emtp")
+
+"""Read the historical SANDNM table as an explicit compatibility input."""
+function sandnm_uniform_table()
+    source = joinpath(source_dir(), "MAIN00.FOR")
+    isfile(source) || throw(ArgumentError("Missing historical SANDNM source data: $source"))
+    entries = collect(eachmatch(r"(?m)^      A\(\s*(\d+)\) =\s*(\.\d+)", read(source, String)))
+    [parse(Int, entry[1]) for entry in entries] == collect(1:100) ||
+        throw(ArgumentError("Expected the ordered 100-entry SANDNM table in $source"))
+    # The default-real Fortran literals are rounded before assignment to A.
+    return ntuple(i -> parse(Float32, entries[i][2]), 100)
+end
 
 function build_reference()
     script = joinpath(package_root(), "scripts", "build_fortran.sh")
