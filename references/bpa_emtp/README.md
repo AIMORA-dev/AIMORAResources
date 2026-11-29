@@ -71,9 +71,9 @@ The historical table path also admits one independent, initially closed type-0 S
 
 The Julia ensemble uses the declared margin on every realization. Some compiled BPA runs restore the opening mean into the current threshold slot and skip reloading the declared margin when restart begins after step zero. As a result, a compiled restored run may stay closed even when the current satisfies the declared margin. Replay of an explicit Julia schedule preserves the requested clocks and uses the same declared margin.
 
-### Statistical switch-current report
+### Statistical branch-current report
 
-The fixed output card selector `-2` requests peak current distributions for oriented switch endpoint pairs with a current waveform output. The card’s base is in amperes and defaults to 1 A. The Julia report retains each realization’s signed peak in amperes and groups the magnitudes in per unit. A card with several pairs also reports the largest-magnitude peak across those pairs in each realization. Bins use the full-precision Julia samples. Samples near a bin edge can land on opposite sides in Julia and compiled BPA.
+The fixed output card selector `-2` requests peak current distributions for oriented branch and switch endpoint pairs with a current waveform output. The card’s base is in amperes and defaults to 1 A. The Julia report retains each realization’s signed peak in amperes and groups the magnitudes in per unit. A card with several pairs also reports the largest-magnitude peak across those pairs in each realization. Bins use the full-precision Julia samples. Samples near a bin edge can land on opposite sides in Julia and compiled BPA.
 
 ## Licensing and provenance
 
