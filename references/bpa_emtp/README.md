@@ -59,6 +59,10 @@ This option supports independent type-0 statistical closes with no other users o
 
 For uniform historical SANDNM closes with `ITEST=1`, columns 65–76 may name the ordered endpoint pair of an earlier type-0 STATISTICS closing switch. The nominal case adds the child’s declared offset to the parent’s nominal command. In sampled realizations, the child draws its own deviation in card order and adds its sampled offset to the parent’s sampled command. Each switch still reaches the electrical solver on the fixed timestep grid. The scheduler rejects missing, reversed or ambiguous endpoint references. If a sampled dependent command is below one timestep, the historical mode records a zero closing command and resets that realization’s table position. A fresh first realization can detect that command at time zero. A restored realization first checks it at the first positive timestep. The waveform records the electrical result on the following row.
 
+### Shared statistical target
+
+In the same uniform historical mode, `TARGET` in columns 65–70 selects one independent statistical closing switch as the shared nominal clock. The nominal case uses this time for each statistical close. In sampled realizations, each switch adds its own deviation to the shared clock and consumes its own table value in card order. This path admits a single target and independent closes.
+
 ### Declared margin for a statistical opening
 
 The historical table path also admits one independent, initially closed type-0 STATISTICS switch with `ITEST=1`, opening selector `3333` and a positive current margin. The mean opening time and spread are in seconds. The current margin is in amperes and applies to the absolute signed branch current. The switch stays closed until the requested time is reached and the current crosses zero or lies strictly below the margin in magnitude.
