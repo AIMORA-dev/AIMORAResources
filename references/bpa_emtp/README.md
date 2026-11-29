@@ -73,6 +73,8 @@ The Julia ensemble uses the declared margin on every realization. Some compiled 
 
 A fixed statistics output request can continue onto another card. Put the six-character ` CONT.` field in columns 75–80 on each card except the last. Continuations add output names in card order. The option and base come from the first card.
 
+In a fixed SYSTEMATIC report, a negative `AINCR` selects an adaptive histogram. Its magnitude gives the bin count, with fractional counts truncated. Each distribution uses its smallest positive peak magnitude as the base. Dividing the largest magnitude by that base and by the bin count minus one gives the per-unit bin width. A combined report uses bounds across all its constituent channels. Adaptive reports require at least two bins and a strictly positive minimum magnitude across the samples.
+
 ### Statistical branch-current report
 
 The fixed output card selector `-2` requests peak current distributions for oriented branch and switch endpoint pairs with a current waveform output. The card’s base is in amperes and defaults to 1 A. The Julia report retains each realization’s signed peak in amperes and groups the magnitudes in per unit. A card with several pairs also reports the largest-magnitude peak across those pairs in each realization. Bins use the full-precision Julia samples. Samples near a bin edge can land on opposite sides in Julia and compiled BPA.
