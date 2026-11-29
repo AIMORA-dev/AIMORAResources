@@ -79,6 +79,12 @@ The fixed output card selector `-2` requests peak current distributions for orie
 
 The fixed output card selector `-1` requests peak voltage distributions for oriented endpoint pairs with a branch or switch voltage waveform output. Supply a positive voltage base. Report entries identify the endpoint pairs and retain signed samples in volts. A request for several pairs also reports the largest-magnitude peak across those pairs in each realization.
 
+### Statistical branch power and energy
+
+Fixed output selectors `-3` and `-4` request peak power and energy for oriented endpoint pairs with the corresponding waveform output. Use watts and joules for the respective bases. Ordinary branch power uses voltage drop times oriented current. Switch power uses sending-node voltage times oriented current and represents flow. The energy channel integrates the corresponding signed power.
+
+Julia reports identify these waveforms as power (W) and energy (J). The raw PL4 layout uses the historical voltage and current storage slots for these quantities. For a typed read, use `AIMORA.ReportArtifacts.read_deck_binary_plot` with the generated `.channels.toml` companion alongside the PL4. The companion identifies each channel by ordinal, endpoints, quantity, and units and binds to the exact PL4 bytes. For independent schema verification, supply the originating bundle metadata. A bare historical file exposes raw storage slots. Trusted Julia checkpoints retain the original deck, which supplies the mode needed to migrate earlier waveform labels without changing stored values.
+
 ## Licensing and provenance
 
 The AIMORA-authored Julia wrapper, portability, build, test, and documentation files are distributed under the PolyForm Noncommercial License 1.0.0. Research, education, personal study, public-interest noncommercial use, and other purposes permitted by that licence are free; commercial use requires a separate written agreement with Ahmed Elkholy <ahmed_elkholy@f-eng.tanta.edu.eg>. Copies received under the earlier MIT licence retain those prior grants.
