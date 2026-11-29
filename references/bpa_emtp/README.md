@@ -55,6 +55,12 @@ result = AIMORA.EMTStudy.run_deck_emt_ensemble(deck; bpa_sandnm_table = table)
 
 This option supports independent type-0 statistical closes with no other users of the random stream. Each energization discards the first draw in its switch-count stride. With `ITEST=0`, the phase angle delays the requested close time and appears as `reference_angle_deg` in the schedule. Random phase consumes a table value before the switch draws. The `LINEAR BIAS USAGE` request selects a deterministic phase ramp and leaves the first switch draw unchanged. Direct-machine frequency selection is outside this compatibility path. Supply the table only when generating a historical schedule. Ordinary operation and replay of an explicit schedule do not need the reference package or its data.
 
+### Declared margin for a statistical opening
+
+The historical table path also admits one independent, initially closed type-0 STATISTICS switch with `ITEST=1`, opening selector `3333` and a positive current margin. The mean opening time and spread are in seconds. The current margin is in amperes and applies to the absolute signed branch current. The switch stays closed until the requested time is reached and the current crosses zero or lies strictly below the margin in magnitude.
+
+The Julia ensemble uses the declared margin on every realization. Some compiled BPA runs restore the opening mean into the current threshold slot and skip reloading the declared margin when restart begins after step zero. As a result, a compiled restored run may stay closed even when the current satisfies the declared margin. Replay of an explicit Julia schedule preserves the requested clocks and uses the same declared margin.
+
 ## Licensing and provenance
 
 The AIMORA-authored Julia wrapper, portability, build, test, and documentation files are distributed under the PolyForm Noncommercial License 1.0.0. Research, education, personal study, public-interest noncommercial use, and other purposes permitted by that licence are free; commercial use requires a separate written agreement with Ahmed Elkholy <ahmed_elkholy@f-eng.tanta.edu.eg>. Copies received under the earlier MIT licence retain those prior grants.
