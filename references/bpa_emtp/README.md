@@ -97,6 +97,8 @@ For direct coupled R–L card groups, the first phase row selects the reactance 
 
 A fixed phase-π group takes both frequencies from its first phase row. With positive capacitance frequency, divide the entered shunt susceptance in microsiemens by angular frequency to obtain microfarads. With zero capacitance frequency, the card already gives microfarads. COPY reuses the original group’s converted series and shunt matrices.
 
+For complete fixed-card transposed distributed lines with modal R/L/C data, each numeric mode row uses the directive active at that row. A directive between rows can change the positive-sequence parameters while retaining the earlier zero-sequence parameters. The model stores the converted values in the first row’s common base, and COPY carries over the converted modes.
+
 ## Licensing and provenance
 
 The AIMORA-authored Julia wrapper, portability, build, test, and documentation files are distributed under the PolyForm Noncommercial License 1.0.0. Research, education, personal study, public-interest noncommercial use, and other purposes permitted by that licence are free; commercial use requires a separate written agreement with Ahmed Elkholy <ahmed_elkholy@f-eng.tanta.edu.eg>. Copies received under the earlier MIT licence retain those prior grants.
