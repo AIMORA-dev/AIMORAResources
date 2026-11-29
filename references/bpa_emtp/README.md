@@ -55,6 +55,10 @@ result = AIMORA.EMTStudy.run_deck_emt_ensemble(deck; bpa_sandnm_table = table)
 
 This option supports independent type-0 statistical closes with no other users of the random stream. Each energization discards the first draw in its switch-count stride. With `ITEST=0`, the phase angle delays the requested close time and appears as `reference_angle_deg` in the schedule. Random phase consumes a table value before the switch draws. The `LINEAR BIAS USAGE` request selects a deterministic phase ramp and leaves the first switch draw unchanged. Direct-machine frequency selection is outside this compatibility path. Supply the table only when generating a historical schedule. Ordinary operation and replay of an explicit schedule do not need the reference package or its data.
 
+### Dependent statistical closes
+
+For uniform historical SANDNM closes with `ITEST=1`, columns 65–76 may name the ordered endpoint pair of an earlier type-0 STATISTICS closing switch. The child draws its own deviation in card order and adds its sampled offset to the parent’s requested closing time. Each switch still reaches the electrical solver on the fixed timestep grid. The scheduler rejects missing, reversed or ambiguous endpoint references and sampled dependent commands below the deck timestep. That last case reaches a separate fallback with extra RNG effects in the historical program.
+
 ### Declared margin for a statistical opening
 
 The historical table path also admits one independent, initially closed type-0 STATISTICS switch with `ITEST=1`, opening selector `3333` and a positive current margin. The mean opening time and spread are in seconds. The current margin is in amperes and applies to the absolute signed branch current. The switch stays closed until the requested time is reached and the current crosses zero or lies strictly below the margin in magnitude.
