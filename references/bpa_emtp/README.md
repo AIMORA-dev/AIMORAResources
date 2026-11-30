@@ -99,6 +99,8 @@ A fixed phase-π group takes both frequencies from its first phase row. With pos
 
 For complete fixed-card transposed distributed lines with modal R/L/C data, each numeric mode row uses the directive active at that row. A directive between rows can change the positive-sequence parameters while retaining the earlier zero-sequence parameters. The model stores the converted values in the first row’s common base, and COPY carries over the converted modes.
 
+For a fixed single-phase distributed card with the ordinary loss selector, ILINE in columns 51–52 chooses the parameter form. Blank or zero supplies per-length R/L/C in the active units. A value of 1 supplies characteristic impedance and propagation speed, and 2 supplies impedance and one-way travel time in seconds. The latter two forms use those physical parameters directly.
+
 ## Licensing and provenance
 
 The AIMORA-authored Julia wrapper, portability, build, test, and documentation files are distributed under the PolyForm Noncommercial License 1.0.0. Research, education, personal study, public-interest noncommercial use, and other purposes permitted by that licence are free; commercial use requires a separate written agreement with Ahmed Elkholy <ahmed_elkholy@f-eng.tanta.edu.eg>. Copies received under the earlier MIT licence retain those prior grants.
