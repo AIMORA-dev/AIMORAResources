@@ -37,6 +37,8 @@ same excitation.
 
 The single manually initialized Type 9 example accepts a fixed-card `$UNITS,30,2` before the U.M. section, with the override held or reset before the source section ends. Its physical-SI winding data and previously allocated network branches retain their original units. The machine applies the series-winding leakage once to the armature and compound-field inductances.
 
+The automatically initialized Type 9 example with only its armature connected accepts the override when it remains the same through the end of the source section. Its generated armature branch takes its inductance from the physical-SI winding data, and the existing connectivity resistor keeps its original resistance.
+
 The directory contains exactly these 29 files. The runner checks the inventory
 before simulation so a missing or silently added deck cannot be overlooked.
 The intentionally nonconvergent type-3 deck remains a private negative test and
