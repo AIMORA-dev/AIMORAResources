@@ -119,6 +119,8 @@ A sequence must not overwrite the evidence of an earlier case unless that behavi
 
 An admitted fixed-card switching ensemble runs on its deck's time grid. The case result exposes the ordered schedules, realizations, and peak distributions in `ensemble`; ordinary cases expose a single waveform in `trace`. To sample fixed STATISTICS closures, parse the sequence with `sample_fixed_statistics=true` and pass `ensemble_seed` to the sequence runner. Supply `bpa_sandnm_table` when the deck selects the historical table. Mapped initialization is supported for ordinary single-trajectory cases.
 
+File-based intake expands static `$INCLUDE,relative/path` cards before splitting data cases. Relative paths resolve from the file containing the include card, within the deck directory or an explicit `include_root`. In-memory intake accepts an explicit `include_root` or `source_path`. An included `$EOF` ends only that file. Include arguments use the five DATAIN fixed-column pointer vectors for the target card, argument index, column bounds, and text flag. Diagnostics for included cards show the include site and original file line.
+
 # Network branch cards
 
 Branch cards describe terminals and lumped electrical parameters such as resistance, inductance, capacitance, coupling, and initial conditions.
