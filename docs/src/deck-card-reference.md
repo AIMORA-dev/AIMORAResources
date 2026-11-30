@@ -117,6 +117,8 @@ Document:
 
 A sequence must not overwrite the evidence of an earlier case unless that behavior is explicitly requested and recorded.
 
+An admitted fixed-card switching ensemble runs on its deck's time grid. The case result exposes the ordered schedules, realizations, and peak distributions in `ensemble`; ordinary cases expose a single waveform in `trace`. Pass `ensemble_seed` for fixed STATISTICS sampling and supply `bpa_sandnm_table` when the deck selects the historical table. Mapped initialization is supported for ordinary single-trajectory cases.
+
 # Network branch cards
 
 Branch cards describe terminals and lumped electrical parameters such as resistance, inductance, capacitance, coupling, and initial conditions.
