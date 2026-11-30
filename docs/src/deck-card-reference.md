@@ -121,6 +121,8 @@ An admitted fixed-card switching ensemble runs on its deck's time grid. The case
 
 File-based intake expands static `$INCLUDE,relative/path` cards before splitting data cases. Relative paths resolve from the file containing the include card, within the deck directory or an explicit `include_root`. In-memory intake accepts an explicit `include_root` or `source_path`. An included `$EOF` ends only that file. Include arguments use the five DATAIN fixed-column pointer vectors for the target card, argument index, column bounds, and text flag. Diagnostics for included cards show the include site and original file line.
 
+Nonblank `$PREFIX` and `$SUFFIX` values qualify include filenames relative to the entry deck directory and carry into later cases in that stream. Declare replacements before the case's includes. A nested declaration is supported when no sibling include is pending.
+
 # Network branch cards
 
 Branch cards describe terminals and lumped electrical parameters such as resistance, inductance, capacitance, coupling, and initial conditions.
