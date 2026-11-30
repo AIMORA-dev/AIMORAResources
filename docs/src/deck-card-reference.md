@@ -125,6 +125,8 @@ Nonblank `$PREFIX` and `$SUFFIX` values qualify include filenames relative to th
 
 For a file directly included by the entry deck, `$DUMMY,NET000` initializes generated names `NET001`, `NET002`, and so on. A six-column pointer with argument index `-1` uses the same generated name throughout one included file. The counter carries across cases until an explicit zero-serial declaration resets it.
 
+Place `$DISABLE` before a block of cards and `$ENABLE` after it to omit those cards from the case. Suppression runs after include expansion, so a block can start in an include file and end in its parent. Close each block before the next data case.
+
 # Network branch cards
 
 Branch cards describe terminals and lumped electrical parameters such as resistance, inductance, capacitance, coupling, and initial conditions.
