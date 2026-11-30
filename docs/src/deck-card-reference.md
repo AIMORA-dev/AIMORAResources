@@ -236,6 +236,8 @@ Validation should check:
 
 A rational model should carry a fit report or source identifier rather than anonymous coefficients.
 
+For a Semlyen line with two real exponentials per propagation and admittance fit, `AIMORA.ReportArtifacts.semlyen_fitted_constants_report_text` reports the fitted modal R and X in ohms and G and B in siemens. It evaluates the fits at each mode's check frequency in hertz, with unity propagation gain at DC. The solver continues to use the supplied phasor constants at their specified frequency.
+
 # Overhead-line constants cards
 
 Geometry cards specify conductors, bundles, phase identity, coordinates, material data, frequency, and earth model.
