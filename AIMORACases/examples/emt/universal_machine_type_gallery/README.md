@@ -35,6 +35,8 @@ same excitation.
 | Type-3 input and prediction modes | `universal_machine_type3_manual.deck`, `universal_machine_type3_normalized.deck`, `universal_machine_type3_predicted_current.deck`, `universal_machine_type3_normalized_predicted_current.deck`, `universal_machine_type3_remanent.deck` | Manual versus automatic initialization, SI versus normalized parameters, compensated versus predicted-current terminal coupling, and remanent flux. |
 | Direct-machine variants | `universal_machine_type8_automatic.deck`, `universal_machine_type9_series_leakage.deck` | Automatic separately excited DC initialization and explicit compound-field series leakage. |
 
+The single manually initialized Type 9 example accepts a fixed-card `$UNITS,30,2` before the U.M. section, with the override held or reset before the source section ends. Its physical-SI winding data and previously allocated network branches retain their original units. The machine applies the series-winding leakage once to the armature and compound-field inductances.
+
 The directory contains exactly these 29 files. The runner checks the inventory
 before simulation so a missing or silently added deck cannot be overlooked.
 The intentionally nonconvergent type-3 deck remains a private negative test and
