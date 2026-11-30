@@ -123,6 +123,8 @@ File-based intake expands static `$INCLUDE,relative/path` cards before splitting
 
 Nonblank `$PREFIX` and `$SUFFIX` values qualify include filenames relative to the entry deck directory and carry into later cases in that stream. Declare replacements before the case's includes. A nested declaration is supported when no sibling include is pending.
 
+For a file directly included by the entry deck, `$DUMMY,NET000` initializes generated names `NET001`, `NET002`, and so on. A six-column pointer with argument index `-1` uses the same generated name throughout one included file. The counter carries across cases until an explicit zero-serial declaration resets it.
+
 # Network branch cards
 
 Branch cards describe terminals and lumped electrical parameters such as resistance, inductance, capacitance, coupling, and initial conditions.
