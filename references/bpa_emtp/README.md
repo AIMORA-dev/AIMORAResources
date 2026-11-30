@@ -101,6 +101,8 @@ For complete fixed-card transposed distributed lines with modal R/L/C data, each
 
 For a fixed single-phase distributed card with the ordinary loss selector, ILINE in columns 51–52 chooses the parameter form. Blank or zero supplies per-length R/L/C in the active units. A value of 1 supplies characteristic impedance and propagation speed, and 2 supplies impedance and one-way travel time in seconds. The latter two forms use those physical parameters directly.
 
+A case with one detailed Type 59 machine and no other generated branch owners can use a directive when the same basis is active at machine input termination and at source-section termination. The Julia machine uses physical leakage, inertia, and shaft stiffness throughout. A change in basis between the two sites is rejected.
+
 ## Licensing and provenance
 
 The AIMORA-authored Julia wrapper, portability, build, test, and documentation files are distributed under the PolyForm Noncommercial License 1.0.0. Research, education, personal study, public-interest noncommercial use, and other purposes permitted by that licence are free; commercial use requires a separate written agreement with Ahmed Elkholy <ahmed_elkholy@f-eng.tanta.edu.eg>. Copies received under the earlier MIT licence retain those prior grants.
