@@ -103,6 +103,12 @@ For a fixed single-phase distributed card with the ordinary loss selector, ILINE
 
 A case with one detailed Type 59 machine and no other generated branch owners can use a directive when the same basis is active at machine input termination and at source-section termination. The Julia machine uses physical leakage, inertia, and shaft stiffness throughout. A change in basis between the two sites is rejected.
 
+### Checkpointing a detailed Type 59 horizon
+
+With the Solver available, prepare a single detailed Type 59 machine with `AIMORA.EMTStudy.prepare_deck_synchronous_machine_horizon`. Advance with `evaluate_emt_study!(workspace; through_step=step)` to an accepted positive step, then write that workspace with `write_emt_checkpoint`. In a fresh process, `read_emt_checkpoint(path, expected_deck)` verifies the original decoded deck as well as the checkpoint. Continue with `evaluate_emt_study!` or use `restart_emt_checkpoint` with a mutation-free `START AGAIN` request and the time remaining in the prepared horizon.
+
+The restored machine continues with its accepted network histories, held control values, clock, and recorder position. The result contains the entire recorded trajectory, including the prefix. The recorder schedule is set at preparation. This checkpoint uses the Julia machine workspace schema and requires the matching Julia version and architecture.
+
 ## Licensing and provenance
 
 The AIMORA-authored Julia wrapper, portability, build, test, and documentation files are distributed under the PolyForm Noncommercial License 1.0.0. Research, education, personal study, public-interest noncommercial use, and other purposes permitted by that licence are free; commercial use requires a separate written agreement with Ahmed Elkholy <ahmed_elkholy@f-eng.tanta.edu.eg>. Copies received under the earlier MIT licence retain those prior grants.
