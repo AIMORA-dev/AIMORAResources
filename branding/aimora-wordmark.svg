@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" role="img" aria-labelledby="title description">
+  <title id="title">AIMORA</title>
+  <desc id="description">AIMORA power-system engineering and simulation.</desc>
+  <path fill="#0754bb" d="M80 164h96l16 34H64z"/>
+  <path fill="#258bd0" d="M24 224 110 32h36L62 224z"/>
+  <path fill="#00bfdc" d="m146 32 86 192h-38L128 76z"/>
+  <path fill="#07357b" d="m24 224 56-60-18 60z"/>
+  <circle cx="128" cy="181" r="10" fill="#07357b"/>
+  <g fill="none" stroke="#07357b" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="m282 176 26-96 26 96m-43-30h34M363 80v96m32 0V80l25 50 25-50v96"/>
+    <rect x="478" y="80" width="48" height="96" rx="24"/>
+    <path d="M559 176V80h23c35 0 35 48 0 48h-23m23 0 29 48m33 0 26-96 26 96m-43-30h34"/>
+  </g>
+</svg>

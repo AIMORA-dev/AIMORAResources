@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title description">
+  <title id="title">AIMORA</title>
+  <desc id="description">A blue and cyan A with an electrical junction connecting its crossbar, representing connected power-system engineering and simulation.</desc>
+  <path fill="#0754bb" d="M80 164h96l16 34H64z"/>
+  <path fill="#258bd0" d="M24 224 110 32h36L62 224z"/>
+  <path fill="#00bfdc" d="m146 32 86 192h-38L128 76z"/>
+  <path fill="#07357b" d="m24 224 56-60-18 60z"/>
+  <circle cx="128" cy="181" r="10" fill="#07357b"/>
+</svg>

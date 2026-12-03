@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=AIMORA Studio
+GenericName=Engineering Diagram Editor
+Comment=Native engineering diagrams and power-system project workspace
+Exec=aimora-studio %f
+Icon=aimora-studio
+Terminal=false
+Categories=Science;Engineering;
+StartupNotify=true

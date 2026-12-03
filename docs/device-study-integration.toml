@@ -1,0 +1,2290 @@
+# Source-grounded integration inventory; unknown is never equivalent to supported.
+schema_version = 1
+coverage = "Inspected study and canonical integration contracts; complete device-family audit pending"
+completion = "not accepted"
+
+[registered_symbol_terminal_audit]
+terminal_inventory_api = "AIMORACatalogs.equipment_terminal_inventory"
+terminal_inventory_contract = "Validates unique equipment and terminal identities and explicit nonblank role/direction metadata; deterministic equipment order; no inferred symbol-port or electrical compatibility"
+terminal_inventory_consumer = "AIMORAService catalogue-backed drawing symbol lookup"
+terminal_inventory_types = ["AIMORACatalogs.EquipmentSymbolMetadata", "AIMORACatalogs.EquipmentTerminalMetadata"]
+canonical_mapping_boundary = "Project plan_equipment_placement accepts explicit SemanticPort objects. The inspected LayoutRequest, ViewProjection and DrawingProjection fields do not establish a persisted canonical-terminal-to-registered-visual-port binding; audit existing asset metadata and presentation persistence before extending them. Never derive this mapping from an ID prefix, source variable or terminal list order."
+catalogue_owner = "AIMORAResources/AIMORACatalogs"
+symbol_owner = "AIMORAPlatform/AIMORASymbols"
+catalogue_version = "1.0.0"
+entries_inspected = 14
+matching_terminal_id_sets = 4
+different_terminal_id_sets = 10
+classification = "registered visual symbols exist; canonical-to-visual terminal mappings remain unqualified"
+scope = "Comparison of catalogue terminal IDs against registered symbol port IDs; matching names do not prove canonical domain compatibility, runtime preparation or electrical qualification"
+matching_entries = ["converter.ac_dc", "measurement.voltage_transformer", "network.cable", "transformer.two_winding"]
+different_entries = ["annotation.note", "load.static", "machine.synchronous_generator", "measurement.current_transformer", "power.busbar", "power.ground", "power.source", "storage.battery", "switching.circuit_breaker", "switching.disconnector"]
+remaining_gap = "Reuse versioned catalogue bindings and register explicit canonical-terminal-to-symbol-port mappings, including one-to-many mappings where supported; never infer connectivity from names, positions or list order"
+assigned_packet = "GUI142 representation and routing; electrical compatibility remains canonical Project-owned"
+acceptance = "not accepted; inventory comparison only"
+
+[defaults]
+representation = "unknown"
+fidelity = "unknown"
+parameters_and_units = "unknown: inspect the exact admitted model schema"
+terminals = "unknown: require canonical domain and carrier mappings"
+initializer = "unknown: require the selected realization contract"
+backend_capability = "unknown: runtime negotiation and qualification required"
+schema_catalogue_symbol_binding = "unknown"
+lowering_adapter = "not verified"
+result_contract = "not verified"
+evidence_revision = "unknown: no current-source end-user acceptance"
+studio_integration = "not verified"
+end_user_qualification = "not verified"
+assigned_packet = "GUI190"
+
+[[capabilities]]
+id = "emt"
+source_owner = "AIMORA.jl"
+source_path = "src/studies/emt.jl"
+catalogue_status = "implemented"
+classification = "existing-but-complete-integration-unproven"
+remaining_gap = "Admitted canonical device subset, preparation mappings, actual backend run, typed results and native save/reopen journey"
+
+[[capabilities]]
+id = "line_constants"
+source_owner = "AIMORA.jl"
+source_path = "src/studies/line_constants.jl"
+catalogue_status = "implemented"
+classification = "existing-but-complete-integration-unproven"
+remaining_gap = "Bind admitted parameter schema, readiness, execution and typed artifacts to canonical objects and Studio"
+
+[[capabilities]]
+id = "cable_constants"
+source_owner = "AIMORA.jl"
+source_path = "src/studies/cable_constants.jl"
+catalogue_status = "implemented"
+classification = "existing-but-complete-integration-unproven"
+remaining_gap = "Bind admitted parameter schema, readiness, execution and typed artifacts; do not equate frequency scan with every harmonic study"
+
+[[capabilities]]
+id = "transformer_parameters"
+source_owner = "AIMORA.jl"
+source_path = "src/studies/transformer_parameters.jl"
+catalogue_status = "implemented"
+classification = "existing-but-complete-integration-unproven"
+remaining_gap = "Connect accepted conversion and branch generation to canonical realization parameters and native inspectors"
+
+[[capabilities]]
+id = "power_flow"
+source_owner = "AIMORA.jl"
+source_path = "src/studies/power_flow.jl"
+catalogue_status = "planned"
+classification = "genuinely-missing-numerical-implementation"
+remaining_gap = "run_power_flow calls study_not_implemented; scientific implementation needs its own authorized ownership path before GUI190 may expose Run"
+
+[[capabilities]]
+id = "canonical.assets_and_realizations"
+source_owner = "AIMORAPlatform/AIMORAProject"
+source_path = "src/asset_types.jl"
+classification = "existing-contract-complete-device-bindings-unproven"
+remaining_gap = "Catalogue/schema/terminal/symbol/runtime/result bindings for each admitted device; preserve one physical identity"
+assigned_packet = "GUI142 inventory; GUI190 execution; native authoring allocation pending audited gaps"
+
+[[capabilities]]
+id = "canonical.hierarchy"
+source_owner = "AIMORAPlatform/AIMORAProject"
+source_path = "src/hierarchy_types.jl"
+classification = "existing-contract-native-journey-unproven"
+remaining_gap = "Audit ReusableDefinition and DefinitionInstance port/parameter mapping before allocating missing native navigation"
+assigned_packet = "GUI142 supported representation adapters; missing native authoring allocation pending audit"
+
+[[capabilities]]
+id = "canonical.study_readiness"
+source_owner = "AIMORAPlatform/AIMORAProject"
+source_path = "src/study_readiness.jl"
+classification = "implemented-connected-participation-and-prerequisite-freshness; broader-integration-pending"
+remaining_gap = "Connected physical-port owners participate independently of requested outputs, and unmatched prerequisite revisions or request hashes are not current. Verified project construction continues rejecting stale result declarations. Method-specific, hierarchy, signal and scenario participation, canonical runtime preparation and numerical execution remain integration obligations; owner-local readiness tests do not qualify a runnable study."
+
+[[capabilities]]
+id = "service.study_lifecycle"
+source_owner = "AIMORAPlatform/AIMORAService"
+source_path = "schema/service_protocol.json"
+classification = "genuinely-missing-complete-study-protocol"
+remaining_gap = "Registered methods include worker lifecycle and result.window, but no canonical study prepare/submit/readiness/job methods; reuse existing supervision"
+
+[[capabilities]]
+id = "schematic.model_first_generation"
+source_owner = "AIMORAPlatform/AIMORALayout"
+source_path = "src/schematic_generation.jl"
+classification = "existing-foundation-complete-model-first-journey-unproven"
+remaining_gap = "Automatic inventory/symbol selection from model objects, complete diagnostics, preserved manual work and installed native journey"
+assigned_packet = "GUI142"
+
+[[capabilities]]
+id = "project.split_graph_persistence"
+source_owner = "AIMORAPlatform/AIMORAProject"
+source_path = "src/project_directory_publication.jl"
+classification = "implemented-focused-evidence-not-complete-release-acceptance"
+remaining_gap = "Preserve existing split publication improvements; qualify interrupted existing-project update and complete numerical result references"
+assigned_packet = "GUI142 persistence; GUI190 result references"
+
+[allocation_limits]
+scientific_lane = "F200 exclusive scientific paths remain read-only to this GUI session"
+planned_studies = "No planned catalogue entry is promoted to runnable"
+outside_release_scope = "Not determined; no requested first-release obligation is silently excluded"
+unallocated_authoring = "Propose a packet only after the complete device/native gap audit; do not invent GUI147"
+
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "fault"
+id = "ansi_short_circuit"
+name = "ANSI-style short circuit"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "safety"
+id = "arc_flash"
+name = "Arc flash"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "src/studies/arc_flash.jl"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "safety"
+id = "arc_flash_labels"
+name = "Arc-flash labels"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "reliability"
+id = "asset_aging"
+name = "Asset loading and aging"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "sizing"
+id = "bess_sizing"
+name = "Battery energy storage sizing"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "thermal"
+id = "cable_ampacity"
+name = "Cable ampacity"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "implemented"
+domain = "lines"
+id = "cable_constants"
+name = "Cable constants and frequency scan"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "src/studies/cable_constants.jl"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "mechanical"
+id = "cable_pulling"
+name = "Cable pulling and tension checks"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "thermal"
+id = "cable_short_circuit_withstand"
+name = "Cable short-circuit withstand"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "optimization"
+id = "cable_sizing_optimization"
+name = "Cable sizing optimization"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "reliability"
+id = "cable_thermal_aging"
+name = "Cable thermal aging"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "thermal"
+id = "cable_thermal_capacity"
+name = "Cable thermal overload capacity"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "optimization"
+id = "capacitor_placement"
+name = "Capacitor placement optimization"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "sizing"
+id = "conductor_sizing"
+name = "Conductor sizing"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "planning"
+id = "contingency"
+name = "Contingency and N-1 screening"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "sizing"
+id = "ct_vt_sizing"
+name = "CT and VT sizing"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "static"
+id = "dc_power_flow"
+name = "DC power flow"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "fault"
+id = "dc_short_circuit"
+name = "DC short circuit"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "optimization"
+id = "der_placement_sizing"
+name = "DER placement and sizing"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "protection"
+id = "differential_protection"
+name = "Differential protection"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "protection"
+id = "distance_protection"
+name = "Distance protection"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "thermal"
+id = "duct_bank_derating"
+name = "Duct-bank and tray derating"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "thermal"
+id = "dynamic_cable_rating"
+name = "Dynamic cable thermal rating"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "implemented"
+domain = "dynamic"
+id = "emt"
+name = "Electromagnetic transient"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "src/studies/emt.jl"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "machines"
+id = "excitation_governor"
+name = "Excitation and governor models"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "optimization"
+id = "feeder_reconfiguration"
+name = "Feeder reconfiguration"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "dynamic"
+id = "ferroresonance"
+name = "Ferroresonance"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "sizing"
+id = "filter_sizing"
+name = "Harmonic filter sizing"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "power_quality"
+id = "flicker"
+name = "Flicker"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "protection"
+id = "fuse_recloser_coordination"
+name = "Fuse and recloser coordination"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "machines"
+id = "generator_capability"
+name = "Generator capability and loading"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "sizing"
+id = "generator_sizing"
+name = "Generator sizing"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "power_electronics"
+id = "grid_following_inverter"
+name = "Grid-following inverter model"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "power_electronics"
+id = "grid_forming_inverter"
+name = "Grid-forming inverter model"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "sizing"
+id = "grounding_conductor_sizing"
+name = "Grounding conductor sizing"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "safety"
+id = "grounding_grid"
+name = "Grounding grid design"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "power_quality"
+id = "harmonic_load_flow"
+name = "Harmonic load flow"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "power_quality"
+id = "harmonic_resonance"
+name = "Harmonic resonance"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "planning"
+id = "hosting_capacity"
+name = "DER hosting capacity"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "fault"
+id = "iec_short_circuit"
+name = "IEC-style short circuit"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "machines"
+id = "induction_machine"
+name = "Induction machine model"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "safety"
+id = "insulation_coordination"
+name = "Insulation coordination"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "safety"
+id = "lightning_surge_risk"
+name = "Lightning and surge risk screening"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "dynamic"
+id = "lightning_transients"
+name = "Lightning and surge transients"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "implemented"
+domain = "lines"
+id = "line_constants"
+name = "Overhead line impedance and capacitance constants"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "src/studies/line_constants.jl"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "static"
+id = "load_allocation"
+name = "Load allocation"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "planning"
+id = "load_growth"
+name = "Load growth and planning"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "machines"
+id = "machine_thermal"
+name = "Machine thermal loading"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "sizing"
+id = "motor_sizing"
+name = "Motor sizing"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "machines"
+id = "motor_starting_dynamic"
+name = "Motor starting dynamics"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "machines"
+id = "motor_torque_speed"
+name = "Motor torque-speed checks"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "optimization"
+id = "optimal_power_flow"
+name = "Optimal power flow"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "reliability"
+id = "outage_impact"
+name = "Outage impact"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "static"
+id = "power_flow"
+name = "AC balanced power flow"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "src/studies/power_flow.jl"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "protection"
+id = "protection"
+name = "Protection coordination"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "src/studies/protection.jl"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "optimization"
+id = "protection_optimization"
+name = "Protection setting optimization"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "sizing"
+id = "pv_cable_sizing"
+name = "PV DC and AC cable sizing"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "sizing"
+id = "pv_inverter_sizing"
+name = "PV inverter sizing"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "sizing"
+id = "pv_string_sizing"
+name = "PV string sizing"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "renewables"
+id = "pv_yield"
+name = "PV yield and clipping"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "protection"
+id = "relay_settings"
+name = "Relay setting calculation"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "reliability"
+id = "reliability_indices"
+name = "Reliability indices"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "power_electronics"
+id = "ride_through"
+name = "Ride-through compliance checks"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "dynamic"
+id = "rms_transient_stability"
+name = "RMS transient stability"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "lines"
+id = "sheath_bonding"
+name = "Cable sheath bonding and circulating current"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "static"
+id = "short_circuit"
+name = "Short circuit"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "src/studies/short_circuit.jl"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "safety"
+id = "step_touch_voltage"
+name = "Step and touch voltage"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "optimization"
+id = "storage_dispatch"
+name = "Storage dispatch"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "sizing"
+id = "switchgear_rating"
+name = "Switchgear rating"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "dynamic"
+id = "switching_transients"
+name = "Switching transients"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "machines"
+id = "synchronous_machine"
+name = "Synchronous machine model"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "protection"
+id = "time_current_coordination"
+name = "Time-current coordination"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "dynamic"
+id = "transformer_inrush"
+name = "Transformer energization and inrush"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "reliability"
+id = "transformer_loss_of_life"
+name = "Transformer loss-of-life"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "implemented"
+domain = "static"
+id = "transformer_parameters"
+name = "Transformer parameter conversion and branch generation"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "src/studies/transformer_parameters.jl"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "sizing"
+id = "transformer_sizing"
+name = "Transformer sizing"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "fault"
+id = "unbalanced_fault"
+name = "Unbalanced fault analysis"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "static"
+id = "unbalanced_power_flow"
+name = "AC unbalanced multiphase power flow"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "sizing"
+id = "ups_battery_sizing"
+name = "UPS and battery sizing"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "static"
+id = "voltage_drop"
+name = "Voltage drop"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "power_quality"
+id = "voltage_sag_swell"
+name = "Voltage sag and swell"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "static"
+id = "voltage_stability"
+name = "Voltage stability margin"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "power_quality"
+id = "voltage_unbalance"
+name = "Voltage unbalance"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+[[declared_studies]]
+assigned_packet = "GUI190 integration; scientific implementation prerequisite where unavailable"
+catalogue_status = "planned"
+domain = "renewables"
+id = "wind_turbine"
+name = "Wind turbine model"
+native_journey = "not verified"
+project_binding = "unknown"
+scientific_qualification = "unknown: requires exact admitted evidence"
+source_owner = "AIMORA.jl"
+source_path = "planned"
+
+[study_catalogue_snapshot]
+declared_count = 84
+implemented_ids = ["cable_constants", "emt", "line_constants", "transformer_parameters"]
+owner_api = "AIMORA.StudyCatalog.available_studies"
+owner_revision = "0530d6d63a833d53340d6628cb410491444c64db"
+qualification_inferred = false
+
+[model_contract_snapshot]
+coverage = "Four public zero-argument scientific contracts; parameterized apparatus and measurement contracts require admitted specifications"
+numerical_execution_performed = false
+owner_revision = "0530d6d63a833d53340d6628cb410491444c64db"
+
+[[model_contracts]]
+assigned_packet = "GUI142 representation inventory; GUI190 realization/preparation/results"
+backend_execution = "not verified"
+canonical_asset_binding = "unknown"
+initializer_lowering = "not verified"
+native_journey = "not verified"
+owner_api = "Inverter.inverter_contract"
+scientific_qualification = "requires exact accepted evidence; maturity is not proof"
+source_owner = "AIMORA.jl"
+source_path = "src/models/inverter.jl"
+terminal_symbol_binding = "unknown"
+
+    [model_contracts.scientific_contract]
+    assumptions = ["The grid voltage is a stiff balanced positive-sequence sinusoid aligned with the d axis.", "The DC voltage is constant and only limits the commanded dq voltage magnitude.", "The requested end time is represented by the nearest integer number of fixed timesteps.", "This prototype is not a switching-detailed converter and cannot satisfy a switching-detailed request."]
+    capability = "dq_average_current_control"
+    fidelity = "AverageValue"
+    id = "average_value_grid_following_inverter"
+    maturity = "prototype"
+    mutation_order = ["sample_outputs", "read_power_references", "evaluate_rk4_stages", "apply_voltage_limit", "commit_state"]
+    owner = "AIMORA.Inverter"
+
+        [[model_contracts.scientific_contract.inputs]]
+        base = "absolute"
+        key = "time_s"
+        orientation = "not_applicable"
+        unit = "s"
+        [[model_contracts.scientific_contract.inputs]]
+        base = "s_base_va"
+        key = "active_power_reference_pu"
+        orientation = "positive_grid_injection"
+        unit = "pu"
+        [[model_contracts.scientific_contract.inputs]]
+        base = "s_base_va"
+        key = "reactive_power_reference_pu"
+        orientation = "positive_grid_injection"
+        unit = "pu"
+        [[model_contracts.scientific_contract.inputs]]
+        base = "absolute"
+        key = "grid_d_axis_voltage_v"
+        orientation = "grid_to_converter_reference"
+        unit = "V"
+
+        [[model_contracts.scientific_contract.outputs]]
+        base = "peak_current_base"
+        key = "d_axis_current_pu"
+        orientation = "positive_grid_injection"
+        unit = "pu"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "peak_current_base"
+        key = "q_axis_current_pu"
+        orientation = "positive_grid_injection"
+        unit = "pu"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "s_base_va"
+        key = "active_power_pu"
+        orientation = "positive_grid_injection"
+        unit = "pu"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "s_base_va"
+        key = "reactive_power_pu"
+        orientation = "positive_grid_injection"
+        unit = "pu"
+
+        [model_contracts.scientific_contract.state_inventory]
+        algebraic = []
+        delayed_history = []
+        differential = ["id_a", "iq_a", "xid", "xiq"]
+        discrete = []
+        random = []
+        scheduler = []
+
+        [model_contracts.scientific_contract.validity_domain]
+        description = "Balanced positive-sequence dq average-value current controller with a stiff sinusoidal grid, constant DC voltage, lumped series R-L filter, fixed-step RK4 integration, and no switching or network-coupled event state."
+        id = "positive_finite_fixed_step"
+        unsupported_phenomena = ["individual_semiconductor_state", "switching_ripple", "dc_link_energy_dynamics", "sampled_control_delay", "network_coupled_events", "within_step_rollback", "unbalanced_sequence_dynamics", "fault_blocking_and_restart", "device_loss_or_thermal_state"]
+
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = false
+            quantity = "frequency_hz"
+            unit = "Hz"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = false
+            quantity = "base_power_va"
+            unit = "VA"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = false
+            quantity = "line_voltage_rms_v"
+            unit = "V"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = true
+            quantity = "filter_resistance_ohm"
+            unit = "ohm"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = false
+            quantity = "filter_inductance_h"
+            unit = "H"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = false
+            quantity = "dc_voltage_v"
+            unit = "V"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = true
+            quantity = "proportional_gain"
+            unit = "V/A"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = true
+            quantity = "integral_gain"
+            unit = "V/(A*s)"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = "none"
+            lower_inclusive = true
+            quantity = "initial_active_power_pu"
+            unit = "pu"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = "none"
+            lower_inclusive = true
+            quantity = "final_active_power_pu"
+            unit = "pu"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = "none"
+            lower_inclusive = true
+            quantity = "reactive_power_pu"
+            unit = "pu"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = "none"
+            lower_inclusive = true
+            quantity = "reference_step_time_s"
+            unit = "s"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = false
+            quantity = "timestep_s"
+            unit = "s"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = true
+            quantity = "end_time_s"
+            unit = "s"
+            upper = "none"
+            upper_inclusive = true
+[[model_contracts]]
+assigned_packet = "GUI142 representation inventory; GUI190 realization/preparation/results"
+backend_execution = "not verified"
+canonical_asset_binding = "unknown"
+initializer_lowering = "not verified"
+native_journey = "not verified"
+owner_api = "ModernMachines.modern_machine_contract"
+scientific_qualification = "requires exact accepted evidence; maturity is not proof"
+source_owner = "AIMORA.jl"
+source_path = "src/models/machines/modern_machine_contracts.jl"
+terminal_symbol_binding = "unknown"
+
+    [model_contracts.scientific_contract]
+    assumptions = ["power-invariant zero/d/q transformation at the accepted rotor angle", "fixed-step trapezoidal electrical state with exact analytic terminal tangent", "convex coenergy saturation and passive winding, rotor, shaft, and damping data"]
+    capability = "phase_domain_electromechanical_machine"
+    fidelity = "FieldCoupledDetailed"
+    id = "modern_emt_machine"
+    maturity = "implemented"
+    mutation_order = ["validate_identity", "capture_transaction", "apply_due_events", "sample_controls", "solve_electrical_trial", "solve_shaft_trial", "verify_energy_and_domain", "accept_once"]
+    owner = "AIMORA.ModernMachines"
+
+        [[model_contracts.scientific_contract.inputs]]
+        base = "absolute"
+        key = "phase_terminal_voltage"
+        orientation = "phase-to-neutral"
+        unit = "V"
+        [[model_contracts.scientific_contract.inputs]]
+        base = "absolute"
+        key = "field_voltage"
+        orientation = "into field winding"
+        unit = "V"
+        [[model_contracts.scientific_contract.inputs]]
+        base = "absolute"
+        key = "rotor_port_voltage"
+        orientation = "into rotor port"
+        unit = "V"
+        [[model_contracts.scientific_contract.inputs]]
+        base = "absolute"
+        key = "mechanical_torque"
+        orientation = "positive into shaft"
+        unit = "N*m"
+
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "phase_terminal_current"
+        orientation = "positive into machine"
+        unit = "A"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "electromagnetic_torque"
+        orientation = "positive rotor direction"
+        unit = "N*m"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "stored_energy"
+        orientation = "not_applicable"
+        unit = "J"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "energy_residual"
+        orientation = "not_applicable"
+        unit = "J"
+
+        [model_contracts.scientific_contract.state_inventory]
+        algebraic = ["terminal_voltage", "terminal_current", "winding_current", "electromagnetic_torque"]
+        delayed_history = ["trapezoidal_companion_history", "sampled_control_input", "energy_accumulator"]
+        differential = ["electrical_flux_linkage", "shaft_angle", "shaft_speed", "control_state"]
+        discrete = ["family_identity", "topology_identity", "limiter_mode", "event_counter"]
+        random = []
+        scheduler = ["control_task_calendar", "machine_event_calendar"]
+
+        [model_contracts.scientific_contract.validity_domain]
+        description = "Three ordered stator phases and explicit neutral with declared rotor, field, shaft, saturation, control, and fixed-step domains."
+        id = "modern_phase_domain_machine"
+        unsupported_phenomena = ["finite_element_air_gap", "magnetic_hysteresis", "thermal_aging", "vendor_controller_equivalence", "protection_certification"]
+
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 3.0
+            lower_inclusive = true
+            quantity = "phase_count"
+            unit = "count"
+            upper = 3.0
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 1.0
+            lower_inclusive = true
+            quantity = "shaft_mass_count"
+            unit = "count"
+            upper = 16.0
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = true
+            quantity = "deep_bar_branch_count"
+            unit = "count"
+            upper = 8.0
+            upper_inclusive = true
+[[model_contracts]]
+assigned_packet = "GUI142 representation inventory; GUI190 realization/preparation/results"
+backend_execution = "not verified"
+canonical_asset_binding = "unknown"
+initializer_lowering = "not verified"
+native_journey = "not verified"
+owner_api = "SwitchDetailedVSC.extended_vsc_contract"
+scientific_qualification = "requires exact accepted evidence; maturity is not proof"
+source_owner = "AIMORA.jl"
+source_path = "src/models/vsc/extended_control_filter_platform.jl"
+terminal_symbol_binding = "unknown"
+
+    [model_contracts.scientific_contract]
+    assumptions = ["Every controller/filter/wire combination is explicit and no family inherits another family's evidence.", "All filters and neutral paths are finite physical branches in the accepted global nodal solve.", "Protection settings are synthetic generic thresholds and make no grid-code or certification claim."]
+    capability = "typed_controller_filter_wire_matrix"
+    fidelity = "SwitchingDetailed"
+    id = "extended_switch_detailed_vsc_platform"
+    maturity = "implemented"
+    mutation_order = ["capture_complete_transaction", "apply_protection_fault_island_and_reconnect", "acquire_due_plant_request", "sample_physical_measurements", "update_sequence_pll_power_and_controller_state", "project_current_and_modulation_limits", "release_pwm_and_apply_bridge_device_events", "solve_coupled_nonlinear_network", "accept_filter_controller_device_energy_and_output_or_restore"]
+    owner = "AIMORA.SwitchDetailedVSC and AIMORA.EMTStudy"
+
+        [[model_contracts.scientific_contract.inputs]]
+        base = "absolute"
+        key = "plant_request"
+        orientation = "not_applicable"
+        unit = "typed SI request"
+        [[model_contracts.scientific_contract.inputs]]
+        base = "absolute"
+        key = "grid_phase_neutral_voltage_v"
+        orientation = "not_applicable"
+        unit = "V"
+        [[model_contracts.scientific_contract.inputs]]
+        base = "absolute"
+        key = "dc_source_voltage_v"
+        orientation = "not_applicable"
+        unit = "V"
+        [[model_contracts.scientific_contract.inputs]]
+        base = "absolute"
+        key = "fault_island_reconnect_schedule"
+        orientation = "not_applicable"
+        unit = "s"
+
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "controller_filter_wire_state"
+        orientation = "not_applicable"
+        unit = "typed state"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "terminal_filter_neutral_quantities"
+        orientation = "not_applicable"
+        unit = "SI"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "sequence_harmonic_quantities"
+        orientation = "not_applicable"
+        unit = "SI"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "plant_and_protection_disposition"
+        orientation = "not_applicable"
+        unit = "typed state"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "power_loss_and_energy"
+        orientation = "not_applicable"
+        unit = "W and J"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "adequacy_domain_and_deterministic_signature"
+        orientation = "not_applicable"
+        unit = "typed result"
+
+        [model_contracts.scientific_contract.state_inventory]
+        algebraic = ["terminal_filter_neutral_voltage_current", "frame_sequence_and_power_quantities", "limited_references_and_modulation", "kcl_charge_energy_and_domain_residuals"]
+        delayed_history = ["measurement_and_control_release", "plant_request_and_protection_delay", "pwm_gate_and_device_delay", "filter_controller_and_sequence_history"]
+        differential = ["dc_link_and_filter_energy", "pll_and_current_control", "resonant_control", "filtered_power_and_grid_forming_oscillator", "virtual_impedance_and_voltage_control", "selected_device_state"]
+        discrete = ["controller_filter_wire_and_schema_identity", "pll_lock_and_current_limit_mode", "protection_island_reconnect_and_request_disposition", "bridge_gate_and_conduction_state"]
+        random = []
+        scheduler = ["measurement_control_dispatch_protection_ticks", "carrier_and_event_ticks"]
+
+        [model_contracts.scientific_contract.validity_domain]
+        description = "Four exact GFL/GFM control families with L/LC/LCL and explicit three-/four-wire switch-detailed network forms."
+        id = "extended_two_level_vsc_platform"
+        unsupported_phenomena = ["three_level_or_multipulse_complete_converter", "facts_hvdc_or_mmc_system", "renewable_plant_physics", "transformer_saturation", "adaptive_or_dassl_execution", "realtime_hil", "vendor_or_grid_code_equivalence", "atp_pscad_equivalence", "standard_conformance_or_certification"]
+
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 45.0
+            lower_inclusive = true
+            quantity = "frequency_hz"
+            unit = "Hz"
+            upper = 65.0
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 10000.0
+            lower_inclusive = true
+            quantity = "rated_power_va"
+            unit = "VA"
+            upper = 5.0e6
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 208.0
+            lower_inclusive = true
+            quantity = "grid_line_line_rms_v"
+            unit = "V"
+            upper = 690.0
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 500.0
+            lower_inclusive = true
+            quantity = "dc_source_voltage_v"
+            unit = "V"
+            upper = 1500.0
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 2000.0
+            lower_inclusive = true
+            quantity = "carrier_frequency_hz"
+            unit = "Hz"
+            upper = 50000.0
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 1.0e-7
+            lower_inclusive = true
+            quantity = "timestep_s"
+            unit = "s"
+            upper = 5.0e-6
+            upper_inclusive = true
+[[model_contracts]]
+assigned_packet = "GUI142 representation inventory; GUI190 realization/preparation/results"
+backend_execution = "not verified"
+canonical_asset_binding = "unknown"
+initializer_lowering = "not verified"
+native_journey = "not verified"
+owner_api = "SwitchDetailedVSC.switch_detailed_vsc_contract"
+scientific_qualification = "requires exact accepted evidence; maturity is not proof"
+source_owner = "AIMORA.jl"
+source_path = "src/models/switch_detailed_vsc.jl"
+terminal_symbol_binding = "unknown"
+
+    [model_contracts.scientific_contract]
+    assumptions = ["The synchronous angle is supplied by the known ideal grid-source phase; this release does not contain a phase-locked loop.", "The minimum-maximum zero-sequence-injected carrier formulation is line-voltage-equivalent to centered space-vector PWM in the linear modulation region; no separate vector dwell-time sequencer is claimed.", "The grounded-wye transformer is an ideal ratio with leakage resistance and inductance referred to the converter side; magnetizing and saturation branches are excluded.", "The canonical fault is a prescribed source-side phase-to-ground voltage collapse behind the declared grid Thevenin resistance.", "Semiconductor and diode behavior retains the generic piecewise-linear, ideal zero-recovery limitations of the accepted device and bridge owners."]
+    capability = "synchronous_reference_frame_grid_following_current_control"
+    fidelity = "SwitchingDetailed"
+    id = "three_phase_two_level_switch_detailed_vsc"
+    maturity = "implemented"
+    mutation_order = ["capture_reversible_state", "apply_exact_disturbance_and_protection_boundaries", "sample_grid_voltage_and_filter_current", "compute_synchronous_reference_frame_control", "release_delayed_modulation_command", "apply_exact_carrier_edges_through_bridge_interlocks", "stamp_devices_dc_link_filter_and_grid", "solve_three_phase_nodal_network", "update_companion_device_and_energy_state", "record_typed_output", "commit_or_restore"]
+    owner = "AIMORA.SwitchDetailedVSC and AIMORA.EMTStudy"
+
+        [[model_contracts.scientific_contract.inputs]]
+        base = "absolute"
+        key = "grid_phase_voltage_v"
+        orientation = "grid_neutral_to_phase"
+        unit = "V"
+        [[model_contracts.scientific_contract.inputs]]
+        base = "absolute"
+        key = "dc_source_voltage_v"
+        orientation = "dc_negative_to_positive"
+        unit = "V"
+        [[model_contracts.scientific_contract.inputs]]
+        base = "absolute"
+        key = "active_power_reference_w"
+        orientation = "positive_converter_to_grid"
+        unit = "W"
+        [[model_contracts.scientific_contract.inputs]]
+        base = "absolute"
+        key = "reactive_power_reference_var"
+        orientation = "positive_converter_to_grid"
+        unit = "var"
+
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "pole_voltage_v"
+        orientation = "dc_negative_to_pole"
+        unit = "V"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "line_voltage_v"
+        orientation = "ab_bc_ca"
+        unit = "V"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "filter_current_a"
+        orientation = "converter_to_grid"
+        unit = "A"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "dc_link_voltage_v"
+        orientation = "dc_negative_to_positive"
+        unit = "V"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "active_power_w"
+        orientation = "positive_converter_to_grid"
+        unit = "W"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "reactive_power_var"
+        orientation = "positive_converter_to_grid"
+        unit = "var"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "device_state"
+        orientation = "not_applicable"
+        unit = "state"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "terminal_energy_j"
+        orientation = "not_applicable"
+        unit = "J"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "dc_source_energy_j"
+        orientation = "positive_source_to_converter"
+        unit = "J"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "ac_terminal_energy_j"
+        orientation = "positive_converter_to_grid"
+        unit = "J"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "dc_ac_energy_residual_j"
+        orientation = "dc_input_minus_ac_output_loss_and_storage"
+        unit = "J"
+        [[model_contracts.scientific_contract.outputs]]
+        base = "absolute"
+        key = "harmonic_distortion"
+        orientation = "not_applicable"
+        unit = "ratio"
+
+        [model_contracts.scientific_contract.state_inventory]
+        algebraic = ["nodal_voltages", "device_terminal_currents", "instantaneous_active_power", "instantaneous_reactive_power"]
+        delayed_history = ["filter_companion_histories", "dc_capacitor_companion_history", "sampled_control_pending_queue"]
+        differential = ["dc_link_capacitor_voltage", "phase_filter_currents", "direct_current_integral", "quadrature_current_integral"]
+        discrete = ["six_gate_commands", "six_conduction_states", "six_antiparallel_diode_states", "blocked_state", "protection_counters"]
+        random = []
+        scheduler = ["control_sample_tick", "control_release_tick", "carrier_boundary_ticks", "pwm_edge_ticks", "disturbance_event_ticks"]
+
+        [model_contracts.scientific_contract.validity_domain]
+        description = "Three-phase, three-wire, two-level IGBT VSC with ideal zero-recovery antiparallel diodes, a dynamic DC capacitor supplied through a finite Thevenin resistance, exact sampled synchronous-reference-frame current control, exact trailing-edge carrier PWM, a converter-side series L filter, and a grounded-wye ideal-transformer/grid interface represented on the converter side."
+        id = "grounded_wye_three_wire_grid_following_vsc"
+        unsupported_phenomena = ["phase_locked_loop_dynamics", "grid_forming_control", "four_wire_zero_sequence_current", "lcl_filter_resonance", "transformer_magnetizing_saturation", "semiconductor_reverse_recovery", "nonlinear_device_capacitance", "switching_energy_maps", "electrothermal_state", "manufacturer_parameter_prediction", "adaptive_global_timestep", "standard_conformance_or_certification"]
+
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 45.0
+            lower_inclusive = true
+            quantity = "frequency_hz"
+            unit = "Hz"
+            upper = 65.0
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = false
+            quantity = "rated_power_va"
+            unit = "VA"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 320.0
+            lower_inclusive = true
+            quantity = "grid_line_line_rms_v"
+            unit = "V"
+            upper = 440.0
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 650.0
+            lower_inclusive = true
+            quantity = "dc_source_voltage_v"
+            unit = "V"
+            upper = 900.0
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = false
+            quantity = "dc_link_capacitance_f"
+            unit = "F"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = false
+            quantity = "filter_inductance_h"
+            unit = "H"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = false
+            quantity = "carrier_frequency_hz"
+            unit = "Hz"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = false
+            quantity = "control_period_s"
+            unit = "s"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = false
+            quantity = "current_limit_a"
+            unit = "A"
+            upper = "none"
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = false
+            quantity = "timestep_s"
+            unit = "s"
+            upper = 1.0e-6
+            upper_inclusive = true
+            [[model_contracts.scientific_contract.validity_domain.bounds]]
+            lower = 0.0
+            lower_inclusive = false
+            quantity = "end_time_s"
+            unit = "s"
+            upper = "none"
+            upper_inclusive = true
+
+[catalogue_profile_snapshot]
+owner_api = "AIMORACatalogs.available_assets/asset"
+profile_count = 18
+qualification_inferred = false
+source_revision = "9e614609a1ad5af5b75940b372e41239c590c56c"
+
+[[catalogue_profiles]]
+assigned_packet = "GUI142 model representation; GUI190 runtime/result integration"
+canonical_unit_schema_binding = "not verified"
+common_parameter_names = ["orientation", "parameter_status", "rights", "uncertainty_kind", "uncertainty_statement"]
+equipment_class = "switch_detailed_voltage_source_converter"
+id = "extended_vsc_control_filter_platform"
+licence = "PolyForm-Noncommercial-1.0.0"
+manufacturer = "none declared"
+provenance = "AIMORA-authored generic SI controller, filter, neutral, protection, plant-interface, and disturbance inputs; no manufacturer, proprietary, protected-standard, or certified values"
+runtime_lowering = "not verified"
+source_owner = "AIMORAResources/AIMORACatalogs"
+source_path = "catalogs/generic/extended_vsc_control_filter_platform.toml"
+
+    [[catalogue_profiles.study_facets]]
+    fidelity = "SwitchingDetailed"
+    initializer = "unknown"
+    parameter_names = ["controller_families", "fidelity", "filter_families", "parameter_source", "parameter_transformation", "parameter_uncertainty", "public_case_carrier_frequency_hz", "public_case_control_period_s", "public_case_count", "public_case_duration_s", "public_case_timestep_s", "representation", "selected_harmonic_orders", "sequence_orders", "supported_combination_count", "unsupported_phenomena", "validity", "wire_forms"]
+    qualification = "not inferred from catalogue"
+    representation = "instantaneous_carrier_switching_detailed"
+    study = "emt"
+[[catalogue_profiles]]
+assigned_packet = "GUI142 model representation; GUI190 runtime/result integration"
+canonical_unit_schema_binding = "not verified"
+common_parameter_names = ["orientation", "parameter_status", "rights", "uncertainty_kind", "uncertainty_statement"]
+equipment_class = "power_semiconductor_bridge_topology"
+id = "generic_bridge_topology_library"
+licence = "PolyForm-Noncommercial-1.0.0"
+manufacturer = "none declared"
+provenance = "AIMORA-authored generic oriented connection and state contracts with synthetic public case parameters; no manufacturer, proprietary, certified, or third-party equipment values"
+runtime_lowering = "not verified"
+source_owner = "AIMORAResources/AIMORACatalogs"
+source_path = "catalogs/generic/generic_bridge_topology_library.toml"
+
+    [[catalogue_profiles.study_facets]]
+    fidelity = "SwitchingDetailed"
+    initializer = "unknown"
+    parameter_names = ["cascaded_cell_count_max", "cascaded_cell_count_min", "families", "fidelity", "group_count_max", "group_count_min", "parameter_source", "parameter_transformation", "parameter_uncertainty", "passive_position_count_max", "phase_count_max", "phase_count_min", "public_case_timestep_s", "public_case_topology_count", "public_case_valve_position_count", "representation", "result_schema", "topology_schema", "unsupported_phenomena", "validity", "valve_position_count_max"]
+    qualification = "not inferred from catalogue"
+    representation = "compositional_power_semiconductor_bridge_topology"
+    study = "emt"
+[[catalogue_profiles]]
+assigned_packet = "GUI142 model representation; GUI190 runtime/result integration"
+canonical_unit_schema_binding = "not verified"
+common_parameter_names = ["parameter_status", "phase_basis", "rights", "uncertainty_kind", "units", "validity"]
+equipment_class = "line_fit_preparation"
+id = "generic_coupled_line_fitting_passivity"
+licence = "PolyForm-Noncommercial-1.0.0"
+manufacturer = "none declared"
+provenance = "AIMORA-authored synthetic L200 overhead, cable, and mixed-route segment products; no vendor or protected-standard data"
+runtime_lowering = "not verified"
+source_owner = "AIMORAResources/AIMORACatalogs"
+source_path = "catalogs/generic/coupled_line_fitting_passivity.toml"
+
+    [[catalogue_profiles.study_facets]]
+    fidelity = "immutable_frequency_domain_preparation"
+    initializer = "unknown"
+    parameter_names = ["candidate_pole_orders", "continuous_passivity_certificate", "enforcement", "fidelity", "frequency_count", "frequency_domain_hz", "maximum_direct_term_singular_value", "maximum_pole_relocation_sweeps", "physical_admittance_enforcement_perturbation_limit", "public_products", "relative_fit_error_limit", "representation", "unsupported_phenomena"]
+    qualification = "not inferred from catalogue"
+    representation = "complete_reciprocal_shared_pole_two_terminal_scattering"
+    study = "line_fitting"
+[[catalogue_profiles]]
+assigned_packet = "GUI142 model representation; GUI190 runtime/result integration"
+canonical_unit_schema_binding = "not verified"
+common_parameter_names = ["declared_soil_resistivity_alternative_ohm_m", "parameter_status", "phase_basis", "rights", "terminal_current_orientation", "uncertainty_kind", "uncertainty_set_complete", "units", "unknown_uncertainty_explicit", "validity"]
+equipment_class = "frequency_dependent_line_runtime"
+id = "generic_coupled_line_runtime"
+licence = "PolyForm-Noncommercial-1.0.0"
+manufacturer = "none declared"
+provenance = "AIMORA-authored synthetic L200/L205 overhead, cable, and separately executed mixed-route products; no vendor, protected-standard, ATP, PSCAD, or ULM data"
+runtime_lowering = "not verified"
+source_owner = "AIMORAResources/AIMORACatalogs"
+source_path = "catalogs/generic/coupled_line_runtime.toml"
+
+    [[catalogue_profiles.study_facets]]
+    fidelity = "full_sending_receiving_mutual_coupling"
+    initializer = "exact_discrete_sinusoidal_operating_point"
+    parameter_names = ["accepted_mutation", "default_timestep_s", "discretization", "events", "fidelity", "frequency_domain_hz", "initialization", "mixed_route_policy", "outputs", "public_products", "representation", "restart", "terminal_mapping", "uncertainty_execution", "unsupported_phenomena"]
+    qualification = "not inferred from catalogue"
+    representation = "complete_reciprocal_coupled_phase_domain_bilinear_norton_runtime"
+    study = "emt"
+[[catalogue_profiles]]
+assigned_packet = "GUI142 model representation; GUI190 runtime/result integration"
+canonical_unit_schema_binding = "not verified"
+common_parameter_names = ["clock_tick_s", "current_orientation", "delay_s", "delay_ticks", "event_time_s", "families", "nominal_frequency_hz", "parameter_natures", "parameter_status", "phase_order", "public_cases", "rights", "sample_period_ticks", "sample_rate_hz", "timestep_s", "uncertainty", "validity", "voltage_orientation", "window_sample_count"]
+equipment_class = "emt_instrument_and_measurement_chain_family"
+id = "generic_emt_measurement_chains"
+licence = "PolyForm-Noncommercial-1.0.0"
+manufacturer = "none declared"
+provenance = "AIMORA-authored synthetic A200 public products with explicit SI apparatus, burden, filter, clock, quantizer, estimator, file, uncertainty, and limit declarations; no vendor, field, protected-standard, ATP, or PSCAD data"
+runtime_lowering = "not verified"
+source_owner = "AIMORAResources/AIMORACatalogs"
+source_path = "catalogs/generic/measurement_chains.toml"
+
+    [[catalogue_profiles.study_facets]]
+    fidelity = "explicit_instrument_loading_and_causal_sampled_measurement"
+    initializer = "explicit_transformer_or_transducer_state_and_exact_clock_origin"
+    parameter_names = ["digital_outputs", "event", "fidelity", "file_output", "initialization", "outputs", "physical_families", "representation", "restart", "unsupported_phenomena"]
+    qualification = "not inferred from catalogue"
+    representation = "coupled_physical_instrument_or_electronic_loading_then_accepted_step_analog_and_exact_clocked_digital_chain"
+    study = "emt"
+[[catalogue_profiles]]
+assigned_packet = "GUI142 model representation; GUI190 runtime/result integration"
+canonical_unit_schema_binding = "not verified"
+common_parameter_names = ["orientation", "parameter_status", "rights", "uncertainty_kind", "uncertainty_statement"]
+equipment_class = "power_semiconductor_switch"
+id = "generic_extended_semiconductor_commutation"
+licence = "PolyForm-Noncommercial-1.0.0"
+manufacturer = "none declared"
+provenance = "AIMORA-authored synthetic generic parameter set; no measured, manufacturer, proprietary, certified, or third-party device values"
+runtime_lowering = "not verified"
+source_owner = "AIMORAResources/AIMORACatalogs"
+source_path = "catalogs/generic/extended_semiconductor_commutation.toml"
+
+    [[catalogue_profiles.study_facets]]
+    fidelity = "SwitchingDetailed"
+    initializer = "unknown"
+    parameter_names = ["ambient_temperature_k", "fidelity", "initial_recovered_charge_c", "initial_temperature_k", "junction_family", "junction_grading_exponent", "junction_voltage_v", "off_conductance_s", "on_conductance_s", "parameter_source", "parameter_transformation", "parameter_uncertainty", "recovered_charge_lifetime_s", "representation", "switching_energy_blocking_voltage_axis_v", "switching_energy_current_axis_a", "switching_energy_temperature_axis_k", "terminal_voltage_max_v", "terminal_voltage_min_v", "thermal_capacitance_j_per_k", "thermal_resistance_k_per_w", "timestep_s", "unsupported_phenomena", "validity", "zero_bias_junction_capacitance_f"]
+    qualification = "not inferred from catalogue"
+    representation = "compositional_power_semiconductor"
+    study = "emt"
+[[catalogue_profiles]]
+assigned_packet = "GUI142 model representation; GUI190 runtime/result integration"
+canonical_unit_schema_binding = "not verified"
+common_parameter_names = ["current_orientation", "families", "mechanical_torque_orientation", "parameter_natures", "parameter_status", "phase_order", "pole_pairs", "public_cases", "rated_frequency_hz", "rated_voltage_v_rms", "rights", "terminal_order", "timestep_s", "uncertainty", "validity"]
+equipment_class = "phase_domain_electromechanical_machine_family"
+id = "generic_modern_machine_families"
+licence = "PolyForm-Noncommercial-1.0.0"
+manufacturer = "none declared"
+provenance = "AIMORA-authored synthetic X200 public products; no manufacturer, utility, protected-standard, ATP, or PSCAD data"
+runtime_lowering = "not verified"
+source_owner = "AIMORAResources/AIMORACatalogs"
+source_path = "catalogs/generic/modern_machine_families.toml"
+
+    [[catalogue_profiles.study_facets]]
+    fidelity = "field_coupled_detailed"
+    initializer = "explicit_typed_machine_initial_state_without_hidden_settling"
+    parameter_names = ["control_state", "electrical_state", "events", "fidelity", "initialization", "mechanical_state", "outputs", "representation", "restart", "unsupported_phenomena"]
+    qualification = "not inferred from catalogue"
+    representation = "three_phase_explicit_neutral_power_invariant_zero_d_q_fixed_step_machine"
+    study = "emt"
+[[catalogue_profiles]]
+assigned_packet = "GUI142 model representation; GUI190 runtime/result integration"
+canonical_unit_schema_binding = "not verified"
+common_parameter_names = ["frequency_hz", "phase_count", "rated_voltage_kv", "thermal_rating_a"]
+equipment_class = "overhead_line"
+id = "generic_overhead_line_132kv"
+licence = "PolyForm-Noncommercial-1.0.0"
+manufacturer = "none declared"
+provenance = "Synthetic engineering example created for the AIMORA public catalog"
+runtime_lowering = "not verified"
+source_owner = "AIMORAResources/AIMORACatalogs"
+source_path = "catalogs/generic/overhead_line_132kv.toml"
+
+    [[catalogue_profiles.study_facets]]
+    fidelity = "unknown"
+    initializer = "unknown"
+    parameter_names = ["earth_resistivity_ohm_m", "frequency_dependence", "representation"]
+    qualification = "not inferred from catalogue"
+    representation = "geometry_required"
+    study = "emt"
+    [[catalogue_profiles.study_facets]]
+    fidelity = "unknown"
+    initializer = "unknown"
+    parameter_names = ["positive_sequence_reactance_ohm_per_km", "positive_sequence_resistance_ohm_per_km", "positive_sequence_susceptance_us_per_km"]
+    qualification = "not inferred from catalogue"
+    representation = "unknown"
+    study = "power_flow"
+    [[catalogue_profiles.study_facets]]
+    fidelity = "unknown"
+    initializer = "unknown"
+    parameter_names = ["zero_sequence_reactance_ohm_per_km", "zero_sequence_resistance_ohm_per_km"]
+    qualification = "not inferred from catalogue"
+    representation = "unknown"
+    study = "short_circuit"
+[[catalogue_profiles]]
+assigned_packet = "GUI142 model representation; GUI190 runtime/result integration"
+canonical_unit_schema_binding = "not verified"
+common_parameter_names = ["dc_source_voltage_v", "frequency_hz", "grid_line_line_rms_v", "parameter_status", "phase_count", "rated_power_kva", "uncertainty_kind", "uncertainty_statement", "wire_count"]
+equipment_class = "three_phase_two_level_voltage_source_converter"
+id = "generic_three_phase_two_level_vsc_50kva"
+licence = "PolyForm-Noncommercial-1.0.0"
+manufacturer = "none declared"
+provenance = "AIMORA-authored synthetic engineering parameter set for the public switch-detailed VSC case; it contains no measured, manufacturer, certified, or third-party values"
+runtime_lowering = "not verified"
+source_owner = "AIMORAResources/AIMORACatalogs"
+source_path = "catalogs/generic/three_phase_two_level_vsc_50kva.toml"
+
+    [[catalogue_profiles.study_facets]]
+    fidelity = "SwitchingDetailed"
+    initializer = "unknown"
+    parameter_names = ["active_power_reference_w", "carrier_frequency_hz", "commutation_dead_time_s", "control_delay_s", "control_family", "control_period_s", "current_limit_a", "dc_link_capacitance_f", "dc_source_resistance_ohm", "fidelity", "filter_arrangement", "filter_inductance_h", "filter_resistance_ohm", "grid_source_resistance_ohm", "modulation", "reactive_power_reference_var", "representation", "semiconductor_model", "timestep_s", "transformer_leakage_inductance_h", "transformer_leakage_resistance_ohm", "unsupported_phenomena", "valid_dc_link_voltage_max_v", "valid_dc_link_voltage_min_v", "valid_frequency_max_hz", "valid_frequency_min_hz", "valid_grid_line_line_rms_max_v", "valid_grid_line_line_rms_min_v"]
+    qualification = "not inferred from catalogue"
+    representation = "three_phase_two_level_voltage_source_converter"
+    study = "emt"
+[[catalogue_profiles]]
+assigned_packet = "GUI142 model representation; GUI190 runtime/result integration"
+canonical_unit_schema_binding = "not verified"
+common_parameter_names = ["cooling", "frequency_hz", "high_voltage_kv", "low_voltage_kv", "rated_power_mva", "vector_group"]
+equipment_class = "two_winding_transformer"
+id = "generic_transformer_10mva"
+licence = "PolyForm-Noncommercial-1.0.0"
+manufacturer = "none declared"
+provenance = "Synthetic engineering example created for the AIMORA public catalog"
+runtime_lowering = "not verified"
+source_owner = "AIMORAResources/AIMORACatalogs"
+source_path = "catalogs/generic/transformer_10mva.toml"
+
+    [[catalogue_profiles.study_facets]]
+    fidelity = "unknown"
+    initializer = "unknown"
+    parameter_names = ["leakage_inductance_high_h", "leakage_inductance_low_h", "magnetizing_current_pu", "saturation_model"]
+    qualification = "not inferred from catalogue"
+    representation = "unknown"
+    study = "emt"
+    [[catalogue_profiles.study_facets]]
+    fidelity = "unknown"
+    initializer = "unknown"
+    parameter_names = ["no_load_loss_kw", "reactance_pu", "resistance_pu", "tap_max_pu", "tap_min_pu", "tap_step_pu"]
+    qualification = "not inferred from catalogue"
+    representation = "unknown"
+    study = "power_flow"
+    [[catalogue_profiles.study_facets]]
+    fidelity = "unknown"
+    initializer = "unknown"
+    parameter_names = ["neutral_grounding", "positive_sequence_impedance_pu", "zero_sequence_impedance_pu"]
+    qualification = "not inferred from catalogue"
+    representation = "unknown"
+    study = "short_circuit"
+[[catalogue_profiles]]
+assigned_packet = "GUI142 model representation; GUI190 runtime/result integration"
+canonical_unit_schema_binding = "not verified"
+common_parameter_names = ["parameter_natures", "parameter_status", "phase_basis", "public_case", "rated_frequency_hz", "rated_power_va", "rated_voltage_v", "rights", "terminal_current_orientation", "tier", "timestep_s", "uncertainty", "validity"]
+equipment_class = "multiwinding_transformer_apparatus"
+id = "generic_transformer_bctran_terminal"
+licence = "PolyForm-Noncommercial-1.0.0"
+manufacturer = "none declared"
+provenance = "AIMORA-authored synthetic T200 public product; exact pair-test reconstruction inputs with no vendor, measurement, protected-standard, ATP, or PSCAD data"
+runtime_lowering = "not verified"
+source_owner = "AIMORAResources/AIMORACatalogs"
+source_path = "catalogs/generic/transformer_bctran_terminal.toml"
+
+    [[catalogue_profiles.study_facets]]
+    fidelity = "bctran_terminal"
+    initializer = "explicit_deenergized_or_model_consistent_sinusoidal"
+    parameter_names = ["event", "fidelity", "initialization", "outputs", "phase_count", "representation", "restart", "terminal_count", "test_reconstruction", "unsupported_phenomena", "winding_count"]
+    qualification = "not inferred from catalogue"
+    representation = "positive_and_zero_sequence_pair_test_terminal_matrix"
+    study = "emt"
+[[catalogue_profiles]]
+assigned_packet = "GUI142 model representation; GUI190 runtime/result integration"
+canonical_unit_schema_binding = "not verified"
+common_parameter_names = ["parameter_natures", "parameter_status", "public_case", "rated_frequency_hz", "rated_power_va", "rated_voltage_v", "rights", "terminal_current_orientation", "tier", "timestep_s", "uncertainty", "validity"]
+equipment_class = "represented_transformer_ladder"
+id = "generic_transformer_grey_box_ladder"
+licence = "PolyForm-Noncommercial-1.0.0"
+manufacturer = "none declared"
+provenance = "AIMORA-authored synthetic T200 public product; exact physical R-L-C-G ladder with no vendor, measured, protected-standard, ATP, or PSCAD response"
+runtime_lowering = "not verified"
+source_owner = "AIMORAResources/AIMORACatalogs"
+source_path = "catalogs/generic/transformer_grey_box_ladder.toml"
+
+    [[catalogue_profiles.study_facets]]
+    fidelity = "grey_box_ladder"
+    initializer = "explicit_deenergized_or_model_consistent_sinusoidal"
+    parameter_names = ["event", "external_terminal_count", "fidelity", "identification_residual_relative", "initialization", "outputs", "representation", "represented_branch_count", "represented_node_count", "restart", "unsupported_phenomena"]
+    qualification = "not inferred from catalogue"
+    representation = "physical_RLCG_ladder_with_explicit_internal_nodes"
+    study = "emt"
+[[catalogue_profiles]]
+assigned_packet = "GUI142 model representation; GUI190 runtime/result integration"
+canonical_unit_schema_binding = "not verified"
+common_parameter_names = ["magnetic_sign", "parameter_natures", "parameter_status", "public_case", "rated_frequency_hz", "rated_power_va", "rated_voltage_v", "rights", "terminal_current_orientation", "tier", "timestep_s", "uncertainty", "validity"]
+equipment_class = "nonlinear_core_transformer_apparatus"
+id = "generic_transformer_hybrid"
+licence = "PolyForm-Noncommercial-1.0.0"
+manufacturer = "none declared"
+provenance = "AIMORA-authored synthetic T200 public product; direct SI electrical matrices and piecewise magnetic graph with no vendor, measurement, protected-standard, ATP, or PSCAD data"
+runtime_lowering = "not verified"
+source_owner = "AIMORAResources/AIMORACatalogs"
+source_path = "catalogs/generic/transformer_hybrid.toml"
+
+    [[catalogue_profiles.study_facets]]
+    fidelity = "hybrid_transformer"
+    initializer = "explicit_deenergized_or_coupled_model_consistent_sinusoidal"
+    parameter_names = ["event", "fidelity", "initialization", "magnetic_branch_count", "material", "outputs", "representation", "restart", "terminal_count", "unsupported_phenomena"]
+    qualification = "not inferred from catalogue"
+    representation = "terminal_leakage_capacitance_and_topological_nonlinear_core"
+    study = "emt"
+[[catalogue_profiles]]
+assigned_packet = "GUI142 model representation; GUI190 runtime/result integration"
+canonical_unit_schema_binding = "not verified"
+common_parameter_names = ["instantaneous_voltage_basis", "parameter_natures", "parameter_status", "public_case", "rated_frequency_hz", "rated_power_va", "rated_voltage_v", "rights", "terminal_current_orientation", "tier", "timestep_s", "uncertainty", "validity"]
+equipment_class = "transformer_reactor_apparatus"
+id = "generic_transformer_low_frequency_terminal"
+licence = "PolyForm-Noncommercial-1.0.0"
+manufacturer = "none declared"
+provenance = "AIMORA-authored synthetic T200 public product; direct SI matrices with no vendor, measurement, protected-standard, ATP, or PSCAD data"
+runtime_lowering = "not verified"
+source_owner = "AIMORAResources/AIMORACatalogs"
+source_path = "catalogs/generic/transformer_low_frequency_terminal.toml"
+
+    [[catalogue_profiles.study_facets]]
+    fidelity = "low_frequency_terminal"
+    initializer = "explicit_deenergized_or_model_consistent_sinusoidal"
+    parameter_names = ["event", "fidelity", "initialization", "outputs", "representation", "restart", "terminal_count", "unsupported_phenomena"]
+    qualification = "not inferred from catalogue"
+    representation = "complete_coupled_terminal_RLCG_matrix"
+    study = "emt"
+[[catalogue_profiles]]
+assigned_packet = "GUI142 model representation; GUI190 runtime/result integration"
+canonical_unit_schema_binding = "not verified"
+common_parameter_names = ["magnetic_sign", "parameter_natures", "parameter_status", "public_case", "rated_frequency_hz", "rated_power_va", "rated_voltage_v", "rights", "terminal_current_orientation", "tier", "timestep_s", "uncertainty", "validity"]
+equipment_class = "magnetic_equivalent_circuit_transformer"
+id = "generic_transformer_magnetic_equivalent"
+licence = "PolyForm-Noncommercial-1.0.0"
+manufacturer = "none declared"
+provenance = "AIMORA-authored synthetic T200 public product; explicit electrical and connected magnetic graph data with no vendor, measurement, protected-standard, ATP, or PSCAD data"
+runtime_lowering = "not verified"
+source_owner = "AIMORAResources/AIMORACatalogs"
+source_path = "catalogs/generic/transformer_magnetic_equivalent.toml"
+
+    [[catalogue_profiles.study_facets]]
+    fidelity = "magnetic_equivalent_circuit"
+    initializer = "explicit_deenergized_or_coupled_model_consistent_sinusoidal"
+    parameter_names = ["event", "fidelity", "initialization", "magnetic_branch_count", "magnetic_continuity", "outputs", "representation", "restart", "terminal_count", "unsupported_phenomena"]
+    qualification = "not inferred from catalogue"
+    representation = "coupled_electrical_and_magnetic_equivalent_circuit"
+    study = "emt"
+[[catalogue_profiles]]
+assigned_packet = "GUI142 model representation; GUI190 runtime/result integration"
+canonical_unit_schema_binding = "not verified"
+common_parameter_names = ["parameter_natures", "parameter_status", "public_case", "rated_frequency_hz", "rated_power_va", "rated_voltage_v", "rights", "terminal_current_orientation", "tier", "timestep_s", "uncertainty", "validity"]
+equipment_class = "sectioned_transformer_winding_model"
+id = "generic_transformer_white_box_winding"
+licence = "PolyForm-Noncommercial-1.0.0"
+manufacturer = "none declared"
+provenance = "AIMORA-authored synthetic T200 public product; exact section geometry and complete coupled per-length R-L-C-G matrices with no vendor, measured, protected-standard, ATP, or PSCAD data"
+runtime_lowering = "not verified"
+source_owner = "AIMORAResources/AIMORACatalogs"
+source_path = "catalogs/generic/transformer_white_box_winding.toml"
+
+    [[catalogue_profiles.study_facets]]
+    fidelity = "white_box_winding"
+    initializer = "explicit_deenergized_or_model_consistent_sinusoidal"
+    parameter_names = ["event", "fidelity", "frequency_domain_hz", "initialization", "outputs", "representation", "restart", "section_count_per_winding", "section_length_m", "section_refinement_residual_relative", "unsupported_phenomena", "winding_count"]
+    qualification = "not inferred from catalogue"
+    representation = "geometry_owned_complete_coupled_multiconductor_winding_sections"
+    study = "emt"
+[[catalogue_profiles]]
+assigned_packet = "GUI142 model representation; GUI190 runtime/result integration"
+canonical_unit_schema_binding = "not verified"
+common_parameter_names = ["parameter_natures", "parameter_status", "public_case", "rated_frequency_hz", "rated_power_va", "rated_voltage_v", "rights", "terminal_current_orientation", "tier", "timestep_s", "uncertainty", "validity"]
+equipment_class = "wideband_transformer_terminal_model"
+id = "generic_transformer_wideband_black_box"
+licence = "PolyForm-Noncommercial-1.0.0"
+manufacturer = "none declared"
+provenance = "AIMORA-authored synthetic T200 public product; exact stable reciprocal positive-real realization with no vendor, measured, protected-standard, ATP, or PSCAD response"
+runtime_lowering = "not verified"
+source_owner = "AIMORAResources/AIMORACatalogs"
+source_path = "catalogs/generic/transformer_wideband_black_box.toml"
+
+    [[catalogue_profiles.study_facets]]
+    fidelity = "wideband_black_box"
+    initializer = "explicit_deenergized_or_exact_discrete_sinusoidal_state"
+    parameter_names = ["continuous_passivity_margin_s", "event", "fidelity", "frequency_domain_hz", "initialization", "outputs", "port_count", "representation", "restart", "state_count", "unsupported_phenomena"]
+    qualification = "not inferred from catalogue"
+    representation = "real_stable_reciprocal_positive_real_multiport_state_space"
+    study = "emt"
+[[catalogue_profiles]]
+assigned_packet = "GUI142 model representation; GUI190 runtime/result integration"
+canonical_unit_schema_binding = "not verified"
+common_parameter_names = ["parameter_status", "phase_basis", "rights", "uncertainty_kind", "units", "validity"]
+equipment_class = "line_parameter_route"
+id = "generic_wideband_line_parameter_inputs"
+licence = "PolyForm-Noncommercial-1.0.0"
+manufacturer = "none declared"
+provenance = "AIMORA-authored synthetic SI geometry, material, soil, connection, and route records; no vendor or protected-standard values"
+runtime_lowering = "not verified"
+source_owner = "AIMORAResources/AIMORACatalogs"
+source_path = "catalogs/generic/wideband_line_parameter_inputs.toml"
+
+    [[catalogue_profiles.study_facets]]
+    fidelity = "frequency_domain_parameter_preparation"
+    initializer = "unknown"
+    parameter_names = ["cable_records", "conductor_records", "connection_records", "fidelity", "frequency_domain_hz", "material_records", "maximum_frequency_count", "maximum_route_length_m", "maximum_route_segments", "maximum_soil_layers", "parameter_source", "parameter_transformation", "parameter_uncertainty", "representation", "route_kinds", "soil_records", "unsupported_phenomena"]
+    qualification = "not inferred from catalogue"
+    representation = "coupled_complex_phase_domain_z_y_per_metre"
+    study = "line_parameters"
+
+[equipment_binding_snapshot]
+equipment_count = 14
+owner_api = "AIMORACatalogs.equipment_library_document"
+terminal_compatibility_inferred = false
+
+[[equipment_bindings]]
+assigned_packet = "GUI142 representation inventory; complete native authoring allocation pending audit"
+canonical_terminal_domain_mapping = "not verified; role/direction are not full compatibility"
+category = "annotation"
+equipment_class = "annotation.note"
+id = "aimora://catalog/system/annotation.note@1.0.0"
+scientific_model_binding = "not verified"
+source_path = "AIMORACatalogs/equipment/system.toml"
+symbol_id = "power.terminal"
+
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "none"
+    id = "anchor"
+    role = "annotation"
+[[equipment_bindings]]
+assigned_packet = "GUI142 representation inventory; complete native authoring allocation pending audit"
+canonical_terminal_domain_mapping = "not verified; role/direction are not full compatibility"
+category = "converter"
+equipment_class = "converter.ac_dc"
+id = "aimora://catalog/system/converter.ac_dc@1.0.0"
+scientific_model_binding = "not verified"
+source_path = "AIMORACatalogs/equipment/system.toml"
+symbol_id = "converter.ac_dc"
+
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "bidirectional"
+    id = "ac"
+    role = "electrical"
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "bidirectional"
+    id = "dc"
+    role = "electrical"
+[[equipment_bindings]]
+assigned_packet = "GUI142 representation inventory; complete native authoring allocation pending audit"
+canonical_terminal_domain_mapping = "not verified; role/direction are not full compatibility"
+category = "load"
+equipment_class = "load.static"
+id = "aimora://catalog/system/load.static@1.0.0"
+scientific_model_binding = "not verified"
+source_path = "AIMORACatalogs/equipment/system.toml"
+symbol_id = "load.static"
+
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "input"
+    id = "terminal"
+    role = "electrical"
+[[equipment_bindings]]
+assigned_packet = "GUI142 representation inventory; complete native authoring allocation pending audit"
+canonical_terminal_domain_mapping = "not verified; role/direction are not full compatibility"
+category = "machine"
+equipment_class = "machine.synchronous_generator"
+id = "aimora://catalog/system/machine.synchronous_generator@1.0.0"
+scientific_model_binding = "not verified"
+source_path = "AIMORACatalogs/equipment/system.toml"
+symbol_id = "machine.synchronous_generator"
+
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "output"
+    id = "stator"
+    role = "electrical"
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "bidirectional"
+    id = "shaft"
+    role = "mechanical"
+[[equipment_bindings]]
+assigned_packet = "GUI142 representation inventory; complete native authoring allocation pending audit"
+canonical_terminal_domain_mapping = "not verified; role/direction are not full compatibility"
+category = "current_transformer"
+equipment_class = "measurement.current_transformer"
+id = "aimora://catalog/system/measurement.current_transformer@1.0.0"
+scientific_model_binding = "not verified"
+source_path = "AIMORACatalogs/equipment/system.toml"
+symbol_id = "measurement.current_transformer"
+
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "bidirectional"
+    id = "primary"
+    role = "electrical"
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "output"
+    id = "secondary"
+    role = "electrical"
+[[equipment_bindings]]
+assigned_packet = "GUI142 representation inventory; complete native authoring allocation pending audit"
+canonical_terminal_domain_mapping = "not verified; role/direction are not full compatibility"
+category = "voltage_transformer"
+equipment_class = "measurement.voltage_transformer"
+id = "aimora://catalog/system/measurement.voltage_transformer@1.0.0"
+scientific_model_binding = "not verified"
+source_path = "AIMORACatalogs/equipment/system.toml"
+symbol_id = "measurement.voltage_transformer"
+
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "bidirectional"
+    id = "primary"
+    role = "electrical"
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "output"
+    id = "secondary"
+    role = "electrical"
+[[equipment_bindings]]
+assigned_packet = "GUI142 representation inventory; complete native authoring allocation pending audit"
+canonical_terminal_domain_mapping = "not verified; role/direction are not full compatibility"
+category = "cable"
+equipment_class = "network.cable"
+id = "aimora://catalog/system/network.cable@1.0.0"
+scientific_model_binding = "not verified"
+source_path = "AIMORACatalogs/equipment/system.toml"
+symbol_id = "network.cable"
+
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "bidirectional"
+    id = "from"
+    role = "electrical"
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "bidirectional"
+    id = "to"
+    role = "electrical"
+[[equipment_bindings]]
+assigned_packet = "GUI142 representation inventory; complete native authoring allocation pending audit"
+canonical_terminal_domain_mapping = "not verified; role/direction are not full compatibility"
+category = "bus"
+equipment_class = "power.busbar"
+id = "aimora://catalog/system/power.busbar@1.0.0"
+scientific_model_binding = "not verified"
+source_path = "AIMORACatalogs/equipment/system.toml"
+symbol_id = "power.busbar"
+
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "bidirectional"
+    id = "bus"
+    role = "electrical"
+[[equipment_bindings]]
+assigned_packet = "GUI142 representation inventory; complete native authoring allocation pending audit"
+canonical_terminal_domain_mapping = "not verified; role/direction are not full compatibility"
+category = "grounding"
+equipment_class = "power.ground"
+id = "aimora://catalog/system/power.ground@1.0.0"
+scientific_model_binding = "not verified"
+source_path = "AIMORACatalogs/equipment/system.toml"
+symbol_id = "power.ground"
+
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "bidirectional"
+    id = "terminal"
+    role = "electrical"
+[[equipment_bindings]]
+assigned_packet = "GUI142 representation inventory; complete native authoring allocation pending audit"
+canonical_terminal_domain_mapping = "not verified; role/direction are not full compatibility"
+category = "source"
+equipment_class = "power.source"
+id = "aimora://catalog/system/power.source@1.0.0"
+scientific_model_binding = "not verified"
+source_path = "AIMORACatalogs/equipment/system.toml"
+symbol_id = "power.source"
+
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "output"
+    id = "terminal"
+    role = "electrical"
+[[equipment_bindings]]
+assigned_packet = "GUI142 representation inventory; complete native authoring allocation pending audit"
+canonical_terminal_domain_mapping = "not verified; role/direction are not full compatibility"
+category = "storage"
+equipment_class = "storage.battery"
+id = "aimora://catalog/system/storage.battery@1.0.0"
+scientific_model_binding = "not verified"
+source_path = "AIMORACatalogs/equipment/system.toml"
+symbol_id = "storage.battery"
+
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "bidirectional"
+    id = "dc"
+    role = "electrical"
+[[equipment_bindings]]
+assigned_packet = "GUI142 representation inventory; complete native authoring allocation pending audit"
+canonical_terminal_domain_mapping = "not verified; role/direction are not full compatibility"
+category = "switching"
+equipment_class = "switching.circuit_breaker"
+id = "aimora://catalog/system/switching.circuit_breaker@1.0.0"
+scientific_model_binding = "not verified"
+source_path = "AIMORACatalogs/equipment/system.toml"
+symbol_id = "switching.circuit_breaker"
+
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "bidirectional"
+    id = "line"
+    role = "electrical"
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "bidirectional"
+    id = "load"
+    role = "electrical"
+[[equipment_bindings]]
+assigned_packet = "GUI142 representation inventory; complete native authoring allocation pending audit"
+canonical_terminal_domain_mapping = "not verified; role/direction are not full compatibility"
+category = "switching"
+equipment_class = "switching.disconnector"
+id = "aimora://catalog/system/switching.disconnector@1.0.0"
+scientific_model_binding = "not verified"
+source_path = "AIMORACatalogs/equipment/system.toml"
+symbol_id = "switching.disconnector"
+
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "bidirectional"
+    id = "line"
+    role = "electrical"
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "bidirectional"
+    id = "load"
+    role = "electrical"
+[[equipment_bindings]]
+assigned_packet = "GUI142 representation inventory; complete native authoring allocation pending audit"
+canonical_terminal_domain_mapping = "not verified; role/direction are not full compatibility"
+category = "transformer"
+equipment_class = "transformer.two_winding"
+id = "aimora://catalog/system/transformer.two_winding@1.0.0"
+scientific_model_binding = "not verified"
+source_path = "AIMORACatalogs/equipment/system.toml"
+symbol_id = "transformer.two_winding"
+
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "bidirectional"
+    id = "primary"
+    role = "electrical"
+    [[equipment_bindings.catalogue_terminals]]
+    direction = "bidirectional"
+    id = "secondary"
+    role = "electrical"

@@ -13,6 +13,9 @@ export CatalogEntry,
        study_tabs
 
 include("equipment_library.jl")
+include("equipment_terminals.jl")
+export equipment_terminal_inventory
+export EquipmentTerminalMetadata, EquipmentSymbolMetadata
 
 struct StudyFacet
     study::Symbol
