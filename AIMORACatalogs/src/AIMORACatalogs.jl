@@ -14,6 +14,7 @@ export CatalogEntry,
 
 include("equipment_library.jl")
 include("equipment_terminals.jl")
+include("equipment_authoring.jl")
 export equipment_terminal_inventory
 export EquipmentTerminalMetadata, EquipmentSymbolMetadata
 

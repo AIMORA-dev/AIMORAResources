@@ -96,7 +96,7 @@ function _assembly_parts(assembly, equipment_by_id)
     ]
 end
 
-function native_equipment_library_document()
+function native_equipment_library_document(; authoring::Bool = false)
     document = equipment_library_document()
     equipment_by_id = Dict(item["id"] => item for item in document["equipment"])
     entries = Any[]
@@ -137,6 +137,35 @@ function native_equipment_library_document()
                 "member_count" => length(item["member"]),
             ),
         )
+    end
+    if authoring
+        for spec in EQUIPMENT_AUTHORING
+            index = findfirst(item -> item["id"] == spec.id, entries)
+            if isnothing(index)
+                push!(entries, Dict{String,Any}(
+                    "kind" => "equipment", "id" => spec.id, "scope" => "system",
+                    "category" => spec.category, "label" => spec.label,
+                    "description" => "Canonical circuit equipment: " * spec.label,
+                    "equipment_class" => spec.model, "symbol_id" => spec.symbol,
+                    "designator_prefix" => spec.prefix, "keywords" => [lowercase(spec.label)],
+                    "parts" => [Dict("number" => "AIM-" * spec.prefix, "description" => spec.label,
+                        "unit" => "item", "quantity" => 1)], "member_count" => 0,
+                ))
+            else
+                entries[index]["label"] = spec.label
+                push!(entries[index]["keywords"], lowercase(spec.label))
+                unique!(entries[index]["keywords"])
+            end
+        end
+        push!(entries, Dict{String,Any}(
+            "kind" => "equipment", "id" => "aimora://catalog/system/network.overhead_line@1.0.0",
+            "scope" => "system", "category" => "line", "label" => "Overhead line",
+            "description" => "Overhead-line symbol. A canonical placement model requires line data.",
+            "equipment_class" => "network.overhead_line", "symbol_id" => "network.overhead_line",
+            "designator_prefix" => "OL", "keywords" => ["transmission line", "overhead line"],
+            "parts" => [Dict("number" => "AIM-OL", "description" => "Overhead line", "unit" => "item", "quantity" => 1)],
+            "member_count" => 0,
+        ))
     end
     sort!(entries; by = item -> (item["label"], item["id"]))
     return Dict{String,Any}(

@@ -75,6 +75,10 @@ end
     @test length(native["entries"]) == 16
     @test Dict(item["scope"] => item["count"] for item in native["collections"]) ==
           Dict("system" => 16, "user" => 0, "project" => 0)
+    authored = AIMORACatalogs.native_equipment_library_document(; authoring = true)
+    @test length(authored["entries"]) == 21
+    @test all(spec -> count(entry -> entry["id"] == spec.id, authored["entries"]) == 1,
+        AIMORACatalogs.EQUIPMENT_AUTHORING)
     feeder = only(filter(
         item -> item["id"] ==
                 "aimora://catalog/system/assembly.feeder_bay@1.0.0",
