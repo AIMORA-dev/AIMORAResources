@@ -38,23 +38,23 @@ For projects with multiple views or layers, select their explicit stable canonic
 
 Generated output contains canonical editable drawing records rather than an exported picture. Layout checks that the physical model hash is unchanged. Visual routes do not create connections, alter cable parameters, merge buses or derive topology from crossings. Model validation remains mandatory before generation and after layout.
 
-A trusted model can name a registered visual port explicitly when the author knows which canonical terminal it represents. With the registered bus example’s `project`, `view`, and `layer`, this sends `port.demo` to the right visual port of the busbar:
+A trusted model can name a registered visual port explicitly when the author knows which canonical terminal it represents. With the registered bus example’s `view` and `layer`, the following request sends `port.demo` to the right visual port of the busbar.
 
 ```julia
-symbols = Dict(resolve_schematic_symbols(project).symbols)
-busbar = symbols[ProjectId("bus.demo")]
-anchor = registered_terminal_anchor(ProjectId("port.demo"), busbar, "right")
+binding = DrawingTerminalBinding(ProjectId("port.demo"), "power.busbar", "right")
 request = LayoutRequest(view.identity.id, layer.identity.id, view.provenance;
-    terminal_anchors = [anchor])
+    terminal_bindings = [binding])
 ```
 
-For an existing rotated or scaled drawing projection, supply the supported quarter-turn rotation as integer degrees and its scale as an `ExactDecimal` when computing the anchor. The request uses the resulting offset to place the connected route endpoint. The saved project retains the endpoint geometry and canonical connection identity. Keep the declaration in the trusted model for regeneration.
+The projection stores the explicit canonical terminal, registered symbol and visual port. On regeneration Layout uses the registered symbol and the saved projection’s rotation and scale to place the connected route endpoint, even if the request omits the original declaration. Conflicting visual-port declarations and unknown terminals are rejected. Numeric `terminal_anchors` remain available for trusted models that supply exact drawing offsets.
+
+Standard AC and DC graph nodes use the registered neutral electrical terminal representation. The drawing symbol preserves the node’s graph identity and does not establish additional equipment or connectivity.
 
 ## Current boundary
 
 The generator derives the admitted component inventory from canonical records/assets and typed graphs and creates missing view projections; manually positioned drawing projections are not required. Registered symbols are resolved from explicit catalogue bindings. An explicit `LayoutRequest` and supported semantic-view owner are still required. Missing symbol support and unverified terminal mappings remain bounded diagnostics, not evidence that every electrical device is integrated. Do not interpret successful saving as qualification of a numerical model or study.
 
-The repository includes a structural registered-bus example with one existing typed connection and no manually placed projections. Generate a new project directory with `julia bin/aimora.jl schematic AIMORAResources/docs/examples/registered_bus_schematic.jl MyBusProject`; add `--open` to launch its saved view. The registered bus symbol is distinct from the graph-node representation; automatic canonical-terminal-to-symbol-port mapping and the example's numerical study journey are not qualified. The example reuses public canonical-contract examples, not a private playground or numerical solve.
+The repository includes a structural registered-bus example with one existing typed connection and no manually placed projections. Generate a new project directory with `julia bin/aimora.jl schematic AIMORAResources/docs/examples/registered_bus_schematic.jl MyBusProject`; add `--open` to launch its saved view. The registered bus symbol and the neutral graph-node terminal have distinct identities. Automatic terminal assignment and the example’s numerical study journey remain outside this workflow. The example reuses public canonical-contract examples, not a private playground or numerical solve.
 
 The CLI does not yet provide persistent algorithm-recipe metadata, cancellation, complete obstacle-aware routing metrics or an integrated one-operation desktop undo journey. Native manual editing, installed application behavior and cross-platform regeneration require their own qualification. No mathematical global-optimality or full electrical-model coverage claim is made.
 
