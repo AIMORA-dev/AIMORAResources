@@ -11,6 +11,14 @@ julia bin/aimora.jl schematic network.jl MyProject --open
 
 Directory output uses `MyProject/project.aimora.yaml`. A compact output path ending in `.aimora.yaml` is also supported. An existing output project is not overwritten. Optional `--open` uses the existing Studio launcher after saving; omit it for headless generation.
 
+## Recover a published project after interrupted output
+
+If generation stops before you see its completion message, check the destination you supplied. For directory output, the saved project is `MyProject/project.aimora.yaml`. Open that file through Studio’s File menu or run `julia bin/aimora.jl studio MyProject/project.aimora.yaml`. Studio validates the root and its included sections as ordinary project data. Keep the directory together.
+
+If a retry reports `Refusing to overwrite an existing project`, use the exact project path printed in the error. After checking that it is the intended project, open it directly. Use a new destination when you want a separate generation. A destination without a saved project root can be retried if the destination directory itself is absent.
+
+## Trusted model contract
+
 The model file must define this contract:
 
 ```julia
@@ -29,6 +37,18 @@ end
 For projects with multiple views or layers, select their explicit stable canonical identities instead of `only`. Existing layout modes include initial, full, local and incremental arrangement. Requests can carry node dimensions, labels, manual record identities, repeated bays and rank hints. Choose the appropriate supported mode and constraints explicitly; do not assume a complete reset preserves all manual positioning.
 
 Generated output contains canonical editable drawing records rather than an exported picture. Layout checks that the physical model hash is unchanged. Visual routes do not create connections, alter cable parameters, merge buses or derive topology from crossings. Model validation remains mandatory before generation and after layout.
+
+A trusted model can name a registered visual port explicitly when the author knows which canonical terminal it represents. With the registered bus example’s `project`, `view`, and `layer`, this sends `port.demo` to the right visual port of the busbar:
+
+```julia
+symbols = Dict(resolve_schematic_symbols(project).symbols)
+busbar = symbols[ProjectId("bus.demo")]
+anchor = registered_terminal_anchor(ProjectId("port.demo"), busbar, "right")
+request = LayoutRequest(view.identity.id, layer.identity.id, view.provenance;
+    terminal_anchors = [anchor])
+```
+
+For an existing rotated or scaled drawing projection, supply the supported quarter-turn rotation as integer degrees and its scale as an `ExactDecimal` when computing the anchor. The request uses the resulting offset to place the connected route endpoint. The saved project retains the endpoint geometry and canonical connection identity. Keep the declaration in the trusted model for regeneration.
 
 ## Current boundary
 
