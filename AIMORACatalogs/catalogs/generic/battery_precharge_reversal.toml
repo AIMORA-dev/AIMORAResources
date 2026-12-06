@@ -1,0 +1,30 @@
+schema = "aimora.generic_battery_transient.v1"
+provenance = "AIMORA-authored synthetic SI values for the public battery precharge and reversal example."
+
+[pack]
+open_circuit_voltage_v = 800.0
+resistance_ohm = 0.6
+capacity_ah = 50.0
+initial_soc = 0.6
+temperature_c = 25.0
+
+[dc_link]
+capacitance_f = 0.001
+initial_voltage_v = 0.0
+precharge_resistance_ohm = 59.4
+close_fraction = 0.95
+grid_stage_reference_resistance_ohm_per_pole = 1000.0
+
+[grid_stage]
+line_line_rms_v = 400.0
+frequency_hz = 50.0
+carrier_hz = 10000.0
+timestep_s = 0.000002
+end_time_s = 0.160
+reversal_time_s = 0.060
+charge_request_w = -45000.0
+discharge_request_w = 30000.0
+disturbance_start_s = 0.100
+disturbance_end_s = 0.120
+disturbance_voltage_factor = 0.55
+current_reference_limit_a = 75.0
