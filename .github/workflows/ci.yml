@@ -55,9 +55,10 @@ jobs:
           AIMORA_CI_ENGINE_PATH: ${{ runner.temp }}/AIMORA.jl
           AIMORA_CI_FORMATS_PATH: ${{ runner.temp }}/AIMORAPlatform/AIMORAFormats
           AIMORA_CI_PROJECT_PATH: ${{ runner.temp }}/AIMORAPlatform/AIMORAProject
+          AIMORA_CI_REFERENCE_MODELS_PATH: ${{ github.workspace }}/AIMORAReferenceModels
         run: |
           if [[ "${{ matrix.package }}" == "AIMORACases" ]]; then
-            julia --startup-file=no --project=AIMORACases -e 'using Pkg; Pkg.develop([Pkg.PackageSpec(path=ENV["AIMORA_CI_ENGINE_PATH"]), Pkg.PackageSpec(path=ENV["AIMORA_CI_FORMATS_PATH"]), Pkg.PackageSpec(path=ENV["AIMORA_CI_PROJECT_PATH"])]); Pkg.test()'
+            julia --startup-file=no --project=AIMORACases -e 'using Pkg; Pkg.develop([Pkg.PackageSpec(path=ENV["AIMORA_CI_ENGINE_PATH"]), Pkg.PackageSpec(path=ENV["AIMORA_CI_FORMATS_PATH"]), Pkg.PackageSpec(path=ENV["AIMORA_CI_PROJECT_PATH"]), Pkg.PackageSpec(path=ENV["AIMORA_CI_REFERENCE_MODELS_PATH"])]); Pkg.test()'
           else
             julia --startup-file=no --project=${{ matrix.package }} -e 'using Pkg; Pkg.test()'
           fi
