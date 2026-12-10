@@ -1074,6 +1074,24 @@ state = "retained"
 reason = "Reproducible public commutation output with 1689 accepted semiconductor component-work observations. The named catalog case verifies the versioned report of channel, tail, displacement and owned-RC quantities."
 
 [[classification]]
+id = "battery-precharge-trace"
+path = "AIMORACases/examples/emt/battery_precharge_reversal/outputs/precharge.csv"
+state = "retained"
+reason = "Qualified public example output with 89873 accepted rows. It records DC-link charging, signed pack current and contactor closure."
+
+[[classification]]
+id = "battery-grid-connected-trace"
+path = "AIMORACases/examples/emt/battery_precharge_reversal/outputs/grid_connected.csv"
+state = "retained"
+reason = "Qualified public example output with 80001 accepted rows. It records signed pack current and power through reversal, grid disturbance and recovery."
+
+[[classification]]
+id = "battery-pack-current-waveform"
+path = "AIMORACases/examples/emt/battery_precharge_reversal/outputs/pack_current.svg"
+state = "retained"
+reason = "The public battery example renders this figure from its accepted signed pack-current trace to show the reversal and grid-disturbance response."
+
+[[classification]]
 id = "generated-build-products"
 glob = "**/build/**"
 state = "external"
