@@ -1223,3 +1223,14 @@ requires_solver = true
 reference_compatible = false
 result_kind = "waveform"
 source_ids = ["aimora-reference:surge-insulation-platform", "validation-suite:surge-insulation-platform"]
+
+[[case]]
+id = "emt_battery_precharge_reversal"
+study = "emt"
+path = "examples/emt/battery_precharge_reversal/run.jl"
+entrypoint = "examples/emt/battery_precharge_reversal/run.jl"
+description = "Battery pack and DC-link precharge, contactor close, and grid-connected charging, reversal, and voltage sag through a switching-detailed converter."
+requires_solver = true
+reference_compatible = false
+result_kind = "waveform"
+source_ids = ["case-input:emt:battery-precharge-reversal"]

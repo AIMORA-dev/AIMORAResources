@@ -1,12 +1,12 @@
 schema = "aimora-source-coverage-v1"
 status = "audited"
 snapshot_date = "2026-08-24"
-source_count = 526
+source_count = 527
 
 [counts_by_kind]
 "atpdraw_case" = 93
 "atpdraw_exa_project" = 52
-"canonical_case_input" = 79
+"canonical_case_input" = 80
 "claimed_external_case" = 63
 "claimed_translation_packet" = 14
 "classic_case" = 16
@@ -19,7 +19,7 @@ source_count = 526
 "aimora_reference" = 15
 
 [counts_by_disposition]
-"example" = 110
+"example" = 111
 "gallery" = 142
 "negative_test" = 3
 "not_a_deck" = 14
@@ -4761,3 +4761,13 @@ path = "tests/fixtures/bpa_emtp/current_zero_switch_compiled_samples.tsv"
 disposition = "oracle_only"
 example_ids = []
 reason = "The compiled current-zero switching trace is retained as interruption-order oracle evidence, not as a standalone Julia-only example."
+
+
+[[source]]
+id = "case-input:emt:battery-precharge-reversal"
+owner = "AIMORACases"
+kind = "canonical_case_input"
+path = "examples/emt/battery_precharge_reversal/run.jl"
+disposition = "example"
+example_ids = ["emt_battery_precharge_reversal"]
+reason = "The AIMORA-authored runner exercises battery precharge and grid-connected reversal and writes the two waveform CSVs."
