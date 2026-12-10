@@ -2,6 +2,8 @@
 include(joinpath(@__DIR__, "..", "..", "load_aimora.jl"))
 using AIMORA
 using AIMORASolvers
+include(joinpath(@__DIR__, "..", "..", "support", "ExampleSupport.jl"))
+using .ExampleSupport: write_waveform_svg
 
 AIMORA.solver_available() || AIMORA.activate_solver!(AIMORASolvers.production_backend())
 const EMT = AIMORA.EMTStudy
@@ -34,6 +36,14 @@ function main(output_dir, step_s)
                 ac.active_power_w[i], ac.converter_current_a[:, i]..., ac.operating_mode[i]), ','))
         end
     end
+    write_waveform_svg(
+        joinpath(output_dir, "pack_current.svg"),
+        ac.time_s,
+        ["Pack" => trace.pack_current_a];
+        title = "Battery pack current after contactor close",
+        x_label = "time after close (s)",
+        y_label = "pack current (A)",
+    )
     println("Main contactor closed at ", pre.contactor_close_time_s, " s")
     println("Pack current extrema (A): ", extrema(trace.pack_current_a))
     println("Peak converter current (A): ", maximum(abs, ac.converter_current_a))

@@ -4,15 +4,19 @@ This generic instantaneous EMT example connects an 800 V, 50 Ah constant-OCV pac
 
 The accepted precharge voltage initializes the grid-connected, two-level switching-detailed converter with a series-L filter, a PLL current controller and a 1 kΩ reference resistor from each DC rail to ground. The case requests −45 kW for charging, then +30 kW for discharge at 60 ms after close. The 400 V line-to-line RMS, 50 Hz grid source falls to 55% of nominal from 100 to 120 ms after close. The default step is 2 µs and the carrier is 10 kHz.
 
-In an AIMORA workspace with the production solver available on the Julia load path, run:
+## Run the example
+
+From this example directory, run `make run` with the production solver available on the Julia load path. To choose an output directory from the workspace root, use the direct command below.
 
 ```sh
 julia AIMORAResources/AIMORACases/examples/emt/battery_precharge_reversal/run.jl ./battery-output
 ```
 
-The default 2 µs run integrates −643.83 J of pack-terminal energy from 40 to 60 ms after close and +661.25 J from 80 to 100 ms. At 1 µs those integrals are −644.54 J and +660.73 J. The public case uses the native switching backend with capacitor-current event solves and backward-Euler damping after abrupt scheduled commutations.
+## Outputs
 
-The case writes `precharge.csv` and `grid_connected.csv`. The second file uses time relative to contactor close. Positive pack current and terminal power denote battery discharge. The SOC and stored energy channels include precharge charge removal. The converter mode reports controller limiting, while the phase current columns report the sampled instantaneous currents.
+In the committed 2 µs output, integrating pack-terminal power from 40 to 60 ms after close gives −643.83 J (charging). From 80 to 100 ms it gives +661.60 J (discharging). A separate 1 µs refinement gives −644.54 J and +660.73 J over the same intervals. The public case uses the native switching backend with capacitor-current event solves and backward-Euler damping after abrupt scheduled commutations.
+
+The case writes `precharge.csv` with DC-link voltage, pack current and contactor state from the start of precharge. The `grid_connected.csv` file tracks battery and converter behavior with time relative to contactor close. Interpret positive pack current and terminal power as battery discharge and negative values as charging. The SOC and stored energy channels include precharge charge removal. Inspect `pack_current.svg` for current reversal and the pack response to the grid disturbance. The converter mode reports controller limiting, while the phase current columns report the sampled instantaneous currents.
 
 Battery checkpoints are trusted local restart files. The reader checks the Engine and Solver source signatures, Julia version, machine target and word size before loading the study. A source change can require a new checkpoint even when the state layout is identical. Resume a frozen binary with its original producer.
 
