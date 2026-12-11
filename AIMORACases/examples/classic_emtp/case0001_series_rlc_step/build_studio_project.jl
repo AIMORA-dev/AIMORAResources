@@ -65,12 +65,12 @@ function build_series_rlc_studio_project()
     end
     property(name, value) = AssetProperty(FieldPath("electrical." * name), value, source)
     add_device("source", "asset.step_voltage_source", "239609aa-e998-4bdb-9892-39658ac65bfb",
-        "power.step_voltage_source", (0, 0), "1 V step", (-28, 4),
+        "power.step_voltage_source", (0, 0), "1 V step", (12, 4),
         [property("step_voltage", physical("1", "V"; orientation = OrientationInstantaneous))],
         [("positive", "source", [(0, 10), (0, 35)]),
          ("negative", "reference", [(0, -10), (0, -35), (50, -35)])])
     add_device("series", "asset.series_rl_branch", "5a722051-757a-49e2-ade9-642d36beb69c",
-        "passive.series_rl_branch", (50, 35), "Series R–L", (32, 45),
+        "passive.series_rl_branch", (50, 35), "Series R–L", (32, 57),
         [property("resistance", physical("1.5811", "ohm")), property("inductance", physical("0.005", "H"))],
         [("in", "source", [(30, 35), (0, 35)]), ("out", "capacitor", [(70, 35), (100, 35)])])
     add_device("capacitor", "asset.shunt_capacitor", "605aa3ce-af5d-4ed7-9f31-cf62b8288788",
