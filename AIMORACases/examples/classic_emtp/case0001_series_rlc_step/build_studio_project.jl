@@ -37,7 +37,8 @@ function build_series_rlc_studio_project()
         [SchemaField("id", SchemaString; required = true)], source))
     push!(records, CanonicalRecord(semantic_view, view_schema,
         [CanonicalField("id", semantic_view.id.value)], source))
-    function add_device(name, model, uuid, symbol, position, caption, caption_at, properties, terminals)
+    function add_device(name, model, uuid, symbol, position, caption, caption_at, properties, terminals;
+        show_values = false)
         owner = id("device." * name)
         type = SemanticTypeId(ns, ProjectId(model), v"1.0.0")
         schema = SemanticSchemaIdentity(UUID(uuid), ns, type.name, type.version)
@@ -61,7 +62,9 @@ function build_series_rlc_studio_project()
         push!(projections, DrawingProjection(id("drawing." * name), view, projection.id,
             layer, point(position...), parse_exact_decimal("0"), parse_exact_decimal("1"), source;
             terminal_bindings = bindings))
-        push!(labels, DrawingLabel(id("label." * name), view, layer, point(caption_at...), caption, source))
+        push!(labels, DrawingLabel(id("label." * name), view, layer, point(caption_at...), caption, source;
+            bound_owner = show_values ? owner.id : nothing,
+            bound_field = show_values ? "electrical_values" : nothing))
     end
     property(name, value) = AssetProperty(FieldPath("electrical." * name), value, source)
     add_device("source", "asset.step_voltage_source", "239609aa-e998-4bdb-9892-39658ac65bfb",
@@ -72,7 +75,8 @@ function build_series_rlc_studio_project()
     add_device("series", "asset.series_rl_branch", "5a722051-757a-49e2-ade9-642d36beb69c",
         "passive.series_rl_branch", (50, 35), "Series R–L", (32, 57),
         [property("resistance", physical("1.5811", "ohm")), property("inductance", physical("0.005", "H"))],
-        [("in", "source", [(30, 35), (0, 35)]), ("out", "capacitor", [(70, 35), (100, 35)])])
+        [("in", "source", [(30, 35), (0, 35)]), ("out", "capacitor", [(70, 35), (100, 35)])];
+        show_values = true)
     add_device("capacitor", "asset.shunt_capacitor", "605aa3ce-af5d-4ed7-9f31-cf62b8288788",
         "passive.shunt_capacitor", (100, 0), "5 µF capacitor", (112, 4),
         [property("capacitance", physical("0.000005", "F"))],
