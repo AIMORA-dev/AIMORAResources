@@ -11,7 +11,7 @@ const columns = ("schema", "kind", "family", "id", "version", "study_scope", "in
     "symbol", "terminals", "search", "placement", "editing", "validation", "studio_execution",
     "gap", "edition", "national_adoption", "manufacturer", "factory_tests", "measured_traces",
     "benchmark", "tolerance", "redistribution", "source", "sha256",
-    "public_constructor", "graphic_reference", "definition_sha256")
+    "public_constructor", "graphic_reference", "definition_sha256", "source_files", "source_set_sha256")
 
 digest(path) = bytes2hex(sha256(replace(read(path, String), "\r\n" => "\n")))
 list(items) = join(items, " | ")
@@ -20,10 +20,12 @@ function row!(rows, kind, family, id, source, hash; version="", studies="", inpu
         search="", placement="unmapped", editing="unmapped", validation="unverified",
         execution="unverified", gap="No qualified Studio adapter for this record",
         manufacturer="unknown", rights="verify separately", benchmark="unknown",
-        constructor="", graphic="", definition="")
-    values = ("2", kind, family, id, version, studies, inputs, symbol, ports, search, placement,
+        constructor="", graphic="", definition="", files=source, source_set=hash)
+    tolerance = kind in ("drawing variant", "drawing declaration", "library card", "assembly",
+        "source inventory", "enumeration", "enumeration value") ? "not applicable" : "unknown"
+    values = ("3", kind, family, id, version, studies, inputs, symbol, ports, search, placement,
         editing, validation, execution, gap, "unverified", "unverified", manufacturer, "unknown",
-        "unknown", benchmark, "unknown", rights, source, hash, constructor, graphic, definition)
+        "unknown", benchmark, tolerance, rights, source, hash, constructor, graphic, definition, files, source_set)
     @assert length(values) == length(columns)
     push!(rows, join(quote_csv.(values), ","))
 end
@@ -40,13 +42,40 @@ const machine_models = Dict(
     "permanent_magnet_synchronous"=>"PermanentMagnetSynchronousMachine",
     "doubly_fed_induction"=>"DoublyFedInductionMachine", "synchronous_condenser"=>"SynchronousCondenserMachine")
 
+const measurements = Dict(
+    "linear_ct"=>"LinearCurrentTransformerMeasurement",
+    "saturating_ct"=>"MagneticCurrentTransformerMeasurement",
+    "inductive_vt"=>"InductiveVoltageTransformerMeasurement",
+    "cvt_transient"=>"CouplingCapacitorVoltageTransformerMeasurement",
+    "electronic_current"=>"ElectronicCurrentSensorMeasurement",
+    "electronic_voltage"=>"ElectronicVoltageSensorMeasurement",
+    "three_phase_chain"=>"ThreePhaseSampledMeasurement")
+
+function source_set(base, paths; prefix="")
+    files = sort!(unique(replace(relpath(path,base), '\\'=>'/') for path in paths))
+    records = [prefix * file * "=" * digest(joinpath(base,file)) for file in files]
+    hash = length(files) == 1 ? digest(joinpath(base,only(files))) : bytes2hex(sha256(join(records,"\n")))
+    return (files=list(prefix .* files), source_set=hash)
+end
+
 function example!(rows, cases, case, family; tier=nothing)
     startswith(case,"emt_") || error("Unexpected example identifier")
-    source = "AIMORACases/examples/emt/" * chop(case; head=4,tail=0) * "/outputs/summary.md"
+    directory = family == "MeasurementChains" ? case : chop(case; head=4,tail=0)
+    source = "AIMORACases/examples/emt/" * directory * "/outputs/summary.md"
     path = joinpath(dirname(root), source)
     summary = read(path,String)
     startswith(summary, "# " * case * " ") || error("Review example identity for $case")
-    if isnothing(tier)
+    sources = [path]
+    if family == "MeasurementChains"
+        variant = measurements[chopprefix(case,"emt_measurement_")]
+        runner = joinpath(dirname(dirname(path)), "run.jl")
+        support = joinpath(dirname(root), "AIMORACases", "examples", "support", "MeasurementChainExample.jl")
+        occursin("run_measurement_product(output_dir, :$case)",read(runner,String)) || error("Review $case runner")
+        implementation = read(support,String)
+        occursin(":$case",implementation) && occursin("MeasurementExamples.$variant",implementation) ||
+            error("Review $case mapping")
+        append!(sources,[runner,support])
+    elseif isnothing(tier)
         match_family = match(r"`family`: ([a-z_]+)",summary)
         isnothing(match_family) && error("Missing machine family for $case")
         variant = machine_models[only(match_family.captures)]
@@ -56,6 +85,7 @@ function example!(rows, cases, case, family; tier=nothing)
     end
     push!(get!(cases, variant, String[]), case)
     row!(rows,"example",family,case,source,digest(path); studies="EMT", inputs=variant, benchmark=case,
+        source_set(dirname(root),sources)...,
         gap="Archived synthetic case only. No Studio study binding or independent benchmark assigned.")
 end
 
@@ -108,6 +138,10 @@ function studio!(rows, cases)
             for case in asset.common[:public_cases]
                 example!(rows,cases,case,"ModernMachines")
             end
+        elseif asset.id == :generic_emt_measurement_chains
+            for case in asset.common[:public_cases]
+                example!(rows,cases,case,"MeasurementChains")
+            end
         elseif get(asset.common,:tier,nothing) in keys(transformer_models)
             example!(rows,cases,asset.common[:public_case],"TransformerApparatus"; tier=asset.common[:tier])
         end
@@ -148,12 +182,58 @@ function alternatives!(rows)
     end
 end
 
-# Parse explicit constructor declarations without evaluating source or treating stored
-# state as user input. Macro-generated and implicit constructors need separate review.
-function constructor_signatures()
+# Resolve the literal include forms used by the Engine without evaluating source.
+function included_sources(entry)
+    paths = Set{String}()
+    function visit(path)
+        path in paths && return
+        push!(paths,path)
+        for line in eachline(path)
+            startswith(strip(line),"include(") || continue
+            call = Meta.parse(line)
+            argument = only(call.args[2:end])
+            if argument isa String
+                visit(normpath(dirname(path),argument))
+            elseif argument isa Expr && argument.head == :call && argument.args[1] == :joinpath &&
+                    argument.args[2] isa Expr && argument.args[2].head == :macrocall &&
+                    argument.args[2].args[1] == Symbol("@__DIR__") && all(x->x isa String,argument.args[3:end])
+                visit(normpath(dirname(path),argument.args[3:end]...))
+            else
+                error("Unresolved model include in $path")
+            end
+        end
+    end
+    visit(entry)
+    return sort!(collect(paths))
+end
+
+function declarations(paths)
     signatures = Dict{String,Set{String}}()
-    function inspect(node)
+    sources = Dict{String,String}()
+    function inspect(node,path)
         node isa Expr || return
+        if node.head == :struct
+            name = node.args[2]
+            while name isa Expr && name.head in (:<:, :curly)
+                name = first(name.args)
+            end
+            sources[string(name)] = path
+        elseif node.head == :macrocall
+            macro_id = first(node.args)
+            macro_name = macro_id isa Expr && macro_id.head == :. ?
+                string(last(macro_id.args).value) : string(macro_id)
+            if macro_name == "@enum"
+                name = node.args[3]
+                sources[string(name isa Expr ? first(name.args) : name)] = path
+            elseif macro_name == "@kwdef"
+                declaration = last(node.args)
+                name = declaration.args[2]
+                name isa Expr && name.head == :<: && (name = first(name.args))
+                fields = [replace(string(Base.remove_linenums!(field)), r"\s+"=>" ")
+                    for field in declaration.args[3].args if field isa Expr && field.head in (:(=), :(::))]
+                push!(get!(signatures,string(name),Set{String}()),string(name,"(; ",join(fields,", "),")"))
+            end
+        end
         if node.head in (:function, :(=))
             signature = node.args[1]
             call = signature
@@ -170,17 +250,15 @@ function constructor_signatures()
             return
         end
         node.head in (:toplevel, :module, :block, :struct, :macrocall) || return
-        foreach(inspect, node.args)
+        foreach(child->inspect(child,path), node.args)
     end
-    for (dir, _, files) in walkdir(joinpath(engine,"models")), file in files
-        endswith(file, ".jl") || continue
-        inspect(Meta.parseall(read(joinpath(dir,file),String)))
+    for path in paths
+        inspect(Meta.parseall(read(path,String)),path)
     end
-    return Dict(key => list(sort!(collect(values))) for (key,values) in signatures)
+    return sources, Dict(key => list(sort!(collect(values))) for (key,values) in signatures)
 end
 
 function engine!(rows, cases)
-    constructors = constructor_signatures()
     for (dir, _, files) in walkdir(joinpath(engine,"models")), file in files
         endswith(file, ".jl") || continue
         path = joinpath(dir, file)
@@ -193,6 +271,9 @@ function engine!(rows, cases)
             isdefined(AIMORA, Symbol(family)) || continue
             owner = getfield(AIMORA,Symbol(family))
             owner isa Module || continue
+            paths = included_sources(path)
+            sources, constructors = declarations(paths)
+            evidence = source_set(engine,paths;prefix="AIMORA.jl/src/")
             for name in names(owner)
                 isdefined(owner,name) || continue
                 type = getfield(owner,name)
@@ -204,7 +285,9 @@ function engine!(rows, cases)
                     type <: Enum ? "enumeration" : name in devices ? "device law" :
                     family == "ConverterSystems" && endswith(string(name),"Study") ? "converter study" :
                     endswith(string(name), "Parameters") ? "parameter set" : "support or contract type"
-                row!(rows, kind, family, string(family,".",name), "AIMORA.jl/src/" * relative, digest(path);
+                declaring = sources[string(nameof(type))]
+                location = "AIMORA.jl/src/" * replace(relpath(declaring,engine), '\\'=>'/')
+                row!(rows, kind, family, string(family,".",name), location, digest(declaring); evidence...,
                     inputs=fields, search=name, benchmark=list(sort(get(cases,string(name),["unknown"]))),
                     constructor=get(constructors,string(name),""), gap=kind == "transformer variant" ?
                         "Drawing nameplates have no apparatus lowering or study binding" :
@@ -212,10 +295,14 @@ function engine!(rows, cases)
                 type <: Enum || continue
                 for item in instances(type)
                     selection, contract = get(selectors,name,("enumeration value",string(name)))
+                    constructor = get(constructors,last(split(contract,'.')),"")
+                    if name in (:ExtendedVSCControllerFamily, :ExtendedVSCFilterFamily)
+                        occursin("family::",constructor) || error("Missing keyword contract for $item")
+                    end
                     row!(rows, selection, family,
-                        string(family,".",name,".",item), "AIMORA.jl/src/" * relative, digest(path);
+                        string(family,".",name,".",item), location, digest(declaring); evidence...,
                         inputs=contract, search=item,
-                        benchmark=list(sort(get(cases,string(item),["unknown"]))), constructor=get(constructors,last(split(contract,'.')),""),
+                        benchmark=list(sort(get(cases,string(item),["unknown"]))), constructor,
                         gap=selection == "machine variant" ?
                             "Explicit neutral and shaft data require a study adapter" :
                             haskey(selectors,name) ? "No qualified Studio selection or study binding" :
@@ -231,23 +318,50 @@ function generate()
     cases = Dict{String,Vector{String}}()
     studio!(rows, cases)
     engine!(rows, cases)
+    Set(string.(instances(AIMORA.MeasurementChains.MeasurementProductFamily))) == Set(values(measurements)) ||
+        error("Review measurement family names")
+    all(name -> length(cases[name]) == 1, values(measurements)) || error("Review measurement examples")
     all(name -> haskey(cases,name), values(transformer_models)) || error("Missing transformer example")
     Set(string.(instances(AIMORA.ModernMachines.ModernMachineFamily))) == Set(values(machine_models)) ||
         error("Review machine family names")
     alternatives!(rows)
     allunique(rows) || error("Repeated model inventory row")
-    count(startswith("\"2\",\"transformer variant\""),rows) == 7 || error("Review transformer variant coverage")
-    count(startswith("\"2\",\"machine variant\""),rows) == 6 || error("Review modern machine coverage")
-    count(startswith("\"2\",\"example\",\"ModernMachines\""),rows) == 7 ||
+    count(startswith("\"3\",\"transformer variant\""),rows) == 7 || error("Review transformer variant coverage")
+    count(startswith("\"3\",\"machine variant\""),rows) == 6 || error("Review modern machine coverage")
+    count(startswith("\"3\",\"example\",\"ModernMachines\""),rows) == 7 ||
         error("Review modern machine example coverage")
-    count(startswith("\"2\",\"example\",\"TransformerApparatus\""),rows) == 7 ||
+    count(startswith("\"3\",\"example\",\"TransformerApparatus\""),rows) == 7 ||
         error("Review transformer example coverage")
     return join(columns,",") * "\n" * join(sort!(rows),"\n") * "\n"
+end
+
+function check_included_sources()
+    mktempdir() do directory
+        entry = joinpath(directory,"family.jl")
+        contract = joinpath(directory,"contract.jl")
+        validation = joinpath(directory,"validation.jl")
+        write(entry, "module Family\ninclude(joinpath(@__DIR__, \"contract.jl\"))\nend\n")
+        write(contract, "Base.@kwdef struct Settings\n    gain::Float64 = 1.0\nend\ninclude(\"validation.jl\")\n")
+        write(validation, "valid(x) = x.gain >= 0\n")
+        paths = included_sources(entry)
+        @assert Set(paths) == Set([entry,contract,validation])
+        sources, signatures = declarations(paths)
+        @assert sources["Settings"] == contract && occursin("gain::Float64 = 1.0",signatures["Settings"])
+        original = source_set(directory,paths)
+        @assert original == source_set(directory,reverse(paths))
+        write(validation, "valid(x) = x.gain > 0\n")
+        revised = source_set(directory,paths)
+        @assert revised.source_set != original.source_set
+        write(contract,replace(read(contract,String),"1.0"=>"2.0"))
+        @assert source_set(directory,paths).source_set != revised.source_set
+        @assert occursin("gain::Float64 = 2.0",last(declarations(paths))["Settings"])
+    end
 end
 
 if abspath(PROGRAM_FILE) == @__FILE__
     csv = generate()
     if ARGS == ["--check"]
+        check_included_sources()
         replace(read(output, String), "\r\n" => "\n") == csv || error("Model inventory changed. Review sources and regenerate coverage.csv")
     elseif isempty(ARGS)
         print(csv)
