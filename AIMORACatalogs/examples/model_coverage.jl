@@ -95,15 +95,22 @@ function studio!(rows, cases)
     graphic_for(id) = haskey(convention["references"],id) ?
         convention["edition"] * " " * convention["references"][id] : "AIMORA original"
     for model in values(equipment_model_definitions())
-        inputs = list(f["field"] * " " * get(f, "unit", get(f, "kind", "choice")) *
-            (f["required"] ? " required" : " optional") for f in model["fields"])
-        ports = list(string(p["role"], " ", join(p["phases"]), " end ", p["end_number"],
+        inputs = list(get(f,"path","nameplate." * f["field"]) * " " *
+            (haskey(f, "columns") ? join([column * " " * unit for (column, unit) in
+                zip(f["columns"], haskey(f, "units") ? f["units"] : fill(f["unit"], length(f["columns"])))], " / ") :
+                get(f, "unit", get(f, "kind", "choice"))) *
+            (haskey(f,"choices") ? " (" * join(f["choices"], " / ") * ")" : "") * (f["required"] ? " required" : " optional") *
+            (haskey(f,"minimum_exclusive") ? " > $(f["minimum_exclusive"])" : "") *
+            (haskey(f,"minimum") ? " >= $(f["minimum"])" : "") *
+            (haskey(f,"default") ? " placement default $(f["default"])" : "") for f in model["fields"])
+        ports = list(string(p["role"], " ", join(p["phases"]),
+            haskey(p,"end_number") ? " end $(p["end_number"])" : " catalogue $(p["catalog_role"])",
             " sequence ", p["sequence"]) for p in model["ports"])
         row!(rows, "drawing variant", model["family"], model["id"], source, digest(joinpath(root, source));
             version=model["version"], inputs, symbol=model["symbol"], ports,
-            search=list([model["label"]; model["aliases"]]), placement="three-phase AC",
+            search=list([model["label"]; model["aliases"]]), placement=get(model,"mode","three-phase AC"),
             editing="Inspector nameplate", validation="application input checks",
-            execution="unavailable", gap=model["study"], graphic=graphic_for(model["symbol"]),
+            execution=model["family"] == "resistor" ? "series RLC resistance only" : "unavailable", gap=model["study"], graphic=graphic_for(model["symbol"]),
             definition=bytes2hex(sha256(equipment_model_signature(model))))
     end
     authoring = "src/equipment_authoring.jl"

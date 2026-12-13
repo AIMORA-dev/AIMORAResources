@@ -18,7 +18,11 @@ function industrial_feeder()
     symbols = AIMORASymbols.load_library(pkgdir(AIMORASymbols)).symbols
     motor_spec = only(s for s in AIMORACatalogs.THREE_PHASE_AUTHORING if s.symbol == "machine.induction_motor")
     catalog[motor_spec.symbol] = motor_spec.id
-    transformer = equipment_model_definitions()["transformer.two_winding"]
+    models = equipment_model_definitions()
+    transformer = models["transformer.two_winding"]
+    nameplates = Dict(m["symbol"] => m for m in values(models) if get(m,"default",false) &&
+        m["mode"] == "three-phase AC")
+    nameplates[transformer["symbol"]] = transformer
     domain = electrical_ac_domain()
     carrier = CarrierIdentity(domain, ProjectId("carrier.three_phase"))
     units = si_unit_registry()
@@ -117,19 +121,14 @@ function industrial_feeder()
             properties = AssetProperty[]
             rating(path, number, unit) = push!(properties, AssetProperty(FieldPath(path),
                 PhysicalValue(ScalarQuantity(dec(number), UnitId(unit), OrientationScalar), src), src))
+            if haskey(nameplates,symbol)
+                definition = nameplates[symbol]
+                fingerprint = bytes2hex(sha256(equipment_model_signature(definition)))
+                for (path,value) in AIMORACatalogs.equipment_model_binding(definition,fingerprint)
+                    push!(properties, AssetProperty(FieldPath(path),value,src))
+                end
+            end
             if symbol == transformer["symbol"]
-                for key in ("id", "version")
-                    push!(properties, AssetProperty(FieldPath("model.$key"), transformer[key], src))
-                end
-                fingerprint = bytes2hex(sha256(equipment_model_signature(transformer)))
-                push!(properties, AssetProperty(FieldPath("model.definition_sha256"), fingerprint, src))
-                for port in transformer["ports"]
-                    role = port["role"]
-                    for (field, value) in (("phases", join(port["phases"])), ("sequence", port["sequence"]),
-                            ("end_number", port["end_number"]))
-                        push!(properties, AssetProperty(FieldPath("terminal.$role.$field"), value, src))
-                    end
-                end
                 rating("nameplate.primary.voltage", "11", "kV")
                 rating("nameplate.secondary.voltage", "0.4", "kV")
                 rating("nameplate.primary.rating", "0.630", "MVA")

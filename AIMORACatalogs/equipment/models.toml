@@ -97,3 +97,221 @@ edition = "IEC 60617 DB snapshot 2019-09-03"
 "transformer.three_winding" = "S00844"
 "passive.resistor" = "S00555"
 "passive.shunt_capacitor" = "S00567"
+
+# Drawing ports and catalogue roles are separate. One ABC bundle is one graph port.
+[terminal.incoming]
+role = "incoming"
+catalog_role = "line"
+phases = ["A","B","C"]
+sequence = 1
+[terminal.outgoing]
+role = "outgoing"
+catalog_role = "load"
+phases = ["A","B","C"]
+sequence = 2
+[terminal.from]
+role = "from"
+catalog_role = "from"
+phases = ["A","B","C"]
+sequence = 1
+[terminal.to]
+role = "to"
+catalog_role = "to"
+phases = ["A","B","C"]
+sequence = 2
+[terminal.terminal]
+role = "terminal"
+catalog_role = "terminal"
+phases = ["A","B","C"]
+sequence = 1
+[terminal.in]
+role = "in"
+catalog_role = "in"
+phases = ["DC"]
+sequence = 1
+[terminal.out]
+role = "out"
+catalog_role = "out"
+phases = ["DC"]
+sequence = 2
+
+[family.breaker]
+catalog = "aimora://catalog/system/switching.circuit_breaker@1.0.0"
+basis = "Three-phase line-to-line RMS voltage and continuous RMS line current"
+sign = "Incoming to outgoing"
+mode = "three-phase AC"
+study = "Open drawing symbol only. No switching, fault duty or protection model."
+unknown = "Absent ratings are unknown. No fault duty inferred."
+nameplate = []
+
+[[model]]
+id = "breaker.open"
+family = "breaker"
+version = "1.0.0"
+label = "Open circuit breaker"
+symbol = "switching.circuit_breaker"
+terminals = ["incoming","outgoing"]
+aliases = ["cb","open breaker"]
+required = []
+default = true
+
+[[model]]
+id = "breaker.rated_open"
+family = "breaker"
+version = "1.0.0"
+label = "Open breaker with nameplate"
+symbol = "switching.circuit_breaker"
+terminals = ["incoming","outgoing"]
+aliases = ["rated breaker","rated cb"]
+required = ["voltage","current"]
+inputs = [
+  {field="voltage", label="Rated line voltage", unit="kV", minimum_exclusive=0},
+  {field="current", label="Continuous line current", unit="A", minimum_exclusive=0},
+]
+
+[family.cable]
+catalog = "aimora://catalog/system/network.cable@1.0.0"
+basis = "Installed physical length in metres, independent of drawing geometry"
+sign = "Positive current enters the source end (from) and leaves the destination end (to)"
+mode = "three-phase AC"
+study = "Drawing only. No impedance, ampacity, thermal or propagation calculation."
+unknown = "Absent ratings are unknown. No material or installation method inferred."
+nameplate = [
+  {field="length", path="electrical.length", label="Cable length", unit="m", minimum_exclusive=0},
+]
+
+[[model]]
+id = "cable.length"
+family = "cable"
+version = "1.0.0"
+label = "Cable by length"
+symbol = "network.cable"
+terminals = ["from","to"]
+aliases = ["feeder cable"]
+required = ["length"]
+default = true
+
+[[model]]
+id = "cable.rated"
+family = "cable"
+version = "1.0.0"
+label = "Cable with voltage ratings"
+symbol = "network.cable"
+terminals = ["from","to"]
+aliases = ["rated cable","cable u0"]
+required = ["length","phase_earth","phase_phase"]
+inputs = [
+  {field="phase_earth", label="Conductor to earth RMS voltage", unit="kV", minimum_exclusive=0},
+  {field="phase_phase", label="Between conductors RMS voltage", unit="kV", minimum_exclusive=0},
+]
+
+[family.resistor]
+catalog = "aimora://catalog/system/passive.resistor@1.0.0"
+basis = "Positive constant resistance in ohms"
+sign = "Current entering in, voltage measured from in to out"
+mode = "compact"
+study = "Linear resistance only in a supported series RLC circuit. No thermal calculation."
+unknown = "No dissipation limit inferred from resistance."
+nameplate = [
+  {field="resistance", path="electrical.resistance", label="Series resistance", unit="ohm", minimum_exclusive=0},
+]
+
+[[model]]
+id = "resistor.linear"
+family = "resistor"
+version = "1.0.0"
+label = "Linear resistor"
+symbol = "passive.resistor"
+terminals = ["in","out"]
+aliases = ["res","linear r"]
+required = ["resistance"]
+default = true
+
+[[model]]
+id = "resistor.rated_linear"
+family = "resistor"
+version = "1.0.0"
+label = "Linear resistor with power rating"
+symbol = "passive.resistor"
+terminals = ["in","out"]
+aliases = ["rated resistor","power resistor"]
+required = ["resistance","dissipation"]
+inputs = [{field="dissipation", label="Rated dissipation", unit="W", minimum_exclusive=0}]
+
+[family.induction_motor]
+catalog = "aimora://catalog/system/machine.induction_motor@1.0.0"
+basis = "Shaft output in watts, three-phase line-to-line RMS voltage, rated frequency"
+sign = "Positive mechanical power leaving the shaft"
+mode = "three-phase AC"
+study = "Drawing only. No machine dynamics, shaft network or rotor circuit."
+unknown = "No rotor construction, efficiency, slip or power factor inferred."
+nameplate = [{field="output", path="nameplate.output", label="Rated shaft output", unit="W", minimum_exclusive=0}]
+
+[[model]]
+id = "induction_motor.shaft"
+family = "induction_motor"
+version = "1.0.0"
+label = "Induction motor"
+symbol = "machine.induction_motor"
+terminals = ["terminal"]
+aliases = ["im","motor"]
+required = []
+default = true
+
+[[model]]
+id = "induction_motor.cage"
+family = "induction_motor"
+version = "1.0.0"
+label = "Cage induction motor nameplate"
+symbol = "machine.induction_motor"
+terminals = ["terminal"]
+aliases = ["cage motor","squirrel cage"]
+required = ["output","voltage","frequency"]
+inputs = [
+  {field="voltage", label="Rated line voltage", unit="kV", minimum_exclusive=0},
+  {field="frequency", label="Rated frequency", unit="Hz", minimum_exclusive=0},
+]
+
+# Additional optional measurements for the two detailed drawing models.
+# Version 1.0.0 remains readable against its original subset.
+[transformer_measurements]
+version = "1.1.0"
+applies_to = ["transformer.two_winding_tests", "transformer.three_winding"]
+common = [
+  {field="excitation.winding",label="Excitation test winding",kind="role"},
+  {field="excitation.voltage",label="Excitation line RMS voltage",unit="kV",minimum_exclusive=0},
+  {field="excitation.frequency",label="Excitation test frequency",unit="Hz",minimum_exclusive=0},
+  {field="excitation.reference",label="Excitation three-phase base",unit="MVA",minimum_exclusive=0},
+  {field="excitation.current",label="Excitation current on this base",unit="%",minimum=0},
+  {field="excitation.loss",label="Three-phase no-load loss",unit="W",minimum=0},
+  {field="excitation.tap",label="Excitation test tap",kind="position"},
+  {field="saturation",label="Measured excitation characteristic at test frequency",kind="table",columns=["line_kV","current_A"],units=["kV","A"],minimum=0},
+  {field="control.winding",label="Controlled winding",kind="role"},
+  {field="control.mode",label="Tap control (record only)",choices=["fixed","manual","automatic"]},
+  {field="control.target",label="Controlled line RMS voltage",unit="kV",minimum_exclusive=0},
+  {field="control.deadband",label="Full voltage deadband",unit="kV",minimum=0},
+  {field="control.delay",label="Operation delay",unit="s",minimum=0},
+  {field="tap_schedule",label="Controlled winding ratio relative to neutral, signed by polarity",kind="table",columns=["position","signed_ratio"],units=["1","1"]},
+]
+winding = [
+  {field="resistance",label="Measured winding resistance",unit="ohm",minimum=0},
+  {field="temperature",label="Resistance measurement temperature",unit="Cel"},
+  {field="tap_operating",label="Operating tap position",kind="position"},
+  {field="grounding",label="Neutral arrangement (record only)",choices=["isolated","solid","impedance"]},
+  {field="ground_resistance",label="Neutral path resistance",unit="ohm",minimum=0},
+  {field="ground_reactance",label="Neutral path reactance at rated frequency",unit="ohm"},
+]
+pair = [
+  {field="reference",label="Three-phase test base",unit="MVA",minimum_exclusive=0},
+  {field="impedance",label="Short-circuit impedance magnitude on test base",unit="1",alternate_unit="%",minimum_exclusive=0},
+  {field="reactance_sign",label="Reactance sign",choices=["inductive","capacitive","zero"]},
+  {field="load_loss",label="Corrected three-phase load loss at base current",unit="W",minimum=0},
+  {field="frequency",label="Test frequency",unit="Hz",minimum_exclusive=0},
+  {field="temperature",label="Correction temperature",unit="Cel"},
+  {field="current",label="Measured line current on first named side",unit="A",minimum_exclusive=0},
+  {field="source",label="Test report reference",kind="reference"},
+]
+side = [
+  {field="tap",label="Test tap",kind="position"},
+  {field="voltage",label="Tapped line RMS voltage",unit="kV",minimum_exclusive=0},
+]

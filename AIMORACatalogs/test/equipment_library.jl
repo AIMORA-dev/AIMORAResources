@@ -98,7 +98,11 @@ end
     models = AIMORACatalogs.equipment_model_definitions()
     for model in values(models)
         model["family"] == "transformer" || continue
-        @test VersionNumber(model["version"]) == v"1.0.0"
+        basic = model["id"] == "transformer.two_winding"
+        @test VersionNumber(model["version"]) == (basic ? v"1.0.0" : v"1.1.0")
+        original = equipment_model_definitions(;original_windings=true)[model["id"]]
+        @test original["version"] == "1.0.0"
+        @test (equipment_model_signature(model) == equipment_model_signature(original)) == basic
         pins = Dict(t["role"] => t for t in model["ports"])
         @test pins["primary"]["end_number"] == pins["secondary"]["sequence"] == 1
         @test pins["secondary"]["end_number"] == pins["primary"]["sequence"] == 2
@@ -136,5 +140,42 @@ end
         changed["ports"][1]["sequence"] = 99
         @test equipment_model_signature(model) != equipment_model_signature(changed)
         @test equipment_model_signature(model) != equipment_model_signature(merge(model, Dict("version"=>"2.0.0")))
+    end
+end
+
+@testset "Fixed-port equipment input schema and catalogue bindings" begin
+    models = equipment_model_definitions()
+    @test length(models) == 11
+    inventory = Dict(item.catalogue_id => item for item in equipment_terminal_inventory())
+    for family in ("breaker", "cable", "resistor", "induction_motor")
+        options = [m for m in values(models) if m["family"] == family]
+        @test length(options) == 2
+        basic = only(m for m in options if get(m,"default",false))
+        @test all(m["ports"] == basic["ports"] for m in options)
+        for model in options
+            @test model["version"] == "1.0.0"
+            @test (model["mode"] == "compact") == (family == "resistor")
+            phases = family == "resistor" ? ["DC"] : ["A","B","C"]
+            @test all(pin["phases"] == phases for pin in model["ports"])
+            roles = [pin["catalog_role"] for pin in model["ports"]]
+            if family in ("breaker", "cable")
+                @test roles == getproperty.(inventory[model["catalog"]].terminals, :id)
+            else
+                @test roles == model["terminals"]
+            end
+            binding = AIMORACatalogs.equipment_model_binding(model, "signature")
+            @test allunique(first.(binding))
+            @test length(binding) == 3 + 3 * length(roles)
+            @test Dict(binding)["model.id"] == model["id"]
+            @test Set(f["field"] for f in model["fields"] if f["required"]) == Set(model["required"])
+            for f in model["fields"]
+                @test f["minimum_exclusive"] == 0
+                @test f["unit"] in ("W", "m", "ohm", "A", "kV", "Hz")
+                @test haskey(f,"default") == startswith(f["path"],"electrical.")
+                if haskey(f,"default")
+                    @test f["default"] == (family == "resistor" ? "1.5811" : "100")
+                end
+            end
+        end
     end
 end

@@ -65,8 +65,38 @@ const EQUIPMENT_ALIASES = Dict(
 const MODEL_SOURCE = joinpath(@__DIR__, "..", "equipment", "models.toml")
 Base.include_dependency(MODEL_SOURCE)
 
+function _transformer_measurements!(fields, model, measurements)
+    model["version"] = measurements["version"]
+    roles = [role for role in ("primary","secondary","tertiary") if role in model["terminals"]]
+    function add(field,key,label,section)
+        any(f -> f["field"] == key,fields) && return
+        input = merge(field,Dict("field"=>key,"label"=>label,"section"=>section))
+        get(input,"kind","") == "role" && (input["choices"] = roles)
+        push!(fields,input)
+    end
+    for f in measurements["common"]
+        section = startswith(f["field"],"control.") ? "controls_protection" : "study_facets"
+        add(f,f["field"],f["label"],section)
+    end
+    for role in roles, f in measurements["winding"]
+        add(f,role * "." * f["field"],uppercasefirst(role) * " " * lowercase(f["label"]),"equipment_construction")
+    end
+    for (a,b,group) in (("primary","secondary","test"),("primary","tertiary","test_pt"),
+            ("secondary","tertiary","test_st"))
+        b in roles || continue
+        remaining = setdiff(roles,[a,b])
+        title = uppercasefirst(a) * " / " * b * (isempty(remaining) ? "" : " (" * only(remaining) * " open)")
+        for f in measurements["pair"]
+            add(f,group * "." * f["field"],title * " · " * f["label"],"study_facets")
+        end
+        for role in (a,b), f in measurements["side"]
+            add(f,group * "." * role * "_" * f["field"],title * " · " * role * " " * f["label"],"study_facets")
+        end
+    end
+end
+
 """Return independent versioned model records with explicit terminal associations."""
-function equipment_model_definitions()
+function equipment_model_definitions(; original_windings=false)
     source = TOML.parsefile(MODEL_SOURCE)
     source["schema"] == "aimora-equipment-models-v1" || error("Unknown equipment model schema")
     models = Dict{String,Dict{String,Any}}()
@@ -75,19 +105,39 @@ function equipment_model_definitions()
         haskey(models, id) && error("Duplicate model $id")
         family = source["family"][model["family"]]
         terminals = [copy(source["terminal"][key]) for key in model["terminals"]]
-        for field in ("role", "end_number", "sequence")
+        winding = model["family"] == "transformer"
+        for field in ("role", winding ? "end_number" : "catalog_role", "sequence")
             allunique(t[field] for t in terminals) || error("Ambiguous $field for $id")
         end
         fields = Dict{String,Any}[copy(f) for f in family["nameplate"]]
-        for t in terminals, f in family["winding"]
+        for t in terminals, f in get(family,"winding",[])
             push!(fields, merge(f, Dict("field" => t["role"] * "." * f["field"],
                 "label" => uppercasefirst(t["role"]) * " " * lowercase(f["label"]))))
         end
         append!(fields, get(model, "inputs", []))
+        measurements = source["transformer_measurements"]
+        if !original_windings && id in measurements["applies_to"]
+            _transformer_measurements!(fields,model,measurements)
+        end
         paths = [f["field"] for f in fields]
         allunique(paths) && issubset(model["required"], paths) || error("Invalid inputs for $id")
         for f in fields
             f["required"] = f["field"] in model["required"]
+        end
+        if !winding
+            specs = family["mode"] == "compact" ? EQUIPMENT_AUTHORING : THREE_PHASE_AUTHORING
+            spec = only(s for s in specs if s.id == family["catalog"])
+            model["symbol"] == spec.symbol && Tuple(model["terminals"]) == spec.terminals ||
+                error("Unresolved equipment association for $id")
+            for f in fields
+                path = get!(f, "path", "nameplate." * f["field"])
+                if startswith(path,"electrical.")
+                    _, value, unit = only(p for p in spec.parameters if path == "electrical." * first(p))
+                    f["unit"] == unit || error("Conflicting unit for $path")
+                    f["default"] = value
+                end
+            end
+            allunique(f["path"] for f in fields) || error("Ambiguous input paths for $id")
         end
         models[id] = merge(family, model, Dict("ports" => terminals, "fields" => fields))
     end
@@ -105,7 +155,8 @@ end
 function equipment_model_signature(model)
     definition = Dict{String,Any}(key => model[key] for key in
         ("family", "catalog", "id", "version", "basis", "sign", "unknown", "neutral", "clock",
-            "test_limit", "tap_limit", "current_limit", "exchange", "exchange_edition", "study"))
+            "test_limit", "tap_limit", "current_limit", "exchange", "exchange_edition", "study", "mode")
+            if haskey(model,key))
     definition["schema"] = "aimora-equipment-models-v1"
     definition["ports"] = sort(model["ports"]; by = pin -> pin["role"])
     definition["fields"] = sort([Dict(k => v for (k,v) in f if k != "label") for f in model["fields"]];
@@ -113,4 +164,17 @@ function equipment_model_signature(model)
     buffer = IOBuffer()
     TOML.print(buffer, definition; sorted = true)
     return String(take!(buffer))
+end
+
+"""Stable instance associations for a resolved model. Never infer them from array position."""
+function equipment_model_binding(model, fingerprint)
+    entries = Pair{String,Union{String,Int}}["model.id"=>model["id"], "model.version"=>model["version"],
+        "model.definition_sha256"=>fingerprint]
+    for pin in model["ports"]
+        prefix = "terminal." * pin["role"] * "."
+        push!(entries, prefix * "phases" => join(pin["phases"]), prefix * "sequence" => pin["sequence"])
+        key = haskey(pin,"end_number") ? "end_number" : "catalog_role"
+        push!(entries, prefix * key => pin[key])
+    end
+    return entries
 end

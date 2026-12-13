@@ -17,7 +17,7 @@ function check_network(project)
     @test !haskey(terminals, "asset.q13.outgoing")
     @test !haskey(terminals, "asset.q35.outgoing")
     cable = only(a for a in project.asset_library.assets if a.identity.id.value == CABLE)
-    length_property = only(cable.common)
+    length_property = only(item for item in cable.common if string(item.path) == "electrical.length")
     @test string(length_property.path) == "electrical.length"
     @test length_property.value.quantity.unit.value == "m"
     distance = AIMORAProject.exact_rational(length_property.value.quantity.value)
