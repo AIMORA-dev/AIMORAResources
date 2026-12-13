@@ -25,4 +25,15 @@ const EQUIPMENT_AUTHORING = (
      label = "Power cable", category = "cable", model = "asset.power_cable",
      symbol = "network.cable", terminals = ("from", "to"),
      parameters = (("length", "100", "m"),), prefix = "W"),
+    # One bus terminal per catalogue record. Additional ways tap its conductor.
+    (id = "aimora://catalog/system/power.busbar@1.0.0",
+     label = "Busbar", category = "bus", model = "asset.busbar",
+     symbol = "power.busbar", terminals = ("right",), parameters = (), prefix = "B"),
+    (id = "aimora://catalog/system/switching.circuit_breaker@1.0.0",
+     label = "Circuit breaker", category = "switching", model = "asset.circuit_breaker",
+     symbol = "switching.circuit_breaker", terminals = ("incoming", "outgoing"),
+     parameters = (), prefix = "Q"),
+    (id = "aimora://catalog/system/load.static@1.0.0",
+     label = "Static load", category = "load", model = "asset.static_load",
+     symbol = "load.static", terminals = ("supply",), parameters = (), prefix = "L"),
 )

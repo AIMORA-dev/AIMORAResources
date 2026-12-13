@@ -230,7 +230,8 @@ end
     )
     @test isempty(pdf_paths)
     @test all(startswith(path, "AIMORACases/examples/") for path in csv_paths)
-    @test all(startswith(path, "AIMORACases/examples/") for path in svg_paths)
+    @test Set(filter(path -> !startswith(path, "AIMORACases/examples/"), svg_paths)) ==
+        Set(["branding/aimora-mark.svg", "branding/aimora-wordmark.svg"])
     @test all(
         startswith(path, "AIMORACases/examples/") for path in snapshot_paths
     )

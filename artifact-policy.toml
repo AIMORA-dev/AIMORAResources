@@ -760,3 +760,15 @@ action = "retain"
 [[exception]]
 condition = "licence, small independent public oracle, or explicit public reproducibility promise requires repository retention"
 action = "retain"
+
+[[classification]]
+id = "studio-application-mark"
+path = "branding/aimora-mark.svg"
+state = "retained"
+reason = "Canonical scalable AIMORA application emblem documented in branding/README.md."
+
+[[classification]]
+id = "studio-wordmark"
+path = "branding/aimora-wordmark.svg"
+state = "retained"
+reason = "Canonical outlined AIMORA signature documented in branding/README.md."
