@@ -82,9 +82,19 @@ function exercise(root)
         doc = send("inspector.describe", Dict("project_id" => pid, "asset_id" => CABLE,
             "projection_id" => row["projection_id"], "view_id" => response["drawing_view_id"]))
         @test doc["values"]["asset.name"]["value"] == tag
-        @test doc["values"]["rating.electrical.length"]["value"] == "85 m"
+        @test doc["values"]["rating.electrical.length"]["value"] == "85"
         return doc["revision"]
     end
+    motor() = send("inspector.describe", Dict("project_id" => pid, "asset_id" => "asset.m01",
+        "projection_id" => "drawing.overview.M01", "view_id" => "model.overview"))
+    @test motor()["values"]["rating.nameplate.output"]["value"] == "30000"
+    motor_request() = Dict("project_id" => pid, "asset_id" => "asset.m01", "base_revision" => motor()["revision"])
+    changed = send("inspector.commit", merge(motor_request(), Dict("edits" =>
+        [Dict("path" => "rating.nameplate.output", "value" => "32000")])))
+    @test any(item -> occursin("32 kW", get(item, "text", "")), changed["drawing_scene"]["items"])
+    restored = send("inspector.undo", motor_request())
+    @test restored["drawing_scene"] == opened["drawing_scene"]
+    revision[] = restored["drawing_revision"]
     inspect_view(opened, "W21")
     detail = switch("model.panel")
     initial = inspect_view(detail, "W21")
@@ -92,6 +102,7 @@ function exercise(root)
         "base_revision" => initial, "edits" => [Dict("path" => "asset.name", "value" => tag)]))
     @test_throws ServiceError rename("q11")
     renamed = rename("W99")
+    @test Set(renamed["affected_view_ids"]) == Set(["model.overview","model.panel"])
     @test_throws ServiceError rename("stale")
     revision[] = renamed["drawing_revision"]
     check_scene(renamed["drawing_scene"], "W99")

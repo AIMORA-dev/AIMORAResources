@@ -76,7 +76,12 @@ end
     @test Dict(item["scope"] => item["count"] for item in native["collections"]) ==
           Dict("system" => 16, "user" => 0, "project" => 0)
     authored = AIMORACatalogs.native_equipment_library_document(; authoring = true)
-    @test length(authored["entries"]) == 21
+    @test length(authored["entries"]) == 22
+    for spec in AIMORACatalogs.THREE_PHASE_AUTHORING
+        entry = only(filter(e -> e["id"] == spec.id, authored["entries"]))
+        @test entry["symbol_id"] == spec.symbol
+        @test all(in(entry["keywords"]), get(AIMORACatalogs.EQUIPMENT_ALIASES, spec.symbol, String[]))
+    end
     @test all(spec -> count(entry -> entry["id"] == spec.id, authored["entries"]) == 1,
         AIMORACatalogs.EQUIPMENT_AUTHORING)
     feeder = only(filter(
@@ -87,4 +92,49 @@ end
     @test feeder["kind"] == "assembly"
     @test feeder["member_count"] == 6
     @test length(feeder["parts"]) == 6
+end
+
+@testset "Transformer terminal roles and nameplate inputs" begin
+    models = AIMORACatalogs.equipment_model_definitions()
+    for model in values(models)
+        model["family"] == "transformer" || continue
+        @test VersionNumber(model["version"]) == v"1.0.0"
+        pins = Dict(t["role"] => t for t in model["ports"])
+        @test pins["primary"]["end_number"] == pins["secondary"]["sequence"] == 1
+        @test pins["secondary"]["end_number"] == pins["primary"]["sequence"] == 2
+        @test all(pin["phases"] == ["A", "B", "C"] for pin in values(pins))
+        fields = Dict(f["field"] => f for f in model["fields"])
+        @test Set(k for (k,v) in fields if v["required"]) == Set(model["required"])
+        for role in keys(pins)
+            @test fields["$role.current"]["unit"] == "A"
+            @test fields["$role.current"]["alternate_unit"] == "kA"
+            @test fields["$role.tap_step"]["unit"] == "%"
+            @test fields["$role.tap_neutral"]["kind"] == "position"
+        end
+    end
+    @test models["transformer.three_winding"]["terminals"] == ["tertiary","primary","secondary"]
+    @test "test.reference" in models["transformer.two_winding_tests"]["required"]
+end
+
+@testset "Dated graphic references are separate from study identity" begin
+    iec = AIMORACatalogs.equipment_symbol_conventions()["iec_sld"]
+    @test iec["edition"] == "IEC 60617 DB snapshot 2019-09-03"
+    @test iec["references"] == Dict("transformer.two_winding" => "S00841",
+        "transformer.three_winding" => "S00844", "passive.resistor" => "S00555",
+        "passive.shunt_capacitor" => "S00567")
+end
+
+@testset "Resolved model identity excludes drawing style and list order" begin
+    models = equipment_model_definitions()
+    signatures = equipment_model_signature.(values(models))
+    @test allunique(signatures)
+    for model in values(models)
+        presentation = merge(model, Dict("symbol"=>"other", "convention"=>"other", "label"=>"alternate",
+            "ports"=>reverse(model["ports"]), "fields"=>reverse(model["fields"])))
+        @test equipment_model_signature(model) == equipment_model_signature(presentation)
+        changed = deepcopy(presentation)
+        changed["ports"][1]["sequence"] = 99
+        @test equipment_model_signature(model) != equipment_model_signature(changed)
+        @test equipment_model_signature(model) != equipment_model_signature(merge(model, Dict("version"=>"2.0.0")))
+    end
 end

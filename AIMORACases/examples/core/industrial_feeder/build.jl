@@ -16,6 +16,9 @@ function industrial_feeder()
     catalog = Dict(entry.symbol_id => entry.catalogue_id for entry in equipment_terminal_inventory())
     digest = ContentDigest(bytes2hex(sha256(read(joinpath(pkgdir(AIMORACatalogs), "equipment", "system.toml")))))
     symbols = AIMORASymbols.load_library(pkgdir(AIMORASymbols)).symbols
+    motor_spec = only(s for s in AIMORACatalogs.THREE_PHASE_AUTHORING if s.symbol == "machine.induction_motor")
+    catalog[motor_spec.symbol] = motor_spec.id
+    transformer = equipment_model_definitions()["transformer.two_winding"]
     domain = electrical_ac_domain()
     carrier = CarrierIdentity(domain, ProjectId("carrier.three_phase"))
     units = si_unit_registry()
@@ -41,13 +44,21 @@ function industrial_feeder()
     views, sheets, windows = DrawingView[], DrawingSheet[], DrawingViewport[]
     kinds = Set{String}()
     function record(owner, kind, name, nameplate = "")
+        fields = [CanonicalField("id", owner.id.value), CanonicalField("name", name)]
+        if kind == motor_spec.model
+            for role in motor_spec.terminals
+                push!(fields, CanonicalField("terminal_" * role, owner.id.value * "." * role))
+            end
+            push!(fields, CanonicalField("display_name", motor_spec.label))
+        else
+            push!(fields, CanonicalField("nameplate", nameplate))
+        end
         if !(kind in kinds)
             registry = register_schema(registry, SemanticSchema(schema(kind),
-                [SchemaField(key, SchemaString; required = true) for key in ("id", "name", "nameplate")], src))
+                [SchemaField(field.name, SchemaString; required = true) for field in fields], src))
             push!(kinds, kind)
         end
-        push!(records, CanonicalRecord(owner, schema(kind),
-            [CanonicalField("id", owner.id.value), CanonicalField("name", name), CanonicalField("nameplate", nameplate)], src))
+        push!(records, CanonicalRecord(owner, schema(kind), fields, src))
     end
     model(page) = ProjectId("model." * page)
     semantic(page) = ProjectId("view." * page)
@@ -96,12 +107,36 @@ function industrial_feeder()
     end
     function device(page, tag, symbol, x, y, rotation, pins; length_m = nothing, caption = nothing)
         owner = id("asset." * lowercase(tag))
-        kind = "equipment." * symbol
+        kind = symbol == motor_spec.symbol ? motor_spec.model : "equipment." * symbol
         exists = any(a -> a.identity.id == owner.id, assets)
         if !exists
             record(owner, kind, tag, something(caption, ""))
-            binding = CatalogBinding(ProjectReference(ReferenceCatalog, GlobalId(catalog[symbol])), v"1.0.0", digest, src)
+            hash = symbol == motor_spec.symbol ?
+                ContentDigest(bytes2hex(sha256(AIMORACatalogs.authoring_signature(motor_spec)))) : digest
+            binding = CatalogBinding(ProjectReference(ReferenceCatalog, GlobalId(catalog[symbol])), v"1.0.0", hash, src)
             properties = AssetProperty[]
+            rating(path, number, unit) = push!(properties, AssetProperty(FieldPath(path),
+                PhysicalValue(ScalarQuantity(dec(number), UnitId(unit), OrientationScalar), src), src))
+            if symbol == transformer["symbol"]
+                for key in ("id", "version")
+                    push!(properties, AssetProperty(FieldPath("model.$key"), transformer[key], src))
+                end
+                fingerprint = bytes2hex(sha256(equipment_model_signature(transformer)))
+                push!(properties, AssetProperty(FieldPath("model.definition_sha256"), fingerprint, src))
+                for port in transformer["ports"]
+                    role = port["role"]
+                    for (field, value) in (("phases", join(port["phases"])), ("sequence", port["sequence"]),
+                            ("end_number", port["end_number"]))
+                        push!(properties, AssetProperty(FieldPath("terminal.$role.$field"), value, src))
+                    end
+                end
+                rating("nameplate.primary.voltage", "11", "kV")
+                rating("nameplate.secondary.voltage", "0.4", "kV")
+                rating("nameplate.primary.rating", "0.630", "MVA")
+                rating("nameplate.secondary.rating", "0.630", "MVA")
+            elseif symbol == motor_spec.symbol
+                rating("nameplate.output", "30000", "W")
+            end
             if !isnothing(length_m)
                 value = PhysicalValue(ScalarQuantity(dec(length_m), UnitId("m"), OrientationScalar), src)
                 push!(properties, AssetProperty(FieldPath("electrical.length"), value, src))
@@ -136,7 +171,11 @@ function industrial_feeder()
         end
         push!(placements, DrawingProjection(id("drawing.$page.$tag"), model(page), projection.id,
             layer, point(x,y), dec(rotation), dec(1), src; terminal_bindings = bindings))
+        symbol == motor_spec.symbol && return
         label(page, tag, x+17, y-2, ""; style = "tag", owner = owner.id)
+        if symbol == transformer["symbol"]
+            label(page, "$tag.info", x+17, y+17, ""; owner = owner.id, field = "nameplate")
+        end
         if !isnothing(length_m)
             label(page, "$tag.length", x+17, y+17, ""; owner = owner.id, field = "electrical_values")
         elseif !isnothing(caption)
@@ -170,7 +209,7 @@ function industrial_feeder()
     breaker(a, "Q11", 110, 215, mv, primary)
     lv = bus(a, "lv", "LV-1   /   400 V", 335, [110,350])
     device(a, "T01", "transformer.two_winding", 110, 278, 90,
-        [("primary", primary), ("secondary", lv)]; caption = "11 / 0.4 kV   630 kVA")
+        [("primary", primary), ("secondary", lv)])
     remote = node("remote", 350, 250)
     breaker(a, "Q12", 350, 215, mv, remote)
     device(a, "L12", "load.static", 350, 278, 180, [("supply", remote)]; caption = "North plant")
@@ -178,10 +217,7 @@ function industrial_feeder()
     label(a, "spare", 510, 255, "SPARE"; style = "tag")
     motor = node("motor", 110, 454)
     breaker(a, "Q21", 110, 382, lv, motor)
-    push!(entities, DrawingEntity(id("motor.outline"), model(a), notes, ProjectId("entity.circle"),
-        [point(110,468), point(124,468)], src))
-    label(a, "motor", 105, 472, "M"; style = "tag")
-    label(a, "pump", 135, 470, "M01   Pump   30 kW")
+    device(a, "M01", motor_spec.symbol, 110, 468, 90, [("terminal", motor)]; caption = "Pump")
     feed = node("feed", 350, 410)
     breaker(a, "Q22", 350, 382, lv, feed)
     panel = node("panel", 350, 510)

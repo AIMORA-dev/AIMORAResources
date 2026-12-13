@@ -16,6 +16,7 @@ include("equipment_library.jl")
 include("equipment_terminals.jl")
 include("equipment_authoring.jl")
 export equipment_terminal_inventory
+export equipment_model_definitions, equipment_symbol_conventions, equipment_model_signature
 export EquipmentTerminalMetadata, EquipmentSymbolMetadata
 
 struct StudyFacet

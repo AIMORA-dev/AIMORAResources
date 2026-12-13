@@ -37,3 +37,80 @@ const EQUIPMENT_AUTHORING = (
      label = "Static load", category = "load", model = "asset.static_load",
      symbol = "load.static", terminals = ("supply",), parameters = (), prefix = "L"),
 )
+
+authoring_signature(spec) = join((spec.id, spec.model, spec.symbol, spec.prefix, spec.terminals...,
+    (join(parameter, ":") for parameter in spec.parameters)...), "\n")
+
+"""Three-phase drawing assets. Only electrical symbol ports participate in the AC graph."""
+const THREE_PHASE_AUTHORING = (
+    (id = "aimora://catalog/system/transformer.two_winding@1.0.0",
+     label = "Two-winding transformer", category = "transformer", model = "asset.ac_two_winding",
+     symbol = "transformer.two_winding", terminals = ("primary", "secondary"),
+     parameters = (), prefix = "T"),
+    (id = "aimora://catalog/system/machine.induction_motor@1.0.0",
+     label = "Induction motor", category = "machine", model = "asset.ac_induction_motor",
+     symbol = "machine.induction_motor", terminals = ("terminal",), parameters = (), prefix = "M"),
+    (merge(item, (model = replace(item.model, "asset." => "asset.ac_"),))
+        for item in EQUIPMENT_AUTHORING if item.symbol in
+            ("network.cable", "power.busbar", "switching.circuit_breaker", "load.static"))...,
+)
+
+const EQUIPMENT_ALIASES = Dict(
+    "switching.circuit_breaker" => ["cb", "mccb"],
+
+    "machine.induction_motor" => ["im", "motor"],
+    "passive.resistor" => ["res"],
+)
+
+const MODEL_SOURCE = joinpath(@__DIR__, "..", "equipment", "models.toml")
+Base.include_dependency(MODEL_SOURCE)
+
+"""Return independent versioned model records with explicit terminal associations."""
+function equipment_model_definitions()
+    source = TOML.parsefile(MODEL_SOURCE)
+    source["schema"] == "aimora-equipment-models-v1" || error("Unknown equipment model schema")
+    models = Dict{String,Dict{String,Any}}()
+    for model in source["model"]
+        id = model["id"]
+        haskey(models, id) && error("Duplicate model $id")
+        family = source["family"][model["family"]]
+        terminals = [copy(source["terminal"][key]) for key in model["terminals"]]
+        for field in ("role", "end_number", "sequence")
+            allunique(t[field] for t in terminals) || error("Ambiguous $field for $id")
+        end
+        fields = Dict{String,Any}[copy(f) for f in family["nameplate"]]
+        for t in terminals, f in family["winding"]
+            push!(fields, merge(f, Dict("field" => t["role"] * "." * f["field"],
+                "label" => uppercasefirst(t["role"]) * " " * lowercase(f["label"]))))
+        end
+        append!(fields, get(model, "inputs", []))
+        paths = [f["field"] for f in fields]
+        allunique(paths) && issubset(model["required"], paths) || error("Invalid inputs for $id")
+        for f in fields
+            f["required"] = f["field"] in model["required"]
+        end
+        models[id] = merge(family, model, Dict("ports" => terminals, "fields" => fields))
+    end
+    return models
+end
+
+"""Dated graphic references, independent of model, exchange and study identity."""
+function equipment_symbol_conventions()
+    source = TOML.parsefile(MODEL_SOURCE)
+    source["schema"] == "aimora-equipment-models-v1" || error("Unknown equipment model schema")
+    return source["symbol_convention"]
+end
+
+"""Resolved electrical definition, independent of symbol artwork and search presentation."""
+function equipment_model_signature(model)
+    definition = Dict{String,Any}(key => model[key] for key in
+        ("family", "catalog", "id", "version", "basis", "sign", "unknown", "neutral", "clock",
+            "test_limit", "tap_limit", "current_limit", "exchange", "exchange_edition", "study"))
+    definition["schema"] = "aimora-equipment-models-v1"
+    definition["ports"] = sort(model["ports"]; by = pin -> pin["role"])
+    definition["fields"] = sort([Dict(k => v for (k,v) in f if k != "label") for f in model["fields"]];
+        by = field -> field["field"])
+    buffer = IOBuffer()
+    TOML.print(buffer, definition; sorted = true)
+    return String(take!(buffer))
+end

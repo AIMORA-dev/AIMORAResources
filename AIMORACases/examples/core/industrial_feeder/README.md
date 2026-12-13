@@ -6,7 +6,9 @@ Follow Q01 to the 11 kV bus, Q11 to the 630 kVA transformer and Q22 to the panel
 
 Use **Output → Export Sheet Set as PDF** and choose monochrome to issue the pair. Check the revision and the two continuation tags before sharing.
 
-This is an original, isolated training drawing. All breakers are depicted open. The equipment and nameplates are visual only. Bus strokes, motor outline and panel annotations are drafting graphics. No protection response, motor dynamics, transformer performance, power flow or live operating state is represented. The project has no study realization.
+Select **T01** to inspect its 11 kV and 0.4 kV winding ratings and 0.63 MVA per winding. Both rated currents are unknown. The two-winding test model requires the winding pair, tap positions, reference power and short-circuit impedance. Enter a per-unit ratio such as `0.05` or append a percent sign as in `5%`. A three-winding model adds an open tertiary terminal. Supply its voltage and rating before applying. Clear incompatible test values before switching. Select **M01** to edit the motor’s 30,000 W rated output.
+
+This is an original, isolated training drawing. All breakers are depicted open. Bus strokes and panel annotations are drafting graphics. Equipment records store drawing connections and user-entered nameplate data. No protection response, motor dynamics, transformer performance, power flow or live operating state is represented. The project has no study realization.
 
 ## Rebuild and check
 

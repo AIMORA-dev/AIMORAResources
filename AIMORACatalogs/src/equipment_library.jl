@@ -139,7 +139,7 @@ function native_equipment_library_document(; authoring::Bool = false)
         )
     end
     if authoring
-        for spec in EQUIPMENT_AUTHORING
+        for spec in (EQUIPMENT_AUTHORING..., THREE_PHASE_AUTHORING...)
             index = findfirst(item -> item["id"] == spec.id, entries)
             if isnothing(index)
                 push!(entries, Dict{String,Any}(
@@ -156,6 +156,16 @@ function native_equipment_library_document(; authoring::Bool = false)
                 push!(entries[index]["keywords"], lowercase(spec.label))
                 unique!(entries[index]["keywords"])
             end
+            item = isnothing(index) ? last(entries) : entries[index]
+            append!(item["keywords"], get(EQUIPMENT_ALIASES, spec.symbol, String[]))
+            unique!(item["keywords"])
+        end
+        for model in values(equipment_model_definitions())
+            entry = only(filter(e -> e["id"] == model["catalog"], entries))
+            entry["label"] = model["family"] == "transformer" ? "Power transformer" : entry["label"]
+            append!(entry["keywords"], model["aliases"])
+            push!(entry["keywords"], lowercase(model["label"]))
+            sort!(unique!(entry["keywords"]))
         end
         push!(entries, Dict{String,Any}(
             "kind" => "equipment", "id" => "aimora://catalog/system/network.overhead_line@1.0.0",

@@ -1,0 +1,99 @@
+schema = "aimora-equipment-models-v1"
+
+# One electrical pin represents the phase bundle. Order carries no topology.
+[terminal.primary]
+role = "primary"
+phases = ["A","B","C"]
+end_number = 1
+sequence = 2
+[terminal.secondary]
+role = "secondary"
+phases = ["A","B","C"]
+end_number = 2
+sequence = 1
+[terminal.tertiary]
+role = "tertiary"
+phases = ["A","B","C"]
+end_number = 3
+sequence = 3
+
+[family.transformer]
+label = "Power transformer"
+catalog = "aimora://catalog/system/transformer.two_winding@1.0.0"
+basis = "Three-phase rated apparent power and line-to-line RMS winding voltage"
+sign = "Current into each winding"
+unknown = "Absent nameplate data remains unspecified"
+study = "Drawing only. No transformer study adapter is assigned."
+neutral = "YN and ZN mark an accessible neutral. No neutral conductor or grounding is implied."
+clock = "External clock relative to primary. No coil incidence mapping is assigned."
+test_limit = "Impedance magnitude does not specify R/X. Three-winding execution needs all pair tests, displacements and loading combinations."
+tap_limit = "Tap positions and step magnitude do not specify operating tap, signed ratio schedule or study base."
+current_limit = "Rated current is independent of measured and calculated current."
+exchange = "CIM end 1 is the highest-voltage winding. Enter all end numbers for tied or unknown voltages. Local end and terminal sequence are independent."
+exchange_edition = "IEC 61970-301:2020 sections 6.4.60 and 6.4.92"
+convention = "AIMORA original"
+nameplate = [
+  {field="frequency", label="Rated frequency", unit="Hz", minimum_exclusive=0},
+  {field="secondary.displacement", label="Secondary clock relative to primary", kind="clock"},
+]
+winding = [
+  {field="voltage", label="Rated voltage", unit="kV", minimum_exclusive=0},
+  {field="rating", label="Rated power", unit="MVA", minimum_exclusive=0},
+  {field="connection", label="Connection", choices=["Y","YN","D","Z","ZN"]},
+  {field="exchange_end", label="CIM end override", kind="end_number"},
+  {field="current", label="Rated current", unit="A", alternate_unit="kA", minimum_exclusive=0},
+  {field="tap_min", label="Minimum tap position", kind="position"},
+  {field="tap_neutral", label="Neutral tap position", kind="position"},
+  {field="tap_max", label="Maximum tap position", kind="position"},
+  {field="tap_step", label="Tap step relative to neutral voltage", unit="%", minimum_exclusive=0},
+]
+
+[[model]]
+id = "transformer.two_winding"
+family = "transformer"
+version = "1.0.0"
+label = "Two-winding nameplate"
+symbol = "transformer.two_winding"
+terminals = ["secondary","primary"]
+aliases = ["xfmr","trafo","two winding"]
+required = []
+
+[[model]]
+id = "transformer.two_winding_tests"
+family = "transformer"
+version = "1.0.0"
+label = "Two-winding with test data"
+symbol = "transformer.two_winding"
+terminals = ["primary","secondary"]
+aliases = ["short circuit test"]
+required = ["test.impedance", "test.reference", "test.pair", "test.primary_tap", "test.secondary_tap"]
+inputs = [
+  {field="test.impedance", label="Short-circuit impedance on test base", unit="1", alternate_unit="%", minimum_exclusive=0},
+  {field="test.reference", label="Test reference power", unit="MVA", minimum_exclusive=0},
+  {field="test.pair", label="Test winding pair", choices=["primary-secondary"]},
+  {field="test.primary_tap", label="Primary test tap position", kind="position"},
+  {field="test.secondary_tap", label="Secondary test tap position", kind="position"},
+]
+
+[[model]]
+id = "transformer.three_winding"
+family = "transformer"
+version = "1.0.0"
+label = "Three-winding nameplate"
+symbol = "transformer.three_winding"
+terminals = ["tertiary","primary","secondary"]
+aliases = ["three winding","tertiary","3w"]
+required = ["tertiary.voltage","tertiary.rating"]
+inputs = [
+  {field="loading", label="Permitted simultaneous winding loads", kind="table", columns=["primary","secondary","tertiary"], unit="MVA", minimum=0},
+  {field="tertiary.displacement", label="Tertiary clock relative to primary", kind="clock"},
+]
+
+# Presentation only. Original geometry, checked against the dated general forms.
+[symbol_convention.iec_sld]
+edition = "IEC 60617 DB snapshot 2019-09-03"
+[symbol_convention.iec_sld.references]
+"transformer.two_winding" = "S00841"
+"transformer.three_winding" = "S00844"
+"passive.resistor" = "S00555"
+"passive.shunt_capacitor" = "S00567"
