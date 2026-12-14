@@ -145,9 +145,9 @@ end
 
 @testset "Fixed-port equipment input schema and catalogue bindings" begin
     models = equipment_model_definitions()
-    @test length(models) == 11
+    @test length(models) == 13
     inventory = Dict(item.catalogue_id => item for item in equipment_terminal_inventory())
-    for family in ("breaker", "cable", "resistor", "induction_motor")
+    for family in ("breaker", "cable", "resistor", "induction_motor", "static_load")
         options = [m for m in values(models) if m["family"] == family]
         @test length(options) == 2
         basic = only(m for m in options if get(m,"default",false))
@@ -158,7 +158,7 @@ end
             phases = family == "resistor" ? ["DC"] : ["A","B","C"]
             @test all(pin["phases"] == phases for pin in model["ports"])
             roles = [pin["catalog_role"] for pin in model["ports"]]
-            if family in ("breaker", "cable")
+            if family in ("breaker", "cable", "static_load")
                 @test roles == getproperty.(inventory[model["catalog"]].terminals, :id)
             else
                 @test roles == model["terminals"]

@@ -272,6 +272,47 @@ inputs = [
   {field="frequency", label="Rated frequency", unit="Hz", minimum_exclusive=0},
 ]
 
+[terminal.supply]
+role = "supply"
+catalog_role = "terminal"
+phases = ["A","B","C"]
+sequence = 1
+
+[family.static_load]
+catalog = "aimora://catalog/system/load.static@1.0.0"
+basis = "Line-to-line RMS voltage, rated frequency and total three-phase active input"
+sign = "Positive active power absorbed at the supply terminal"
+mode = "three-phase AC"
+study = "Drawing only. No steady-state or dynamic load law is assigned."
+unknown = "Absent ratings, reactive power, power factor and phase balance are unknown."
+nameplate = []
+
+[[model]]
+id = "load.static"
+family = "static_load"
+version = "1.0.0"
+label = "Static load"
+symbol = "load.static"
+terminals = ["supply"]
+aliases = ["load","consumer"]
+required = []
+default = true
+
+[[model]]
+id = "load.rated_static"
+family = "static_load"
+version = "1.0.0"
+label = "Static load with nameplate"
+symbol = "load.static"
+terminals = ["supply"]
+aliases = ["rated load","rated static load"]
+required = ["voltage","frequency","active_input"]
+inputs = [
+  {field="voltage", label="Rated line voltage", unit="kV", minimum_exclusive=0},
+  {field="frequency", label="Rated frequency", unit="Hz", minimum_exclusive=0},
+  {field="active_input", label="Rated three-phase active input", unit="W", minimum_exclusive=0},
+]
+
 # Additional optional measurements for the two detailed drawing models.
 # Version 1.0.0 remains readable against its original subset.
 [transformer_measurements]
