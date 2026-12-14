@@ -31,4 +31,10 @@ Create a new compact circuit drawing. In **Equipment Library**, search for a bus
 
 With **Wire**, start at the busbar’s right pin, click a bend above Q31 and finish at Q31’s incoming pin. Start a wire at Q35’s incoming pin, click a bend above it and finish on the junction above Q31. Leave Q35’s outgoing pin open. Connect Q31 to W31 and W31 to L31. Select the conductors on either side of the junction to inspect the shared node.
 
-The compact drawing uses one bus pin and ordinary conductors. It does not create a variable-length busbar with multiple terminals. This exercise checks the drawn way and terminal connections only. The compact circuit has no supported study for these devices.
+This exercise uses the single bus terminal. The compact circuit has no supported study for these devices.
+
+## Connect two ways to a busbar span
+
+On a blank circuit or in a clear area of LP-2, type **busbar span** on the canvas and press Enter. Use **Wire** to connect **tap1** to the first incoming terminal and **tap5** to the second. Select the bar and check the common node in the Inspector. The middle three taps stay open. Crossing the bar between taps creates no connection.
+
+Use **Scale** with the centre tap as the pivot and a factor of **1.5** to spread out the ways. Check the lead endpoints after resizing and reopening. The five positions scale together. The original feeder’s drawn bus strokes remain separate from this new equipment.

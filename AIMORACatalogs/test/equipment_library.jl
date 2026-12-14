@@ -145,8 +145,20 @@ end
 
 @testset "Fixed-port equipment input schema and catalogue bindings" begin
     models = equipment_model_definitions()
-    @test length(models) == 13
+    @test length(models) == 17
     inventory = Dict(item.catalogue_id => item for item in equipment_terminal_inventory())
+    for (prefix,phases,specs) in (("busbar.dc.",["DC"],AIMORACatalogs.EQUIPMENT_AUTHORING),
+            ("busbar.ac.",["A","B","C"],AIMORACatalogs.THREE_PHASE_AUTHORING))
+        single,span = models[prefix*"single"],models[prefix*"span"]
+        spec = only(s for s in specs if s.id == single["catalog"])
+        @test AIMORACatalogs.busbar_specification(spec,single) == spec
+        @test AIMORACatalogs.busbar_specification(spec,span).terminals == Tuple("tap$i" for i in 1:5)
+        @test span["common_node"]
+        @test equipment_model_signature(span) != equipment_model_signature(merge(span,Dict("common_node"=>false)))
+        @test all(p["phases"] == phases && p["catalog_role"] == only(inventory[spec.id].terminals).id
+            for p in span["ports"])
+        @test allunique(first.(AIMORACatalogs.equipment_model_binding(span,"hash")))
+    end
     for family in ("breaker", "cable", "resistor", "induction_motor", "static_load")
         options = [m for m in values(models) if m["family"] == family]
         @test length(options) == 2

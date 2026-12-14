@@ -27,7 +27,9 @@ Run `make check`, `make test`, and `make example` before publishing catalog chan
 
 ## Equipment definitions and coverage
 
-[Equipment models](equipment/models.toml) defines versioned drawing variants for transformers, breakers, cables, static loads, induction motors and resistors. `equipment_model_definitions()` expands the family fields and returns explicit terminal roles. Winding voltages are line-to-line RMS in kV, apparent powers are three-phase MVA per winding, and currents are positive into the winding. An omitted nameplate value is unknown. A connection designation does not establish a neutral path.
+[Equipment models](equipment/models.toml) defines versioned drawing variants for busbars, transformers, breakers, cables, static loads, induction motors and resistors. `equipment_model_definitions()` expands the family fields and returns explicit terminal roles. Winding voltages are line-to-line RMS in kV, apparent powers are three-phase MVA per winding, and currents are positive into the winding. An omitted nameplate value is unknown. A connection designation does not establish a neutral path.
+
+On a compact circuit or a three-phase drawing, **Busbar** places one terminal. Type **busbar span** to place a bar with five named taps. Each connected tap has its own port and lead on the same electrical node. The Inspector lists unused taps as open. Scaling changes the spacing on paper only. Place a new bar to change the contact layout. Neither form supplies a rating, impedance or short-circuit duty calculation.
 
 The three-phase AC breaker, cable, static load and motor variants record drawing inputs only. The compact resistor variants share the same constant resistance in ohms. Only that resistance enters the supported series RLC calculation. Rated dissipation adds no thermal behavior or overload check. New cable and resistor placements start at 100 m and 1.5811 ohm respectively. These editable defaults are independent of any installed equipment. All other ratings require user input. Enter positive decimal values in the displayed units. Required inputs appear during placement. The Inspector also exposes optional fields after placement.
 

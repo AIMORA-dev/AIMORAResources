@@ -95,11 +95,40 @@ function _transformer_measurements!(fields, model, measurements)
     end
 end
 
+"""Resolve the selected drawing form without changing the existing single-terminal schema."""
+function busbar_specification(spec, model)
+    spec.id == model["catalog"] && spec.symbol == "power.busbar" ||
+        error("Busbar drawing form requires a busbar declaration")
+    get(model,"common_node",false) || return spec
+    return merge(spec,(label=model["label"],model=spec.model * "_span",
+        symbol=model["symbol"],terminals=Tuple(model["terminals"])))
+end
+
+function _busbar_definitions!(models, bus)
+    for (mode,phases,prefix) in (("compact",["DC"],"busbar.dc."),("three-phase AC",["A","B","C"],"busbar.ac."))
+        for form in bus["forms"]
+            id = prefix * form["id"]
+            contacts = form["terminals"]
+            allunique(contacts) && !isempty(contacts) &&
+                (length(contacts)>1) == get(form,"common_node",false) ||
+                error("Invalid common-node contacts on $id")
+            haskey(models,id) && error("Duplicate busbar model $id")
+            ports = [Dict{String,Any}("role"=>role,"catalog_role"=>bus["catalog_role"],
+                "sequence"=>i,"phases"=>copy(phases)) for (i,role) in enumerate(contacts)]
+            models[id] = merge(Dict(k=>bus[k] for k in ("catalog","version","sign","study","unknown")),
+                form,Dict{String,Any}("id"=>id,"family"=>"busbar","mode"=>mode,
+                    "basis"=>"One $mode bus. Drawing units specify the span only.",
+                    "ports"=>ports,"fields"=>Dict{String,Any}[],"required"=>String[]))
+        end
+    end
+end
+
 """Return independent versioned model records with explicit terminal associations."""
 function equipment_model_definitions(; original_windings=false)
     source = TOML.parsefile(MODEL_SOURCE)
     source["schema"] == "aimora-equipment-models-v1" || error("Unknown equipment model schema")
     models = Dict{String,Dict{String,Any}}()
+    _busbar_definitions!(models, source["busbar"])
     for model in source["model"]
         id = model["id"]
         haskey(models, id) && error("Duplicate model $id")
@@ -155,7 +184,7 @@ end
 function equipment_model_signature(model)
     definition = Dict{String,Any}(key => model[key] for key in
         ("family", "catalog", "id", "version", "basis", "sign", "unknown", "neutral", "clock",
-            "test_limit", "tap_limit", "current_limit", "exchange", "exchange_edition", "study", "mode")
+            "test_limit", "tap_limit", "current_limit", "exchange", "exchange_edition", "study", "mode", "common_node")
             if haskey(model,key))
     definition["schema"] = "aimora-equipment-models-v1"
     definition["ports"] = sort(model["ports"]; by = pin -> pin["role"])

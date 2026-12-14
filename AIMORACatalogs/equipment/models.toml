@@ -272,6 +272,31 @@ inputs = [
   {field="frequency", label="Rated frequency", unit="Hz", minimum_exclusive=0},
 ]
 
+# One catalogue bus, with distinct contact identities on a common node.
+[busbar]
+catalog = "aimora://catalog/system/power.busbar@1.0.0"
+version = "1.0.0"
+catalog_role = "bus"
+sign = "Bidirectional. Connections identify a node, not an assumed current direction."
+unknown = "No nominal voltage, current rating or physical length is inferred from a drawing."
+study = "Explicit drawing connections only. No impedance or busbar duty model."
+
+[[busbar.forms]]
+id = "single"
+label = "Single bus terminal"
+symbol = "power.busbar"
+terminals = ["right"]
+aliases = ["single bus", "bus terminal"]
+default = true
+
+[[busbar.forms]]
+id = "span"
+label = "Five-tap busbar"
+symbol = "power.busbar_span"
+terminals = ["tap1","tap2","tap3","tap4","tap5"]
+aliases = ["busbar span", "bus span", "five-tap busbar"]
+common_node = true
+
 [terminal.supply]
 role = "supply"
 catalog_role = "terminal"
