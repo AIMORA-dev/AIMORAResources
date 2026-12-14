@@ -338,6 +338,104 @@ inputs = [
   {field="active_input", label="Rated three-phase active input", unit="W", minimum_exclusive=0},
 ]
 
+[compact.breaker]
+basis = "DC voltage across open contacts and continuous DC current rating"
+sign = "Incoming to outgoing"
+study = "Open drawing symbol only. No switching, fault duty or protection model."
+unknown = "Absent ratings and interrupting capacity are unknown."
+
+[compact.cable]
+basis = "Installed physical length in metres and declared DC voltage across conductors"
+sign = "Positive current enters from and leaves to"
+study = "Drawing only. No impedance, ampacity, thermal or propagation calculation."
+unknown = "Absent voltage, insulation system and installation method are unknown."
+
+[compact.static_load]
+basis = "DC supply voltage and absorbed input power at the stated rating"
+sign = "Positive input power is absorbed at the supply"
+study = "Drawing only. No return path or load law is inferred from the single supply symbol."
+unknown = "Absent ratings and load response are unknown."
+
+[[model]]
+id = "breaker.dc.open"
+family = "breaker"
+mode = "compact"
+version = "1.0.0"
+label = "Open DC circuit breaker"
+symbol = "switching.circuit_breaker"
+terminals = ["incoming","outgoing"]
+aliases = ["cb","open breaker","dc breaker"]
+required = []
+default = true
+
+[[model]]
+id = "breaker.dc.rated_open"
+family = "breaker"
+mode = "compact"
+version = "1.0.0"
+label = "Open DC breaker with nameplate"
+symbol = "switching.circuit_breaker"
+terminals = ["incoming","outgoing"]
+aliases = ["rated breaker","rated cb","rated dc breaker"]
+required = ["voltage","current"]
+inputs = [
+  {field="voltage", label="Rated DC voltage", unit="V", minimum_exclusive=0},
+  {field="current", label="Continuous DC current", unit="A", minimum_exclusive=0},
+]
+
+[[model]]
+id = "cable.dc.length"
+family = "cable"
+mode = "compact"
+version = "1.0.0"
+label = "DC cable by length"
+symbol = "network.cable"
+terminals = ["from","to"]
+aliases = ["feeder cable","dc cable"]
+required = ["length"]
+default = true
+
+[[model]]
+id = "cable.dc.rated"
+family = "cable"
+mode = "compact"
+version = "1.0.0"
+label = "DC cable with voltage rating"
+symbol = "network.cable"
+terminals = ["from","to"]
+aliases = ["rated cable","rated dc cable"]
+required = ["length","voltage"]
+inputs = [
+  {field="voltage", label="Rated DC voltage between conductors", unit="V", minimum_exclusive=0},
+]
+
+[[model]]
+id = "load.dc.static"
+family = "static_load"
+mode = "compact"
+version = "1.0.0"
+label = "Static DC load"
+symbol = "load.static"
+terminals = ["supply"]
+aliases = ["load","consumer","dc load"]
+required = []
+default = true
+
+[[model]]
+id = "load.dc.rated_static"
+family = "static_load"
+mode = "compact"
+version = "1.0.0"
+label = "Static DC load with nameplate"
+symbol = "load.static"
+terminals = ["supply"]
+aliases = ["rated load","rated static load","rated dc load"]
+required = ["voltage","active_input"]
+inputs = [
+  {field="voltage", label="Rated DC voltage", unit="V", minimum_exclusive=0},
+  {field="active_input", label="Rated DC input power", unit="W", minimum_exclusive=0},
+]
+
 # Additional optional measurements for the two detailed drawing models.
 # Version 1.0.0 remains readable against its original subset.
 [transformer_measurements]

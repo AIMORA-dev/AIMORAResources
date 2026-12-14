@@ -145,7 +145,7 @@ end
 
 @testset "Fixed-port equipment input schema and catalogue bindings" begin
     models = equipment_model_definitions()
-    @test length(models) == 17
+    @test length(models) == 23
     inventory = Dict(item.catalogue_id => item for item in equipment_terminal_inventory())
     for (prefix,phases,specs) in (("busbar.dc.",["DC"],AIMORACatalogs.EQUIPMENT_AUTHORING),
             ("busbar.ac.",["A","B","C"],AIMORACatalogs.THREE_PHASE_AUTHORING))
@@ -160,32 +160,36 @@ end
         @test allunique(first.(AIMORACatalogs.equipment_model_binding(span,"hash")))
     end
     for family in ("breaker", "cable", "resistor", "induction_motor", "static_load")
-        options = [m for m in values(models) if m["family"] == family]
-        @test length(options) == 2
-        basic = only(m for m in options if get(m,"default",false))
-        @test all(m["ports"] == basic["ports"] for m in options)
-        for model in options
-            @test model["version"] == "1.0.0"
-            @test (model["mode"] == "compact") == (family == "resistor")
-            phases = family == "resistor" ? ["DC"] : ["A","B","C"]
-            @test all(pin["phases"] == phases for pin in model["ports"])
-            roles = [pin["catalog_role"] for pin in model["ports"]]
-            if family in ("breaker", "cable", "static_load")
-                @test roles == getproperty.(inventory[model["catalog"]].terminals, :id)
-            else
-                @test roles == model["terminals"]
-            end
-            binding = AIMORACatalogs.equipment_model_binding(model, "signature")
-            @test allunique(first.(binding))
-            @test length(binding) == 3 + 3 * length(roles)
-            @test Dict(binding)["model.id"] == model["id"]
-            @test Set(f["field"] for f in model["fields"] if f["required"]) == Set(model["required"])
-            for f in model["fields"]
-                @test f["minimum_exclusive"] == 0
-                @test f["unit"] in ("W", "m", "ohm", "A", "kV", "Hz")
-                @test haskey(f,"default") == startswith(f["path"],"electrical.")
-                if haskey(f,"default")
-                    @test f["default"] == (family == "resistor" ? "1.5811" : "100")
+        modes = family == "resistor" ? ("compact",) : family == "induction_motor" ?
+            ("three-phase AC",) : ("compact","three-phase AC")
+        @test Set(m["mode"] for m in values(models) if m["family"] == family) == Set(modes)
+        for mode in modes
+            options = [m for m in values(models) if m["family"] == family && m["mode"] == mode]
+            @test length(options) == 2
+            basic = only(m for m in options if get(m,"default",false))
+            @test all(m["ports"] == basic["ports"] for m in options)
+            for model in options
+                @test model["version"] == "1.0.0"
+                phases = mode == "compact" ? ["DC"] : ["A","B","C"]
+                @test all(pin["phases"] == phases for pin in model["ports"])
+                roles = [pin["catalog_role"] for pin in model["ports"]]
+                if family in ("breaker", "cable", "static_load")
+                    @test roles == getproperty.(inventory[model["catalog"]].terminals, :id)
+                else
+                    @test roles == model["terminals"]
+                end
+                binding = AIMORACatalogs.equipment_model_binding(model, "signature")
+                @test allunique(first.(binding))
+                @test length(binding) == 3 + 3 * length(roles)
+                @test Dict(binding)["model.id"] == model["id"]
+                @test Set(f["field"] for f in model["fields"] if f["required"]) == Set(model["required"])
+                for f in model["fields"]
+                    @test f["minimum_exclusive"] == 0
+                    @test f["unit"] in ("W", "m", "ohm", "A", "kV", "Hz", "V")
+                    @test haskey(f,"default") == startswith(f["path"],"electrical.")
+                    if haskey(f,"default")
+                        @test f["default"] == (family == "resistor" ? "1.5811" : "100")
+                    end
                 end
             end
         end

@@ -25,7 +25,7 @@ const EQUIPMENT_AUTHORING = (
      label = "Power cable", category = "cable", model = "asset.power_cable",
      symbol = "network.cable", terminals = ("from", "to"),
      parameters = (("length", "100", "m"),), prefix = "W"),
-    # One bus terminal per catalogue record. Additional ways tap its conductor.
+    # Keep one terminal for the default form. Resolve the span at placement.
     (id = "aimora://catalog/system/power.busbar@1.0.0",
      label = "Busbar", category = "bus", model = "asset.busbar",
      symbol = "power.busbar", terminals = ("right",), parameters = (), prefix = "B"),
@@ -134,6 +134,12 @@ function equipment_model_definitions(; original_windings=false)
         haskey(models, id) && error("Duplicate model $id")
         family = source["family"][model["family"]]
         terminals = [copy(source["terminal"][key]) for key in model["terminals"]]
+        if get(model,"mode",nothing) == "compact" && family["mode"] == "three-phase AC"
+            family = merge(family,source["compact"][model["family"]],Dict("mode"=>"compact"))
+            for terminal in terminals
+                terminal["phases"] = ["DC"]
+            end
+        end
         winding = model["family"] == "transformer"
         for field in ("role", winding ? "end_number" : "catalog_role", "sequence")
             allunique(t[field] for t in terminals) || error("Ambiguous $field for $id")
