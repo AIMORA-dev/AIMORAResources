@@ -76,6 +76,9 @@ end
     @test Dict(item["scope"] => item["count"] for item in native["collections"]) ==
           Dict("system" => 16, "user" => 0, "project" => 0)
     authored = AIMORACatalogs.native_equipment_library_document(; authoring = true)
+    supply(doc) = only(e for e in doc["entries"] if e["id"] == "aimora://catalog/system/power.source@1.0.0")
+    @test supply(native)["symbol_id"] == "power.source"
+    @test supply(authored)["symbol_id"] == "power.grid_supply"
     ground(doc) = only(e for e in doc["entries"] if e["symbol_id"] == "power.ground")
     @test occursin("No physical earth connection", ground(authored)["description"])
     @test occursin("negative source node", ground(authored)["description"])
@@ -149,7 +152,7 @@ end
 
 @testset "Fixed-port equipment input schema and catalogue bindings" begin
     models = equipment_model_definitions()
-    @test length(models) == 29
+    @test length(models) == 35
     step = models["source.step_voltage"]
     @test step["terminals"] == ["positive","negative"]
     @test only(step["fields"])["orientation"] == "instantaneous"
@@ -181,8 +184,8 @@ end
             for p in span["ports"])
         @test allunique(first.(AIMORACatalogs.equipment_model_binding(span,"hash")))
     end
-    for family in ("breaker", "cable", "resistor", "capacitor", "inductor", "induction_motor", "static_load")
-        modes = family in ("resistor","capacitor","inductor") ? ("compact",) : family == "induction_motor" ?
+    for family in ("breaker", "grid_supply", "synchronous_generator", "disconnector", "cable", "resistor", "capacitor", "inductor", "induction_motor", "static_load")
+        modes = family in ("resistor","capacitor","inductor") ? ("compact",) : family in ("induction_motor","grid_supply","synchronous_generator","disconnector") ?
             ("three-phase AC",) : ("compact","three-phase AC")
         @test Set(m["mode"] for m in values(models) if m["family"] == family) == Set(modes)
         for mode in modes
@@ -195,7 +198,11 @@ end
                 phases = mode == "compact" ? ["DC"] : ["A","B","C"]
                 @test all(pin["phases"] == phases for pin in model["ports"])
                 roles = [pin["catalog_role"] for pin in model["ports"]]
-                if family in ("breaker", "cable", "static_load")
+                if family == "synchronous_generator"
+                    @test roles == ["stator"]
+                    @test model["terminals"] == ["terminal"]
+                    @test getproperty.(inventory[model["catalog"]].terminals,:id) == ["stator","shaft"]
+                elseif family in ("breaker", "grid_supply", "disconnector", "cable", "static_load")
                     @test roles == getproperty.(inventory[model["catalog"]].terminals, :id)
                 else
                     @test roles == model["terminals"]
@@ -207,7 +214,7 @@ end
                 @test Set(f["field"] for f in model["fields"] if f["required"]) == Set(model["required"])
                 for f in model["fields"]
                     @test f["minimum_exclusive"] == 0
-                    @test f["unit"] in ("W", "m", "ohm", "A", "kV", "Hz", "V", "F", "H")
+                    @test f["unit"] in ("W", "m", "ohm", "A", "kV", "Hz", "V", "F", "H", "MVA")
                     @test haskey(f,"default") == startswith(f["path"],"electrical.")
                     if haskey(f,"default")
                         @test f["default"] == Dict("resistor"=>"1.5811","inductor"=>"0.005",

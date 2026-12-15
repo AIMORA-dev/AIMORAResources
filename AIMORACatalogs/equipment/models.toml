@@ -169,6 +169,41 @@ inputs = [
   {field="current", label="Continuous line current", unit="A", minimum_exclusive=0},
 ]
 
+[family.disconnector]
+catalog = "aimora://catalog/system/switching.disconnector@1.0.0"
+basis = "Three-phase line-to-line RMS voltage, continuous RMS line current and rated frequency"
+sign = "Incoming line contact to outgoing load contact"
+mode = "three-phase AC"
+study = "Open disconnector drawing only. No switching, fault interruption or isolation verification."
+unknown = "No interrupting duty, withstand capability or interlock inferred from the ratings."
+nameplate = []
+
+[[model]]
+id = "disconnector.open"
+family = "disconnector"
+version = "1.0.0"
+label = "Open disconnector"
+symbol = "switching.disconnector"
+terminals = ["incoming","outgoing"]
+aliases = ["isolator","open isolator","disconnect switch"]
+required = []
+default = true
+
+[[model]]
+id = "disconnector.rated_open"
+family = "disconnector"
+version = "1.0.0"
+label = "Open disconnector with nameplate"
+symbol = "switching.disconnector"
+terminals = ["incoming","outgoing"]
+aliases = ["rated disconnector","rated isolator"]
+required = ["voltage","current","frequency"]
+inputs = [
+  {field="voltage", label="Rated line voltage", unit="kV", minimum_exclusive=0},
+  {field="current", label="Continuous line current", unit="A", minimum_exclusive=0},
+  {field="frequency", label="Rated frequency", unit="Hz", minimum_exclusive=0},
+]
+
 [family.cable]
 catalog = "aimora://catalog/system/network.cable@1.0.0"
 basis = "Installed physical length in metres, independent of drawing geometry"
@@ -375,6 +410,82 @@ terminals = ["bus","return"]
 aliases = ["rated capacitor","rated shunt capacitor"]
 required = ["capacitance","voltage"]
 inputs = [{field="voltage", label="Rated DC voltage", unit="V", minimum_exclusive=0}]
+
+[family.grid_supply]
+catalog = "aimora://catalog/system/power.source@1.0.0"
+basis = "Three-phase line-to-line RMS supply voltage and nominal frequency"
+sign = "Positive power delivered to the installation"
+mode = "three-phase AC"
+study = "Single-line supply boundary only. No waveform or source impedance model."
+unknown = "No neutral, earth connection, phase angle or fault level inferred."
+nameplate = []
+
+[[model]]
+id = "supply.grid"
+family = "grid_supply"
+version = "1.0.0"
+label = "AC grid supply"
+symbol = "power.grid_supply"
+terminals = ["terminal"]
+aliases = ["grid incomer","mains","utility supply","ac source"]
+required = []
+default = true
+
+[[model]]
+id = "supply.nominal_grid"
+family = "grid_supply"
+version = "1.0.0"
+label = "AC grid supply with nominal values"
+symbol = "power.grid_supply"
+terminals = ["terminal"]
+aliases = ["nominal supply","nominal grid"]
+required = ["voltage","frequency"]
+inputs = [
+  {field="voltage", label="Nominal line voltage", unit="kV", minimum_exclusive=0},
+  {field="frequency", label="Nominal frequency", unit="Hz", minimum_exclusive=0},
+]
+
+[terminal.stator]
+role = "terminal"
+catalog_role = "stator"
+phases = ["A","B","C"]
+sequence = 1
+
+[family.synchronous_generator]
+catalog = "aimora://catalog/system/machine.synchronous_generator@1.0.0"
+basis = "Three-phase apparent output in MVA, line-to-line RMS voltage and rated frequency"
+sign = "Positive electrical power delivered from the stator to the network"
+mode = "three-phase AC"
+terminal_keys = ["stator"]
+study = "Single-line stator drawing only. The mechanical shaft is not an electrical connection."
+unknown = "No rotor construction, excitation, governor, reactance or dynamic model inferred."
+nameplate = []
+
+[[model]]
+id = "generator.synchronous"
+family = "synchronous_generator"
+version = "1.0.0"
+label = "Synchronous generator"
+symbol = "machine.synchronous_generator"
+terminals = ["terminal"]
+aliases = ["alternator","synchronous generator"]
+required = []
+default = true
+
+[[model]]
+id = "generator.rated_synchronous"
+family = "synchronous_generator"
+version = "1.0.0"
+label = "Synchronous generator with nameplate"
+symbol = "machine.synchronous_generator"
+terminals = ["terminal"]
+aliases = ["rated alternator","rated generator"]
+required = ["voltage","apparent_output","frequency"]
+inputs = [
+  {field="voltage", label="Rated line voltage", unit="kV", minimum_exclusive=0},
+  {field="apparent_output", label="Rated apparent output", unit="MVA", minimum_exclusive=0},
+  {field="frequency", label="Rated frequency", unit="Hz", minimum_exclusive=0},
+]
 
 [family.induction_motor]
 catalog = "aimora://catalog/system/machine.induction_motor@1.0.0"

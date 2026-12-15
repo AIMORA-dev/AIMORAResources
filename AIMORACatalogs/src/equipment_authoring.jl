@@ -43,10 +43,21 @@ authoring_signature(spec) = join((spec.id, spec.model, spec.symbol, spec.prefix,
 
 """Three-phase drawing assets. Only electrical symbol ports participate in the AC graph."""
 const THREE_PHASE_AUTHORING = (
+    (id = "aimora://catalog/system/power.source@1.0.0",
+     label = "AC grid supply", category = "source", model = "asset.ac_grid_supply",
+     symbol = "power.grid_supply", terminals = ("terminal",), parameters = (), prefix = "V"),
     (id = "aimora://catalog/system/transformer.two_winding@1.0.0",
      label = "Two-winding transformer", category = "transformer", model = "asset.ac_two_winding",
      symbol = "transformer.two_winding", terminals = ("primary", "secondary"),
      parameters = (), prefix = "T"),
+    (id = "aimora://catalog/system/switching.disconnector@1.0.0",
+     label = "Disconnector", category = "switching", model = "asset.ac_disconnector",
+     symbol = "switching.disconnector", terminals = ("incoming","outgoing"),
+     parameters = (), prefix = "QS"),
+    (id = "aimora://catalog/system/machine.synchronous_generator@1.0.0",
+     label = "Synchronous generator", category = "machine", model = "asset.ac_synchronous_generator",
+     symbol = "machine.synchronous_generator", terminals = ("terminal",),
+     parameters = (), prefix = "G"),
     (id = "aimora://catalog/system/machine.induction_motor@1.0.0",
      label = "Induction motor", category = "machine", model = "asset.ac_induction_motor",
      symbol = "machine.induction_motor", terminals = ("terminal",), parameters = (), prefix = "M"),
@@ -133,7 +144,10 @@ function equipment_model_definitions(; original_windings=false)
         id = model["id"]
         haskey(models, id) && error("Duplicate model $id")
         family = source["family"][model["family"]]
-        terminals = [copy(source["terminal"][key]) for key in model["terminals"]]
+        keys = get(family,"terminal_keys",model["terminals"])
+        terminals = [copy(source["terminal"][key]) for key in keys]
+        [pin["role"] for pin in terminals] == model["terminals"] ||
+            error("Terminal mapping does not resolve the drawing roles for $id")
         if get(model,"mode",nothing) == "compact" && family["mode"] == "three-phase AC"
             family = merge(family,source["compact"][model["family"]],Dict("mode"=>"compact"))
             for terminal in terminals
