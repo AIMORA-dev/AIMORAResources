@@ -205,6 +205,66 @@ inputs = [
   {field="phase_phase", label="Between conductors RMS voltage", unit="kV", minimum_exclusive=0},
 ]
 
+[terminal.positive]
+role = "positive"
+catalog_role = "positive"
+phases = ["DC"]
+sequence = 1
+
+[terminal.negative]
+role = "negative"
+catalog_role = "negative"
+phases = ["DC"]
+sequence = 2
+
+[terminal.connection]
+role = "connection"
+catalog_role = "terminal"
+phases = ["DC"]
+sequence = 1
+
+[family.step_source]
+catalog = "aimora://catalog/system/power.step_voltage_source@1.0.0"
+basis = "Positive instantaneous step amplitude in volts from an initial zero voltage"
+sign = "Potential at positive minus potential at negative"
+mode = "compact"
+study = "Ideal step at the start of the supported series RLC circuit. No source impedance or current limit."
+unknown = "No RMS voltage, rise time, current capacity or protection inferred."
+nameplate = [
+  {field="step_voltage", path="electrical.step_voltage", label="Step amplitude", unit="V", orientation="instantaneous", minimum_exclusive=0},
+]
+
+[[model]]
+id = "source.step_voltage"
+family = "step_source"
+version = "1.0.0"
+label = "Ideal step voltage source"
+symbol = "power.step_voltage_source"
+terminals = ["positive","negative"]
+aliases = ["step source","voltage step"]
+required = ["step_voltage"]
+default = true
+
+[family.circuit_reference]
+catalog = "aimora://catalog/system/power.ground@1.0.0"
+basis = "Circuit potential reference at zero volts"
+sign = "The reference terminal identifies a node without imposing a current direction."
+mode = "compact"
+study = "Connect explicitly to the negative source node in the supported discrete series RLC circuit."
+unknown = "No physical earth connection, grounding resistance or protective function inferred."
+nameplate = []
+
+[[model]]
+id = "reference.circuit"
+family = "circuit_reference"
+version = "1.0.0"
+label = "Circuit voltage reference"
+symbol = "power.ground"
+terminals = ["connection"]
+aliases = ["circuit ground","zero volt reference"]
+required = []
+default = true
+
 [family.resistor]
 catalog = "aimora://catalog/system/passive.resistor@1.0.0"
 basis = "Positive constant resistance in ohms"

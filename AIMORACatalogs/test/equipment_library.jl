@@ -76,6 +76,10 @@ end
     @test Dict(item["scope"] => item["count"] for item in native["collections"]) ==
           Dict("system" => 16, "user" => 0, "project" => 0)
     authored = AIMORACatalogs.native_equipment_library_document(; authoring = true)
+    ground(doc) = only(e for e in doc["entries"] if e["symbol_id"] == "power.ground")
+    @test occursin("No physical earth connection", ground(authored)["description"])
+    @test occursin("negative source node", ground(authored)["description"])
+    @test occursin("Protective or functional", ground(native)["description"])
     @test length(authored["entries"]) == 22
     for spec in AIMORACatalogs.THREE_PHASE_AUTHORING
         entry = only(filter(e -> e["id"] == spec.id, authored["entries"]))
@@ -145,7 +149,25 @@ end
 
 @testset "Fixed-port equipment input schema and catalogue bindings" begin
     models = equipment_model_definitions()
-    @test length(models) == 27
+    @test length(models) == 29
+    step = models["source.step_voltage"]
+    @test step["terminals"] == ["positive","negative"]
+    @test only(step["fields"])["orientation"] == "instantaneous"
+    @test only(step["fields"])["default"] == "1"
+    @test only(step["fields"])["unit"] == "V"
+    @test only(step["fields"])["required"]
+    reference = models["reference.circuit"]
+    @test isempty(reference["fields"])
+    @test reference["terminals"] == ["connection"]
+    @test only(reference["ports"])["catalog_role"] == "terminal"
+    for model in (step,reference)
+        @test all(p["phases"] == ["DC"] for p in model["ports"])
+        @test allunique(first.(AIMORACatalogs.equipment_model_binding(model,"hash")))
+    end
+    for spec in AIMORACatalogs.EQUIPMENT_AUTHORING
+        @test count(m -> m["catalog"] == spec.id && get(m,"mode","") == "compact" &&
+            get(m,"default",false), values(models)) == 1
+    end
     inventory = Dict(item.catalogue_id => item for item in equipment_terminal_inventory())
     for (prefix,phases,specs) in (("busbar.dc.",["DC"],AIMORACatalogs.EQUIPMENT_AUTHORING),
             ("busbar.ac.",["A","B","C"],AIMORACatalogs.THREE_PHASE_AUTHORING))

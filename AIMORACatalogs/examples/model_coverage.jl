@@ -109,10 +109,13 @@ function studio!(rows, cases)
         row!(rows, "drawing variant", model["family"], model["id"], source, digest(joinpath(root, source));
             version=model["version"], inputs, symbol=model["symbol"], ports,
             search=list([model["label"]; model["aliases"]]), placement=get(model,"mode","three-phase AC"),
-            editing=model["family"] == "busbar" ? "Choose contact layout at placement, edit projection and tag" : "Inspector nameplate",
+            editing=model["family"] == "busbar" ? "Choose contact layout at placement, edit projection and tag" :
+                model["family"] == "circuit_reference" ? "Projection and tag only" : "Inspector nameplate",
             validation="application input checks",
             execution=get(Dict("resistor"=>"series RLC resistance only",
-                "inductor"=>"series RLC inductance only","capacitor"=>"series RLC capacitance only"),
+                "inductor"=>"series RLC inductance only","capacitor"=>"series RLC capacitance only",
+                "step_source"=>"series RLC instantaneous voltage step only",
+                "circuit_reference"=>"discrete series RLC reference node only"),
                 model["family"],"unavailable"), gap=model["study"], graphic=graphic_for(model["symbol"]),
             definition=bytes2hex(sha256(equipment_model_signature(model))))
     end

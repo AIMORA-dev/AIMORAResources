@@ -163,6 +163,9 @@ function native_equipment_library_document(; authoring::Bool = false)
         for model in values(equipment_model_definitions())
             entry = only(filter(e -> e["id"] == model["catalog"], entries))
             entry["label"] = model["family"] == "transformer" ? "Power transformer" : entry["label"]
+            if model["family"] == "circuit_reference"
+                entry["description"] = model["basis"] * ". " * model["study"] * " " * model["unknown"]
+            end
             append!(entry["keywords"], model["aliases"])
             push!(entry["keywords"], lowercase(model["label"]))
             sort!(unique!(entry["keywords"]))
