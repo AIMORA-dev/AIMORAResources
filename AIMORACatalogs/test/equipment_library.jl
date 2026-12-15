@@ -145,7 +145,7 @@ end
 
 @testset "Fixed-port equipment input schema and catalogue bindings" begin
     models = equipment_model_definitions()
-    @test length(models) == 23
+    @test length(models) == 27
     inventory = Dict(item.catalogue_id => item for item in equipment_terminal_inventory())
     for (prefix,phases,specs) in (("busbar.dc.",["DC"],AIMORACatalogs.EQUIPMENT_AUTHORING),
             ("busbar.ac.",["A","B","C"],AIMORACatalogs.THREE_PHASE_AUTHORING))
@@ -159,8 +159,8 @@ end
             for p in span["ports"])
         @test allunique(first.(AIMORACatalogs.equipment_model_binding(span,"hash")))
     end
-    for family in ("breaker", "cable", "resistor", "induction_motor", "static_load")
-        modes = family == "resistor" ? ("compact",) : family == "induction_motor" ?
+    for family in ("breaker", "cable", "resistor", "capacitor", "inductor", "induction_motor", "static_load")
+        modes = family in ("resistor","capacitor","inductor") ? ("compact",) : family == "induction_motor" ?
             ("three-phase AC",) : ("compact","three-phase AC")
         @test Set(m["mode"] for m in values(models) if m["family"] == family) == Set(modes)
         for mode in modes
@@ -185,10 +185,11 @@ end
                 @test Set(f["field"] for f in model["fields"] if f["required"]) == Set(model["required"])
                 for f in model["fields"]
                     @test f["minimum_exclusive"] == 0
-                    @test f["unit"] in ("W", "m", "ohm", "A", "kV", "Hz", "V")
+                    @test f["unit"] in ("W", "m", "ohm", "A", "kV", "Hz", "V", "F", "H")
                     @test haskey(f,"default") == startswith(f["path"],"electrical.")
                     if haskey(f,"default")
-                        @test f["default"] == (family == "resistor" ? "1.5811" : "100")
+                        @test f["default"] == Dict("resistor"=>"1.5811","inductor"=>"0.005",
+                            "capacitor"=>"0.000005","cable"=>"100")[family]
                     end
                 end
             end

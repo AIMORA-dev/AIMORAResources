@@ -238,6 +238,84 @@ aliases = ["rated resistor","power resistor"]
 required = ["resistance","dissipation"]
 inputs = [{field="dissipation", label="Rated dissipation", unit="W", minimum_exclusive=0}]
 
+[terminal.bus]
+role = "bus"
+catalog_role = "bus"
+phases = ["DC"]
+sequence = 1
+
+[terminal.return]
+role = "return"
+catalog_role = "return"
+phases = ["DC"]
+sequence = 2
+
+[family.inductor]
+catalog = "aimora://catalog/system/passive.inductor@1.0.0"
+basis = "Positive constant inductance in henries"
+sign = "Current entering in, voltage measured from in to out"
+mode = "compact"
+study = "Linear inductance only in a supported series RLC circuit. No saturation or thermal calculation."
+unknown = "No current rating, winding loss or saturation limit inferred from inductance."
+nameplate = [
+  {field="inductance", path="electrical.inductance", label="Series inductance", unit="H", minimum_exclusive=0},
+]
+
+[[model]]
+id = "inductor.linear"
+family = "inductor"
+version = "1.0.0"
+label = "Linear inductor"
+symbol = "passive.inductor"
+terminals = ["in","out"]
+aliases = ["linear l","coil"]
+required = ["inductance"]
+default = true
+
+[[model]]
+id = "inductor.rated_linear"
+family = "inductor"
+version = "1.0.0"
+label = "Linear inductor with current rating"
+symbol = "passive.inductor"
+terminals = ["in","out"]
+aliases = ["rated inductor","rated coil"]
+required = ["inductance","current"]
+inputs = [{field="current", label="Continuous DC current", unit="A", minimum_exclusive=0}]
+
+[family.capacitor]
+catalog = "aimora://catalog/system/passive.shunt_capacitor@1.0.0"
+basis = "Positive constant capacitance in farads"
+sign = "Current entering bus, voltage measured from bus to return"
+mode = "compact"
+study = "Linear capacitance only in a supported series RLC circuit. No leakage or breakdown calculation."
+unknown = "No voltage rating, loss or insulation limit inferred from capacitance."
+nameplate = [
+  {field="capacitance", path="electrical.capacitance", label="Shunt capacitance", unit="F", minimum_exclusive=0},
+]
+
+[[model]]
+id = "capacitor.linear"
+family = "capacitor"
+version = "1.0.0"
+label = "Linear capacitor"
+symbol = "passive.shunt_capacitor"
+terminals = ["bus","return"]
+aliases = ["linear c","shunt capacitor"]
+required = ["capacitance"]
+default = true
+
+[[model]]
+id = "capacitor.rated_linear"
+family = "capacitor"
+version = "1.0.0"
+label = "Linear capacitor with voltage rating"
+symbol = "passive.shunt_capacitor"
+terminals = ["bus","return"]
+aliases = ["rated capacitor","rated shunt capacitor"]
+required = ["capacitance","voltage"]
+inputs = [{field="voltage", label="Rated DC voltage", unit="V", minimum_exclusive=0}]
+
 [family.induction_motor]
 catalog = "aimora://catalog/system/machine.induction_motor@1.0.0"
 basis = "Shaft output in watts, three-phase line-to-line RMS voltage, rated frequency"

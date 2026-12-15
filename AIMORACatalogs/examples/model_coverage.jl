@@ -111,7 +111,9 @@ function studio!(rows, cases)
             search=list([model["label"]; model["aliases"]]), placement=get(model,"mode","three-phase AC"),
             editing=model["family"] == "busbar" ? "Choose contact layout at placement, edit projection and tag" : "Inspector nameplate",
             validation="application input checks",
-            execution=model["family"] == "resistor" ? "series RLC resistance only" : "unavailable", gap=model["study"], graphic=graphic_for(model["symbol"]),
+            execution=get(Dict("resistor"=>"series RLC resistance only",
+                "inductor"=>"series RLC inductance only","capacitor"=>"series RLC capacitance only"),
+                model["family"],"unavailable"), gap=model["study"], graphic=graphic_for(model["symbol"]),
             definition=bytes2hex(sha256(equipment_model_signature(model))))
     end
     authoring = "src/equipment_authoring.jl"
