@@ -772,3 +772,9 @@ id = "studio-wordmark"
 path = "branding/aimora-wordmark.svg"
 state = "retained"
 reason = "Canonical outlined AIMORA signature documented in branding/README.md."
+
+[[classification]]
+id = "equipment-model-coverage"
+path = "AIMORACatalogs/equipment/coverage.csv"
+state = "retained"
+reason = "Public inventory of equipment definitions and Studio support, verified by AIMORACatalogs/examples/model_coverage.jl --check."

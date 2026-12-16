@@ -93,7 +93,7 @@ function industrial_feeder()
         line(page, "rail", (633,75), (633,530))
         label(page, "legend", 652, 98, "READING KEY"; style = "tag")
         for (i, text) in enumerate(("Q    Circuit breaker", "T    Transformer", "W    Power cable",
-                "M    Motor symbol", "LP   Distribution panel", "Dot   Joined conductors",
+                "M    Motor symbol", "LP   Distribution panel", "Bus dot joined, ring free",
                 "Arrow   Sheet / zone", "One stroke per 3-phase path"))
             label(page, "key$i", 652, 110 + 19i, text)
         end

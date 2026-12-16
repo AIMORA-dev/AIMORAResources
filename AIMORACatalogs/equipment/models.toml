@@ -169,6 +169,22 @@ inputs = [
   {field="current", label="Continuous line current", unit="A", minimum_exclusive=0},
 ]
 
+[[model]]
+id = "breaker.rated_closed"
+family = "breaker"
+version = "1.0.0"
+label = "Closed breaker with nameplate"
+symbol = "switching.circuit_breaker"
+terminals = ["incoming","outgoing"]
+aliases = ["closed breaker","closed cb"]
+contact_state = "closed"
+study = "Ideal all-pole link in a validated balanced feeder only. No fault duty or protection model."
+required = ["voltage","current"]
+inputs = [
+  {field="voltage", label="Rated line voltage", unit="kV", minimum_exclusive=0},
+  {field="current", label="Continuous line current", unit="A", minimum_exclusive=0},
+]
+
 [family.disconnector]
 catalog = "aimora://catalog/system/switching.disconnector@1.0.0"
 basis = "Three-phase line-to-line RMS voltage, continuous RMS line current and rated frequency"

@@ -204,7 +204,7 @@ end
 function equipment_model_signature(model)
     definition = Dict{String,Any}(key => model[key] for key in
         ("family", "catalog", "id", "version", "basis", "sign", "unknown", "neutral", "clock",
-            "test_limit", "tap_limit", "current_limit", "exchange", "exchange_edition", "study", "mode", "common_node")
+            "test_limit", "tap_limit", "current_limit", "exchange", "exchange_edition", "study", "mode", "common_node", "contact_state")
             if haskey(model,key))
     definition["schema"] = "aimora-equipment-models-v1"
     definition["ports"] = sort(model["ports"]; by = pin -> pin["role"])

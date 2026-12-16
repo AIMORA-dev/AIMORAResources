@@ -1,6 +1,7 @@
 #!/usr/bin/env julia
 
 using AIMORACases
+import AIMORAProject
 using TOML
 
 const ROOT = @__DIR__
@@ -302,10 +303,44 @@ if isdir(private_atp_root)
 end
 
 examples_root = joinpath(ROOT, "examples")
+# Studio opens these saved projects directly. Their reproducible artifact is the
+# project itself, separate from the catalog of runnable studies and their outputs.
+studio_projects = Dict(
+    joinpath(examples_root, "core", "industrial_feeder") => "pump_station.aimora.yaml",
+    joinpath(examples_root, "core", "balanced_feeder") => "feeder.aimora.yaml",
+)
+function check_studio_project(directory, filename)
+    for name in ("README.md", "build.jl", filename)
+        path = joinpath(directory, name)
+        isfile(path) && filesize(path) > 0 || fail("missing or empty Studio project file $path")
+    end
+    for name in ("run.jl", "Makefile", "results", "outputs")
+        !ispath(joinpath(directory, name)) || fail("unexpected $name in Studio project $directory")
+    end
+
+    # Resolve the public builder dependencies beside the active Cases and Project
+    # packages, without requiring an installed Service or a registered solver.
+    catalogs = joinpath(dirname(ROOT), "AIMORACatalogs")
+    symbols = joinpath(dirname(pkgdir(AIMORAProject)), "AIMORASymbols")
+    load_path = join(("@", catalogs, symbols, "@stdlib"), Sys.iswindows() ? ';' : ':')
+    builder = joinpath(directory, "build.jl")
+    mktempdir() do temporary
+        output = joinpath(temporary, filename)
+        command = `$(Base.julia_cmd()) --startup-file=no --project=$ROOT $builder $output`
+        run(addenv(command, "JULIA_LOAD_PATH" => load_path))
+        read(output) == read(joinpath(directory, filename)) ||
+            fail("stale Studio project $filename in $directory")
+    end
+end
+for directory in sort(collect(keys(studio_projects)))
+    check_studio_project(directory, studio_projects[directory])
+end
+
 example_directories = String[]
 for study_root in sort(filter(isdir, readdir(examples_root; join = true)))
     basename(study_root) == "support" && continue
     for example_root in sort(filter(isdir, readdir(study_root; join = true)))
+        haskey(studio_projects, example_root) && continue
         push!(example_directories, example_root)
     end
 end

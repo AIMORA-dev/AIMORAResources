@@ -89,12 +89,48 @@ function example!(rows, cases, case, family; tier=nothing)
         gap="Archived synthetic case only. No Studio study binding or independent benchmark assigned.")
 end
 
+# Drawing identity alone is insufficient to run a feeder or derive equipment properties.
+const feeder = Dict(
+    "supply.nominal_grid" => (:Grid, "fixed slack", "Requires declared ABC sequence, base, angle and voltage ratio. No source impedance calculation."),
+    "load.static" => (:Load, "constant PQ", "Requires Base and Peak three-phase kW and kvar by load ID. No demand estimation."),
+    "breaker.rated_open" => (:Breaker, "open all-pole link", "A disconnected load gives an unsupplied diagnostic. No switching or fault-duty calculation."),
+    "breaker.rated_closed" => (:Breaker, "closed ideal all-pole link", "No contact loss, switching or fault-duty calculation."),
+    "cable.length" => (:Cable, "single series circuit", "Requires declared R1, X1, operating temperature, voltage and ampacity. No geometry or thermal derivation."),
+    "transformer.two_winding_tests" => (:Transformer, "nominal series-only Yy0", "Requires explicit winding ratings, pair tests and fixed tap. No excitation, grounding or magnetic derivation."))
+
+function power_flow!(rows)
+    owner = AIMORA.PowerFlowStudy
+    source = "studies/power_flow.jl"
+    path = joinpath(engine,source)
+    evidence = source_set(engine,included_sources(path);prefix="AIMORA.jl/src/")
+    inputs = Set([:Bus, :BalancedCase, (first(mapping) for mapping in values(feeder))...])
+    outputs = Set([:OperatingPointResult, :BusResult, :BranchResult, :TerminalResult, :Diagnostic])
+    public_types = Set(name for name in names(owner) if isdefined(owner,name) &&
+        getfield(owner,name) isa DataType && !isabstracttype(getfield(owner,name)))
+    public_types == union(inputs,outputs) || error("Review balanced power-flow type coverage")
+    for name in public_types
+        type = getfield(owner,name)
+        fields = list(string(field,"::",fieldtype(type,field)) for field in fieldnames(type))
+        ids = sort!([id for (id,mapping) in feeder if first(mapping) == name])
+        kind = name in outputs ? "study output" : isempty(ids) ? "study input" : "equipment input"
+        gap = name in outputs ? "Result or diagnostic only. No drawing or calculator input." :
+            isempty(ids) ? "Network contract, no separate equipment symbol." :
+            list(unique([last(feeder[id]) for id in ids]))
+        row!(rows,kind,"PowerFlowStudy","PowerFlowStudy.$name","AIMORA.jl/src/" * source,digest(path);
+            evidence..., studies="balanced radial ABC", inputs=fields, search=list(ids),
+            execution="validated balanced feeder only", gap,
+            constructor="PowerFlowStudy.$name(" * join(fieldnames(type),", ") * ")")
+    end
+end
+
 function studio!(rows, cases)
     source = "equipment/models.toml"
     convention = equipment_symbol_conventions()["iec_sld"]
     graphic_for(id) = haskey(convention["references"],id) ?
         convention["edition"] * " " * convention["references"][id] : "AIMORA original"
-    for model in values(equipment_model_definitions())
+    models = equipment_model_definitions()
+    all(haskey(models, id) for id in keys(feeder)) || error("Review feeder equipment identities")
+    for model in values(models)
         inputs = list(get(f,"path","nameplate." * f["field"]) * " " *
             (haskey(f, "columns") ? join([column * " " * unit for (column, unit) in
                 zip(f["columns"], haskey(f, "units") ? f["units"] : fill(f["unit"], length(f["columns"])))], " / ") :
@@ -106,17 +142,18 @@ function studio!(rows, cases)
         ports = list(string(p["role"], " ", join(p["phases"]),
             haskey(p,"end_number") ? " end $(p["end_number"])" : " catalogue $(p["catalog_role"])",
             " sequence ", p["sequence"]) for p in model["ports"])
+        _, role, gap = get(feeder, model["id"], (nothing, nothing, model["study"]))
         row!(rows, "drawing variant", model["family"], model["id"], source, digest(joinpath(root, source));
             version=model["version"], inputs, symbol=model["symbol"], ports,
             search=list([model["label"]; model["aliases"]]), placement=get(model,"mode","three-phase AC"),
             editing=model["family"] == "busbar" ? "Choose contact layout at placement, edit projection and tag" :
                 model["family"] == "circuit_reference" ? "Projection and tag only" : "Inspector nameplate",
             validation="application input checks",
-            execution=get(Dict("resistor"=>"series RLC resistance only",
+            execution=role === nothing ? get(Dict("resistor"=>"series RLC resistance only",
                 "inductor"=>"series RLC inductance only","capacitor"=>"series RLC capacitance only",
                 "step_source"=>"series RLC instantaneous voltage step only",
                 "circuit_reference"=>"discrete series RLC reference node only"),
-                model["family"],"unavailable"), gap=model["study"], graphic=graphic_for(model["symbol"]),
+                model["family"],"unavailable") : "validated balanced feeder only: " * role, gap, graphic=graphic_for(model["symbol"]),
             definition=bytes2hex(sha256(equipment_model_signature(model))))
     end
     authoring = "src/equipment_authoring.jl"
@@ -331,6 +368,7 @@ function generate()
     cases = Dict{String,Vector{String}}()
     studio!(rows, cases)
     engine!(rows, cases)
+    power_flow!(rows)
     Set(string.(instances(AIMORA.MeasurementChains.MeasurementProductFamily))) == Set(values(measurements)) ||
         error("Review measurement family names")
     all(name -> length(cases[name]) == 1, values(measurements)) || error("Review measurement examples")

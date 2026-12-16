@@ -152,7 +152,11 @@ end
 
 @testset "Fixed-port equipment input schema and catalogue bindings" begin
     models = equipment_model_definitions()
-    @test length(models) == 35
+    @test length(models) == 36
+    closed = models["breaker.rated_closed"]
+    @test closed["contact_state"] == "closed"
+    @test closed["ports"] == models["breaker.rated_open"]["ports"]
+    @test equipment_model_signature(closed) != equipment_model_signature(merge(closed,Dict("contact_state"=>"open")))
     step = models["source.step_voltage"]
     @test step["terminals"] == ["positive","negative"]
     @test only(step["fields"])["orientation"] == "instantaneous"
@@ -190,7 +194,11 @@ end
         @test Set(m["mode"] for m in values(models) if m["family"] == family) == Set(modes)
         for mode in modes
             options = [m for m in values(models) if m["family"] == family && m["mode"] == mode]
-            @test length(options) == 2
+            if family == "breaker" && mode == "three-phase AC"
+                @test sort([m["id"] for m in options]) == ["breaker.open", "breaker.rated_closed", "breaker.rated_open"]
+            else
+                @test length(options) == 2
+            end
             basic = only(m for m in options if get(m,"default",false))
             @test all(m["ports"] == basic["ports"] for m in options)
             for model in options
