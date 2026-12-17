@@ -60,6 +60,25 @@ function example_overhead_segment(source, soil; id=:overhead, length_m=1000.0,
     )
 end
 
+function overhead_fit_segments()
+    source = line_parameter_example_source("public overhead coupled line fitting")
+    frequencies_hz = exp10.(range(0.0, 4.0; length=81))
+    segment = example_overhead_segment(
+        source,
+        example_soil(source);
+        frequencies_hz,
+    )
+    uncertainty_source = line_parameter_example_source(
+        "public overhead coupled line fitting soil alternative",
+    )
+    uncertainty_segment = example_overhead_segment(
+        uncertainty_source,
+        example_soil(uncertainty_source; resistivity_ohm_m=110.0);
+        frequencies_hz,
+    )
+    return segment, uncertainty_segment
+end
+
 function example_cable_segment(source, soil; id=:cable, length_m=500.0,
     phase_order=[:phase_a, :phase_b, :phase_c],
     frequencies_hz=[10.0, 60.0, 600.0, 6000.0])
@@ -96,21 +115,26 @@ function _coupled_line_fit_response_and_modal(segment)
     return response, modal
 end
 
-function prepare_coupled_line_fit(
-    segment;
-    candidate_orders=[20, 40, 60, 80],
-    uncertainty_segments=typeof(segment)[],
-    uncertainty_set_complete=false,
-)
-    fitting = AIMORA.CoupledLineFitting
-    response, modal = _coupled_line_fit_response_and_modal(segment)
-    settings = fitting.CoupledLineFitSettings(
+function example_line_fit_settings(candidate_orders=[20, 40, 60, 80])
+    return AIMORA.CoupledLineFitting.CoupledLineFitSettings(
         candidate_orders=candidate_orders,
         relative_fit_tolerance=0.05,
         maximum_direct_term_singular_value=0.92,
         maximum_enforcement_relative_perturbation=0.02,
         maximum_relocation_sweeps=64,
     )
+end
+
+function prepare_coupled_line_fit(
+    segment;
+    candidate_orders=nothing,
+    uncertainty_segments=typeof(segment)[],
+    uncertainty_set_complete=false,
+)
+    fitting = AIMORA.CoupledLineFitting
+    response, modal = _coupled_line_fit_response_and_modal(segment)
+    settings = isnothing(candidate_orders) ? example_line_fit_settings() :
+        example_line_fit_settings(candidate_orders)
     alternatives = fitting.CoupledLineFitAlternative[]
     for alternative_segment in uncertainty_segments
         alternative_response, alternative_modal =

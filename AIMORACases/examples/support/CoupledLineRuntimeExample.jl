@@ -178,17 +178,29 @@ function _runtime_network(
         receiving_nodes,
     )
     system.v .= real.(initial_voltage_phasor)
-    return merge(prepared, (; system, fault_switch, initial_voltage_phasor))
+    return merge(prepared, (; system, fault_switch, initial_voltage_phasor, circuit=CoupledLineCircuit(system)))
 end
 
-function _runtime_trace_row(lines, voltage, receiving_nodes, fault_switch, time_s)
+# The cable may declare a different phase order from the source.
+# Bind each inward current to the physical node used by its voltage.
+function _terminal_indices(terminal_nodes, output_nodes)
+    length(terminal_nodes) == length(output_nodes) == length(unique(output_nodes)) &&
+        issetequal(terminal_nodes, output_nodes) || throw(ArgumentError(
+            "runtime waveform nodes must cover each line terminal exactly once",
+        ))
+    return [only(findall(==(node), terminal_nodes)) for node in output_nodes]
+end
+
+function _runtime_trace_row(lines, voltage, receiving_nodes, fault_switch, time_s, sending, receiving)
     first_line = first(lines).runtime_state
     last_line = last(lines).runtime_state
-    phase_count = length(first(lines).from_nodes)
     return (
+        node_voltage_v=copy(voltage),
+        line_currents_a=[copy(line.runtime_state.terminal_current_a) for line in lines],
+        line_energies_j=[line.runtime_state.cumulative_supplied_energy_j for line in lines],
         receiving_voltage_v=Float64.(voltage[receiving_nodes]),
-        sending_current_a=copy(first_line.terminal_current_a[1:phase_count]),
-        receiving_current_a=copy(last_line.terminal_current_a[(phase_count + 1):end]),
+        sending_current_a=first_line.terminal_current_a[sending],
+        receiving_current_a=last_line.terminal_current_a[receiving],
         terminal_power_w=sum(line.runtime_state.terminal_power_w for line in lines),
         cumulative_supplied_energy_j=sum(
             line.runtime_state.cumulative_supplied_energy_j for line in lines
@@ -582,33 +594,31 @@ function _execute_coupled_line_runtime_trajectory(
         timestep_s)
     snapshot_step = step_count ÷ 2
     times_s = collect(0:step_count) .* timestep_s
+    sending = _terminal_indices(first(runtime.lines).from_nodes, source_nodes)
+    receiving = length(last(runtime.lines).from_nodes) .+
+        _terminal_indices(last(runtime.lines).to_nodes, receiving_nodes)
     rows = [_runtime_trace_row(
         runtime.lines,
         runtime.system.v,
         receiving_nodes,
         runtime.fault_switch,
-        0.0,
+        0.0, sending, receiving,
     )]
+    limits = NamedTuple[]
     snapshot_paths = String[]
+    checkpoint = nothing
     for step in 1:step_count
         time_s = step * timestep_s
-        solve_algebraic_state!(
-            runtime.system,
-            time_s,
-            timestep_s,
-        )
-        accept_algebraic_state!(
-            runtime.system,
-            timestep_s,
-        )
+        append!(limits, advance_coupled_line_circuit!(runtime.circuit, time_s, timestep_s))
         push!(rows, _runtime_trace_row(
             runtime.lines,
             runtime.system.v,
             receiving_nodes,
             runtime.fault_switch,
-            time_s,
+            time_s, sending, receiving,
         ))
         if step == snapshot_step
+            checkpoint = coupled_line_checkpoint(runtime.circuit)
             for (index, line) in enumerate(runtime.lines)
                 push!(snapshot_paths,
                     write_coupled_frequency_dependent_line_snapshot(
@@ -632,23 +642,16 @@ function _execute_coupled_line_runtime_trajectory(
         fault_node,
         timestep_s,
     )
-    for (line, path) in zip(replay.lines, snapshot_paths)
-        restore_coupled_frequency_dependent_line_snapshot!(
-            line,
-            read_coupled_frequency_dependent_line_snapshot(path),
-        )
+    stored_lines = Tuple(read_coupled_frequency_dependent_line_snapshot(path) for path in snapshot_paths)
+    for (state,stored) in zip(checkpoint.lines,stored_lines)
+        stored.runtime_snapshot.deterministic_signature_sha256 ==
+            state.runtime_snapshot.deterministic_signature_sha256 ||
+            error("line snapshot readback mismatch")
     end
+    restore_coupled_line_checkpoint!(replay.circuit,checkpoint; lines=stored_lines)
     for step in (snapshot_step + 1):step_count
         time_s = step * timestep_s
-        solve_algebraic_state!(
-            replay.system,
-            time_s,
-            timestep_s,
-        )
-        accept_algebraic_state!(
-            replay.system,
-            timestep_s,
-        )
+        advance_coupled_line_circuit!(replay.circuit, time_s, timestep_s)
     end
     replay_signatures = [
         coupled_frequency_dependent_line_snapshot(line).runtime_snapshot.deterministic_signature_sha256
@@ -661,7 +664,7 @@ function _execute_coupled_line_runtime_trajectory(
         error("public coupled-line runtime KCL residual exceeded its product limit")
     all(isfinite, reduce(vcat, (row.receiving_voltage_v for row in rows))) ||
         error("public coupled-line runtime produced a nonfinite voltage")
-    return (; runtime, replay, times_s, rows, snapshot_paths, restart_exact)
+    return (; runtime, replay, times_s, rows, snapshot_paths, restart_exact, limits)
 end
 
 function _verify_runtime_uncertainty_contract(nominal_runtime, alternative_runtime)

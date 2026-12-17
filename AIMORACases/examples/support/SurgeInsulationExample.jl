@@ -35,7 +35,6 @@ const SurgeNodal = AIMORA.NonlinearNodal
 const SurgeBranches = AIMORA.Branches
 const SurgeStudyCore = AIMORA.StudyCore
 const SurgeProtection = AIMORA.ProtectionStudy
-const SurgeLineFitting = AIMORA.CoupledLineFitting
 const SurgeLineRuntime = AIMORA.CoupledLineRuntime
 const SurgeLines = AIMORA.Lines
 const SurgeTransformers = AIMORA.TransformerApparatus
@@ -79,6 +78,34 @@ function public_breaker_specification(timestep_s::Float64)
     )
 end
 
+module SurgeOverheadLine
+include(joinpath(@__DIR__, "WidebandLineParameterExample.jl"))
+
+function overhead_fit(path)
+    segment, alternative = overhead_fit_segments()
+    if !ispath(path)
+        return prepare_coupled_line_fit(segment; uncertainty_segments=[alternative]).result
+    end
+    response, modal = _coupled_line_fit_response_and_modal(segment)
+    fit = AIMORA.CoupledLineFitting.read_coupled_line_fit(
+        path;
+        expected_source_signature_sha256=segment.input_signature_sha256,
+        expected_response_signature_sha256=response.response_signature_sha256,
+    )
+    fit.settings_signature_sha256 == example_line_fit_settings().deterministic_signature_sha256 ||
+        throw(ArgumentError("surge overhead fit settings differ from the overhead example"))
+    fit.model.reference_impedance_ohm == response.reference_impedance_ohm ||
+        throw(ArgumentError("surge overhead fit requires the overhead example port impedances"))
+    fit.modal_preparation !== nothing &&
+        fit.modal_preparation.deterministic_signature_sha256 == modal.deterministic_signature_sha256 ||
+        throw(ArgumentError("surge overhead fit requires matching modal preparation"))
+    fit.uncertainty !== nothing && !fit.uncertainty.complete_set &&
+        fit.uncertainty.alternative_source_signatures_sha256 == [alternative.input_signature_sha256] ||
+        throw(ArgumentError("surge overhead fit requires the declared incomplete soil alternative"))
+    return fit
+end
+end
+
 function public_line_runtime_preparation(timestep_s::Float64)
     fit_path = normpath(joinpath(
         @__DIR__,
@@ -88,7 +115,7 @@ function public_line_runtime_preparation(timestep_s::Float64)
         "outputs",
         "coupled_line_fit.toml",
     ))
-    fit = SurgeLineFitting.read_coupled_line_fit(fit_path)
+    fit = SurgeOverheadLine.overhead_fit(fit_path)
     return SurgeLineRuntime.prepare_coupled_line_runtime(
         fit,
         SurgeLineRuntime.CoupledLineRuntimeSettings(; timestep_s),

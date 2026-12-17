@@ -9,6 +9,8 @@ All parameters are synthetic and generic. These examples do not establish manufa
 ## Run
 
 Run `make run` from this directory in an AIMORA workspace whose Julia environment explicitly activates the production solver backend.
+The tower example uses the overhead line example’s 1 km three-phase fit with 100 Ω·m soil and a 110 Ω·m alternative. On a clean checkout the production backend fits this line in memory. To save the fit for reuse, run `make run` in `../../line_fitting/overhead` first. The runner checks the source, response, 50 Ω port impedances, settings, modal preparation and incomplete soil alternative set on import. A failed import stops execution. Regenerate the fit with matching sources before retrying.
+
 The runner executes the five fixed synthetic products and regenerates their reviewed output directory without requiring a graphical session.
 
 ## Output artifacts
