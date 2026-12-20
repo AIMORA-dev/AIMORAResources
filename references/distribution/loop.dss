@@ -1,0 +1,24 @@
+! Original four-conductor feeder. Explicit node 4 neutral, solid only at source.
+clear
+set defaultbasefrequency=50
+new circuit.Loop phases=1 bus1=grid.1 bus2=grid.0 basekv=.235 pu=1 angle=0 r1=.001 x1=.001 r0=.001 x0=.001
+new Vsource.B phases=1 bus1=grid.2 bus2=grid.0 basekv=.229 pu=1 angle=-120 r1=.001 x1=.001 r0=.001 x0=.001
+new Vsource.C phases=1 bus1=grid.3 bus2=grid.0 basekv=.231 pu=1 angle=120 r1=.001 x1=.001 r0=.001 x0=.001
+new Linecode.ABCN nphases=4 units=km basefreq=50
+~ rmatrix=[.4 | .03 .4 | .03 .03 .4 | .03 .03 .03 .71]
+~ xmatrix=[.25 | .04 .25 | .04 .04 .25 | .04 .04 .04 .27]
+~ cmatrix=[31.830988618379067 | 0 31.830988618379067 | 0 0 31.830988618379067 | 0 0 0 31.830988618379067]
+new Linecode.NBAC nphases=4 units=km basefreq=50
+~ rmatrix=[.71 | .03 .4 | .03 .03 .4 | .03 .03 .03 .4]
+~ xmatrix=[.27 | .04 .25 | .04 .04 .25 | .04 .04 .04 .25]
+~ cmatrix=[31.830988618379067 | 0 31.830988618379067 | 0 0 31.830988618379067 | 0 0 0 31.830988618379067]
+new Line.head phases=4 bus1=grid.1.2.3.0 bus2=fork.1.2.3.4 linecode=ABCN length=.055 units=km
+new Line.leg phases=4 bus1=fork.1.2.3.4 bus2=left.1.2.3.4 linecode=ABCN length=.105 units=km
+new Line.spur phases=4 bus1=fork.1.2.3.4 bus2=right.1.2.3.4 linecode=ABCN length=.080 units=km
+new Line.tie phases=4 bus1=left.4.2.1.3 bus2=right.4.2.1.3 linecode=NBAC length=.035 units=km
+new Reactor.rod phases=1 bus1=left.4 bus2=left.0 R=.46 X=.05
+new Load.leftA phases=1 bus1=left.1.4 conn=wye model=1 kv=.23 kw=4 kvar=.8 vminpu=.6 vmaxpu=1.4
+new Load.rightA phases=1 bus1=right.1.4 conn=wye model=1 kv=.23 kw=13 kvar=2.1 vminpu=.6 vmaxpu=1.4
+new Load.rightBC phases=1 bus1=right.2.3 conn=delta model=1 kv=.4 kw=5.2 kvar=1.1 vminpu=.6 vmaxpu=1.4
+set controlmode=off tolerance=1e-12 maxiterations=100
+solve

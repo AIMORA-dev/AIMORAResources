@@ -308,6 +308,7 @@ examples_root = joinpath(ROOT, "examples")
 studio_projects = Dict(
     joinpath(examples_root, "core", "industrial_feeder") => "pump_station.aimora.yaml",
     joinpath(examples_root, "core", "balanced_feeder") => "feeder.aimora.yaml",
+    joinpath(examples_root, "core", "workshop_feeder") => "workshop.aimora.yaml",
 )
 function check_studio_project(directory, filename)
     for name in ("README.md", "build.jl", filename)

@@ -41,3 +41,22 @@ Run from the workspace root with a configured Service environment and a new dest
 ```sh
 julia --startup-file=no --project=AIMORAPlatform/AIMORAService AIMORAResources/AIMORACases/examples/core/balanced_feeder/build.jl supply.aimora.yaml
 ```
+
+## Inspect series parameters
+
+In the workspace root with the Service environment prepared, create a writable example in a new location.
+
+```sh
+julia --project=AIMORAPlatform/AIMORAService AIMORAResources/AIMORACases/examples/core/balanced_feeder/build.jl --series editable.aimora.yaml
+julia --project=AIMORAPlatform/AIMORAService AIMORAResources/AIMORACases/examples/core/balanced_feeder/build.jl --fixed-line fixed.aimora.yaml
+```
+
+Open the editable 400 V example and choose **Studies → Series Calculator**. Select Base, enter W21 and preview the supplied 85 m route. Enter 95 m and preview again before applying. Check the input provenance, resistance and reactance per kilometre, and the proposed series equivalent. Undo restores 85 m. The example explicitly permits cable length changes. The original drawing has no length lock declaration, so the calculator refuses to change its cable lengths.
+
+For T01, leave the length blank. The short-circuit test and winding ratings are protected. Calculated nominal currents do not supply missing measured nameplate data.
+
+The separate 11 kV example uses C-01, a 4 km line with fixed resistance and unknown temperature. Its 200 A rating is distinct from the calculated current. Compare Base and Peak, then open C-01 with **Cable Switching State** to see the unsupplied load diagnostic.
+
+After a successful solve, **Series cable RMS** shows signed phase currents into the sending end, sending-minus-receiving voltages, resistance and inductance. Phase order is ABC. These steady-state values do not initialize a transient study.
+
+For a calculation without a project, choose **Studies → Standalone Cable Calculator**. Supply the branch and system data explicitly. Use `unknown` for the temperature of a fixed supplied resistance. This preview requires a local Service and has no Apply action.
