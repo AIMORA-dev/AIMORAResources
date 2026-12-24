@@ -197,3 +197,52 @@ using AIMORACatalogs
     @test "atp_or_pscad_equivalence" in surge_emt[:unsupported_phenomena]
     @test "certification" in surge_emt[:unsupported_phenomena]
 end
+
+@testset "catalog schema diagnostics and relocated battery study inputs" begin
+    mktempdir() do dir
+        unknown_path = joinpath(dir, "unknown_study_input.toml")
+        write(unknown_path, """
+            schema = "aimora.generic_battery_transient.v1"
+            provenance = "test"
+            """)
+        err = try
+            AIMORACatalogs.load_asset(unknown_path)
+            nothing
+        catch e
+            e
+        end
+        @test err isa ArgumentError
+        @test occursin("aimora.generic_battery_transient.v1", sprint(showerror, err))
+        @test occursin("unknown_study_input.toml", sprint(showerror, err))
+
+        missing_common_path = joinpath(dir, "missing_common_entry.toml")
+        write(missing_common_path, """
+            schema = "aimora-catalog-entry-v1"
+            id = "broken_entry"
+            equipment_class = "generic"
+            model = "Broken"
+            provenance = "test"
+            licence = "CC0-1.0"
+            """)
+        err2 = try
+            AIMORACatalogs.load_asset(missing_common_path)
+            nothing
+        catch e
+            e
+        end
+        @test err2 isa ArgumentError
+        @test occursin("common", sprint(showerror, err2))
+        @test occursin("missing_common_entry.toml", sprint(showerror, err2))
+    end
+
+    battery_input_path = normpath(joinpath(
+        @__DIR__, "..", "..", "AIMORACases", "examples", "emt",
+        "battery_precharge_reversal", "battery_precharge_reversal.toml",
+    ))
+    @test isfile(battery_input_path)
+    battery_inputs = AIMORACatalogs.TOML.parsefile(battery_input_path)
+    @test battery_inputs["schema"] == "aimora.generic_battery_transient.v1"
+    @test battery_inputs["pack"]["open_circuit_voltage_v"] > 0
+    @test battery_inputs["dc_link"]["capacitance_f"] > 0
+    @test battery_inputs["grid_stage"]["timestep_s"] > 0
+end

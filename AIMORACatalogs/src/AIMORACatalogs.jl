@@ -43,27 +43,44 @@ end
 symbol_dict(data::AbstractDict) =
     Dict{Symbol,Any}(Symbol(key) => value for (key, value) in data)
 
+const CATALOG_ENTRY_SCHEMA = "aimora-catalog-entry-v1"
+
+function _require_field(data::AbstractDict, key::AbstractString, path::AbstractString)
+    haskey(data, key) || throw(ArgumentError(
+        "Catalog file $(path) is missing required field $(repr(key))",
+    ))
+    return data[key]
+end
+
 function load_asset(path::AbstractString)
     data = TOML.parsefile(path)
-    common = symbol_dict(data["common"])
+    schema = get(data, "schema", nothing)
+    schema == CATALOG_ENTRY_SCHEMA || throw(ArgumentError(
+        "Unsupported catalog schema $(repr(schema)) in $(path); expected $(repr(CATALOG_ENTRY_SCHEMA))",
+    ))
+    common_raw = _require_field(data, "common", path)
+    common_raw isa AbstractDict || throw(ArgumentError(
+        "Catalog file $(path) field \"common\" must be a table",
+    ))
+    common = symbol_dict(common_raw)
     facets = Dict{Symbol,StudyFacet}()
     for (study_name, parameters) in get(data, "study", Dict{String,Any}())
         study = Symbol(study_name)
         facets[study] = StudyFacet(study, symbol_dict(parameters))
     end
     entry = CatalogEntry(
-        Symbol(data["id"]),
-        Symbol(data["equipment_class"]),
+        Symbol(_require_field(data, "id", path)),
+        Symbol(_require_field(data, "equipment_class", path)),
         isempty(get(data, "manufacturer", "")) ? nothing : String(data["manufacturer"]),
-        String(data["model"]),
-        String(data["provenance"]),
-        String(data["licence"]),
+        String(_require_field(data, "model", path)),
+        String(_require_field(data, "provenance", path)),
+        String(_require_field(data, "licence", path)),
         common,
         facets,
     )
-    isempty(entry.provenance) && error("Catalog entry $(entry.id) lacks provenance")
-    isempty(entry.licence) && error("Catalog entry $(entry.id) lacks a licence")
-    isempty(entry.facets) && error("Catalog entry $(entry.id) has no study facets")
+    isempty(entry.provenance) && error("Catalog entry $(entry.id) in $(path) lacks provenance")
+    isempty(entry.licence) && error("Catalog entry $(entry.id) in $(path) lacks a licence")
+    isempty(entry.facets) && error("Catalog entry $(entry.id) in $(path) has no study facets")
     return entry
 end
 
@@ -77,9 +94,10 @@ function asset(id::Symbol)
 end
 
 function asset_path(id::Symbol)
-    path = findfirst(path -> Symbol(TOML.parsefile(path)["id"]) == id, asset_paths())
-    path === nothing && throw(KeyError(id))
-    return asset_paths()[path]
+    paths = asset_paths()
+    index = findfirst(path -> load_asset(path).id == id, paths)
+    index === nothing && throw(KeyError(id))
+    return paths[index]
 end
 
 function study_facet(entry::CatalogEntry, study::Symbol)
