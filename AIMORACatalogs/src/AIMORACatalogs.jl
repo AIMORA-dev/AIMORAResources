@@ -86,18 +86,18 @@ end
 
 available_assets() = sort!([load_asset(path) for path in asset_paths()]; by = entry -> String(entry.id))
 
-function asset(id::Symbol)
-    entries = available_assets()
-    index = findfirst(entry -> entry.id == id, entries)
-    index === nothing && throw(KeyError(id))
-    return entries[index]
-end
+# Load only the requested entry, so an unrelated invalid file cannot make it unavailable.
+asset(id::Symbol) = load_asset(asset_path(id))
 
-function asset_path(id::Symbol)
-    paths = asset_paths()
-    index = findfirst(path -> load_asset(path).id == id, paths)
-    index === nothing && throw(KeyError(id))
-    return paths[index]
+asset_path(id::Symbol) = asset_path(id, asset_paths())
+
+function asset_path(id::Symbol, paths::AbstractVector{<:AbstractString})
+    for path in paths
+        data = TOML.tryparsefile(path)
+        data isa TOML.ParserError && continue
+        get(data, "id", nothing) == String(id) && return path
+    end
+    throw(KeyError(id))
 end
 
 function study_facet(entry::CatalogEntry, study::Symbol)

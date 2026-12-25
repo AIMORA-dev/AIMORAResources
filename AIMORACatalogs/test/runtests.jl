@@ -233,6 +233,14 @@ end
         @test err2 isa ArgumentError
         @test occursin("common", sprint(showerror, err2))
         @test occursin("missing_common_entry.toml", sprint(showerror, err2))
+
+        # Invalid files that sort first do not hide a valid entry.
+        syntax_error_path = joinpath(dir, "syntax_error.toml")
+        write(syntax_error_path, "schema = \n")
+        valid_path = AIMORACatalogs.asset_path(:generic_transformer_10mva)
+        paths = [syntax_error_path, unknown_path, missing_common_path, valid_path]
+        @test AIMORACatalogs.asset_path(:generic_transformer_10mva, paths) == valid_path
+        @test_throws KeyError AIMORACatalogs.asset_path(:not_a_catalog_entry, paths)
     end
 
     battery_input_path = normpath(joinpath(
