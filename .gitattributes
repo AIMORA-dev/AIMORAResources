@@ -1,2 +1,4 @@
 # Saved equipment bindings verify the catalogue bytes on disk.
 AIMORACatalogs/equipment/system.toml text eol=lf
+references/distribution/IEEE13_Assets.aimora.yaml -text
+references/distribution/IEEE13_Assets.NOTICE.txt text eol=lf

@@ -128,6 +128,7 @@ end
         "symbol-collections",
         "references/bpa_emtp",
         "references/packages.toml",
+        "references/distribution/IEEE13_Assets.aimora.yaml",
         "references/review_library",
         "report-templates",
         "docs",
@@ -266,4 +267,15 @@ end
     ), '\n')
     @test !occursin("AIMORASolvers", public_metadata)
     @test !occursin("private repository", lowercase(public_metadata))
+end
+
+@testset "Fixed-control feeder source and distribution notices" begin
+    file = "references/distribution/IEEE13_Assets.aimora.yaml"
+    scopes = TOML.parsefile(joinpath(RESOURCES_ROOT,"licensing.toml"))["scope"]
+    notice = only(s["notice"] for s in scopes if s["path"] == file)
+    @test notice == "references/distribution/IEEE13_Assets.NOTICE.txt"
+    @test bytes2hex(open(sha256,joinpath(RESOURCES_ROOT,file))) ==
+        "e2f2f351aa853e57991f87765bd4328e8223c3fa9f6938c3cc7459cd0cb923d3"
+    @test bytes2hex(open(sha256,joinpath(RESOURCES_ROOT,notice))) ==
+        "07b3b9b21731ff04d281af193220f506b060474cc019739bf2127887602a00b4"
 end

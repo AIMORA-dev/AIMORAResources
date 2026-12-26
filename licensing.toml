@@ -53,3 +53,9 @@ license_file = "report-templates/LICENSE"
 path = "docs"
 license = "PolyForm-Noncommercial-1.0.0"
 license_file = "docs/LICENSE"
+
+[[scope]]
+path = "references/distribution/IEEE13_Assets.aimora.yaml"
+license = "PolyForm-Noncommercial-1.0.0 for AIMORA-authored material; retained OpenDSS and source repository notices for the derived feeder"
+license_file = "LICENSES/PolyForm-Noncommercial-1.0.0.md"
+notice = "references/distribution/IEEE13_Assets.NOTICE.txt"
