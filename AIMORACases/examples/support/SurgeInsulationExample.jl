@@ -213,6 +213,9 @@ function public_vacuum_gap(identity::Symbol)
 end
 
 function surge_insulation_product_specifications()
+    isdefined(SurgeExamples, :IONIZING_GROUND_SI_UNITS) &&
+        isdefined(SurgeExamples, :ground_expansion_rate_m2_per_v_s) ||
+        throw(ArgumentError("surge examples require Engine support for expansion_rate_m2_per_v_s"))
     lightning = SurgeExamples.DoubleExponentialLightningImpulse(
         30.0e3,
         2.0e4,
@@ -352,9 +355,15 @@ function surge_insulation_product_specifications()
                     electrode_radius_m=0.01,
                     maximum_ionized_radius_m=1.0,
                     critical_field_v_per_m=1.0e5,
-                    expansion_rate_m_per_v_s=1.0e-8,
+                    expansion_rate_m2_per_v_s=1.0e-8,
                     recovery_rate_per_s=1.0e3,
-                    provenance=SURGE_PRODUCT_PROVENANCE,
+                    provenance=SurgeExamples.surge_physical_parameter_provenance(
+                        SURGE_PRODUCT_PROVENANCE.source,
+                        SurgeExamples.IONIZING_GROUND_SI_UNITS,
+                        "synthetic field-law coefficient specified directly in m²/(V s)",
+                        SURGE_PRODUCT_PROVENANCE.uncertainty,
+                        SURGE_PRODUCT_PROVENANCE.validity_domain,
+                    ),
                 ),
                 insulator=SurgeExamples.DisruptiveEffectInsulator(
                     1,

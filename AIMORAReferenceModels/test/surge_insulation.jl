@@ -96,7 +96,7 @@
         electrode_radius_m=0.1,
         maximum_ionized_radius_m=1.0,
         critical_field_v_per_m=100.0e3,
-        expansion_rate_m_per_v_s=1.0,
+        expansion_rate_m2_per_v_s=1.0,
         recovery_rate_per_s=10.0,
     )
     @test ionized.radius_m > 0.1
@@ -168,4 +168,20 @@
     @test interval.probability == 0.1
     @test interval.lower < interval.probability < interval.upper
     @test independent_wilson_interval(0, 100, 1.959963984540054).lower == 0.0
+end
+
+@testset "independent soil field law" begin
+    ground(; kw...) = independent_ionizing_ground_step(
+        0.02, -1e4, 1e-6; linear_resistance_ohm=20.0, electrode_radius_m=0.02,
+        maximum_ionized_radius_m=1.0, critical_field_v_per_m=1e5,
+        recovery_rate_per_s=1e3, kw...,
+    )
+    result = ground(expansion_rate_m2_per_v_s=1e-6)
+    @test result.radius_m ≈ 0.0200004
+    @test result.current_a ≈ -500.01
+    old = @test_logs (:warn, r"Legacy expansion") ground(expansion_rate_m_per_v_s=1e-6)
+    @test old == result
+    @test_throws ArgumentError ground()
+    @test_throws ArgumentError ground(expansion_rate_m2_per_v_s=1e-6, expansion_rate_m_per_v_s=1e-6)
+    @test_throws ArgumentError ground(expansion_rate_m2_per_v_s=NaN)
 end

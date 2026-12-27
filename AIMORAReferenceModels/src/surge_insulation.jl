@@ -260,14 +260,22 @@ function independent_ionizing_ground_step(
     electrode_radius_m::Real,
     maximum_ionized_radius_m::Real,
     critical_field_v_per_m::Real,
-    expansion_rate_m_per_v_s::Real,
+    expansion_rate_m2_per_v_s::Union{Nothing,Real}=nothing,
+    expansion_rate_m_per_v_s::Union{Nothing,Real}=nothing,
     recovery_rate_per_s::Real,
 )
+    isnothing(expansion_rate_m2_per_v_s) != isnothing(expansion_rate_m_per_v_s) ||
+        throw(ArgumentError("specify exactly one soil expansion coefficient"))
+    rate = Float64(something(expansion_rate_m2_per_v_s, expansion_rate_m_per_v_s))
+    isfinite(rate) && rate > 0 || throw(ArgumentError("invalid expansion coefficient"))
+    if isnothing(expansion_rate_m2_per_v_s)
+        @warn "Legacy expansion_rate_m_per_v_s is for numerical replay only, without conversion"
+    end
     radius = Float64(radius_m)
     electrode = Float64(electrode_radius_m)
     field = abs(Float64(voltage_v)) / max(radius, electrode)
     raw_radius = if field > Float64(critical_field_v_per_m)
-        radius + Float64(step_s) * Float64(expansion_rate_m_per_v_s) * (field - Float64(critical_field_v_per_m))
+        radius + Float64(step_s) * rate * (field - Float64(critical_field_v_per_m))
     else
         radius - Float64(step_s) * Float64(recovery_rate_per_s) * (radius - electrode)
     end

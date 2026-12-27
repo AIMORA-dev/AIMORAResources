@@ -32,6 +32,10 @@ Metal-oxide current is continuous and monotone across log-log power-law segments
 
 The positive-real grounding model evaluates `G0 + Σ rₖs/(s+pₖ)` with nonnegative residues and positive poles. The compact ionizing model expands a bounded effective radius only above its declared critical field and otherwise recovers toward the electrode radius. It is a dissipative engineering boundary, not a touch/step-potential or grounding-safety design model.
 
+For a new `IonizingGroundBranch`, supply `expansion_rate_m2_per_v_s` in m²/(V s). Above threshold the radius increment before clipping is `Δt × a × (|V|/r − Ec)`. The field excess is in V/m, so the increment is in metres. Use `IONIZING_GROUND_SI_UNITS` for custom provenance and `ground_expansion_rate_m2_per_v_s(device)` to read the declared coefficient. The example uses a synthetic coefficient. Physical use requires independent unit and calibration evidence.
+
+To replay an old portable snapshot, reconstruct the device with its original provenance and `expansion_rate_m_per_v_s`. This deprecated keyword warns and preserves the historical numerical value and identity. Historical units text is opaque. Only the exact new units declaration conflicts with legacy replay. The old label cannot establish a conversion factor. Supply exactly one coefficient. Switching to the SI keyword creates a different identity even for identical numbers and requires a fresh initial state. The SI accessor rejects legacy values.
+
 Disruptive effect integrates positive and negative overvoltage stress separately. The leader model integrates polarity-specific field-excess velocity over the remaining gap. Flashover changes to an explicit finite conductance only at the accepted surface. Corona uses a hysteretic voltage-dependent charge with explicit loss conductance and preserves charge and loss through restart.
 
 Traveling waves use oriented multiconductor characteristic impedance: `v⁺=(v+Zi)/2`, `v⁻=(v-Zi)/2`. Tower/channel paths preserve every section travel time and attenuation. GIS/GIL terminal sections expose full symmetric passive R, L, G, and C matrices and the declared enclosure reference.
