@@ -133,7 +133,12 @@ export amplitude_invariant_clarke_matrix,
        InertiaEstimationReference,
        RegionalSwingTruthResult,
        analytical_step_swing_response,
-       simulate_regional_frequency_truth
+       simulate_regional_frequency_truth,
+       PhasorDAEReference,
+       IndependentDAETrajectory,
+       independent_trbdf2_dae,
+       independent_smib_trbdf2_reference,
+       independent_manufactured_dae_exact
 
 export IndependentAverageBuckTrace,
        independent_average_buck_trace,
@@ -857,5 +862,10 @@ include("inertia_estimation_reference.jl")
 using .InertiaEstimationReference: RegionalSwingTruthResult,
                                    analytical_step_swing_response,
                                    simulate_regional_frequency_truth
+include("phasor_dae_reference.jl")
+using .PhasorDAEReference: IndependentDAETrajectory,
+                           independent_trbdf2_dae,
+                           independent_smib_trbdf2_reference,
+                           independent_manufactured_dae_exact
 
 end
