@@ -228,6 +228,7 @@ function independent_physical_dc_reference(
     branches::AbstractVector{IndependentPhysicalDCBranch};
     tol_w::Float64 = 1.0e-10,
     max_iter::Int = 80,
+    max_outer_iter::Int = 25,
 )::IndependentPhysicalDCReference
     n = length(buses)
     # Contract closed zero-ohm breakers into supernodes
@@ -333,7 +334,8 @@ function independent_physical_dc_reference(
     end
 
     converged = false
-    for _ in 1:25
+    modes_stable = false
+    for _ in 1:max_outer_iter
         converged = false
         for _ in 1:max_iter
             R = power_residual(vs)
@@ -386,10 +388,13 @@ function independent_physical_dc_reference(
                 modes[i] = :droop; changed = true
             end
         end
-        changed || break
+        if !changed
+            modes_stable = true
+            break
+        end
     end
 
-    converged || return IndependentPhysicalDCReference(false, Float64[], Float64[], Float64[], Float64[], NaN, NaN)
+    (converged && modes_stable) || return IndependentPhysicalDCReference(false, Float64[], Float64[], Float64[], Float64[], NaN, NaN)
 
     v_bus = [vs[sn_of[i]] for i in 1:n]
     p_loss = [
