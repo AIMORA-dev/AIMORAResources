@@ -138,7 +138,13 @@ export amplitude_invariant_clarke_matrix,
        IndependentDAETrajectory,
        independent_trbdf2_dae,
        independent_smib_trbdf2_reference,
-       independent_manufactured_dae_exact
+       independent_manufactured_dae_exact,
+       RMSDynamicsReference,
+       IndependentKronRMSResult,
+       independent_kron_classical_rms_reference,
+       ieee9_wscc_benchmark_data,
+       kundur_two_area_benchmark_data,
+       ieee39_new_england_benchmark_data
 
 export IndependentAverageBuckTrace,
        independent_average_buck_trace,
@@ -867,5 +873,11 @@ using .PhasorDAEReference: IndependentDAETrajectory,
                            independent_trbdf2_dae,
                            independent_smib_trbdf2_reference,
                            independent_manufactured_dae_exact
+include("rms_dynamics_reference.jl")
+using .RMSDynamicsReference: IndependentKronRMSResult,
+                             independent_kron_classical_rms_reference,
+                             ieee9_wscc_benchmark_data,
+                             kundur_two_area_benchmark_data,
+                             ieee39_new_england_benchmark_data
 
 end

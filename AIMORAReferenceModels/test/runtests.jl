@@ -19,6 +19,7 @@ include("dc_power_flow.jl")
 include("balanced_power_flow.jl")
 include("inertia_estimation.jl")
 include("phasor_dae_reference.jl")
+include("rms_dynamics_reference.jl")
 
 @testset "independent extended semiconductor formulations" begin
     recovery = independent_recovered_charge_backward_euler(
