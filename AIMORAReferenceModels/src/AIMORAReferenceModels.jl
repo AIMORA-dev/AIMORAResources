@@ -129,7 +129,11 @@ export amplitude_invariant_clarke_matrix,
        IndependentBalancedBus,
        IndependentBalancedBranch,
        IndependentBalancedReference,
-       independent_balanced_ac_rectangular_reference
+       independent_balanced_ac_rectangular_reference,
+       InertiaEstimationReference,
+       RegionalSwingTruthResult,
+       analytical_step_swing_response,
+       simulate_regional_frequency_truth
 
 export IndependentAverageBuckTrace,
        independent_average_buck_trace,
@@ -849,5 +853,9 @@ include("portable_hybrid_snapshot_reference.jl")
 include("measurement_chains.jl")
 include("dc_power_flow_reference.jl")
 include("balanced_power_flow_reference.jl")
+include("inertia_estimation_reference.jl")
+using .InertiaEstimationReference: RegionalSwingTruthResult,
+                                   analytical_step_swing_response,
+                                   simulate_regional_frequency_truth
 
 end
