@@ -16,6 +16,7 @@ include("surge_insulation.jl")
 include("extended_converter_systems.jl")
 include("facts_lcc_hvdc.jl")
 include("dc_power_flow.jl")
+include("balanced_power_flow.jl")
 
 @testset "independent extended semiconductor formulations" begin
     recovery = independent_recovered_charge_backward_euler(

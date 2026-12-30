@@ -124,7 +124,12 @@ export amplitude_invariant_clarke_matrix,
        IndependentPhysicalDCBus,
        IndependentPhysicalDCBranch,
        IndependentPhysicalDCReference,
-       independent_physical_dc_reference
+       independent_physical_dc_reference,
+       independent_two_bus_ac_lossless_exact,
+       IndependentBalancedBus,
+       IndependentBalancedBranch,
+       IndependentBalancedReference,
+       independent_balanced_ac_rectangular_reference
 
 export IndependentAverageBuckTrace,
        independent_average_buck_trace,
@@ -843,5 +848,6 @@ include("general_multirate_task_reference.jl")
 include("portable_hybrid_snapshot_reference.jl")
 include("measurement_chains.jl")
 include("dc_power_flow_reference.jl")
+include("balanced_power_flow_reference.jl")
 
 end
