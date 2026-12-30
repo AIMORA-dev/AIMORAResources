@@ -116,7 +116,15 @@ export amplitude_invariant_clarke_matrix,
        independent_lcc_vdcol_current_order_a,
        independent_lcc_pole_balance_residual_a,
        IndependentLCCHVDCTrace,
-       independent_lcc_hvdc_trace
+       independent_lcc_hvdc_trace,
+       IndependentACLinearizedBranch,
+       IndependentACLinearizedReference,
+       independent_ac_linearized_reference,
+       independent_two_bus_dc_exact,
+       IndependentPhysicalDCBus,
+       IndependentPhysicalDCBranch,
+       IndependentPhysicalDCReference,
+       independent_physical_dc_reference
 
 export IndependentAverageBuckTrace,
        independent_average_buck_trace,
@@ -834,5 +842,6 @@ include("consistent_emt_initialization.jl")
 include("general_multirate_task_reference.jl")
 include("portable_hybrid_snapshot_reference.jl")
 include("measurement_chains.jl")
+include("dc_power_flow_reference.jl")
 
 end
