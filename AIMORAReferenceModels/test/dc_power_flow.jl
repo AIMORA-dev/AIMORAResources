@@ -37,4 +37,21 @@
     @test ref_dc.voltage_v[2] ≈ exact_ok.v_load_v rtol = 1.0e-12
     @test ref_dc.branch_p_loss_w[1] ≈ exact_ok.p_loss_w rtol = 1.0e-12
     @test abs(ref_dc.energy_balance_residual_w) <= 1.0e-10
+
+    # 4. Outer-loop exhaustion immediately after a droop mode change MUST refuse convergence
+    droop_buses = [
+        IndependentPhysicalDCBus(800.0, :droop, 800.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.001, 0.0, 60_000.0),
+        IndependentPhysicalDCBus(800.0, :droop, 800.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.001, 0.0, 5_000.0), # clamps on outer iter 1
+        IndependentPhysicalDCBus(800.0, :power, 800.0, 0.0, 20_000.0, 0.0, 0.0, 1.0, 0.0, 0.0, -Inf, Inf),
+    ]
+    droop_branches = [
+        IndependentPhysicalDCBranch(1, 3, 0.2, 1.0, true),
+        IndependentPhysicalDCBranch(2, 3, 0.2, 1.0, true),
+    ]
+    ref_exhausted = independent_physical_dc_reference(droop_buses, droop_branches; max_outer_iter = 1)
+    @test !ref_exhausted.converged
+    ref_stabilized = independent_physical_dc_reference(droop_buses, droop_branches; max_outer_iter = 5)
+    @test ref_stabilized.converged
+    @test ref_stabilized.p_gen_w[2] ≈ 5_000.0 atol = 1.0e-8
+    @test abs(ref_stabilized.energy_balance_residual_w) <= 1.0e-9
 end
