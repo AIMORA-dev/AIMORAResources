@@ -985,5 +985,16 @@ using .FaultLocationReference: independent_two_terminal_fault_phasors,
 export independent_two_terminal_fault_phasors,
        independent_distributed_line_fault_phasors,
        independent_heterogeneous_tw_arrivals
+include("protection_coordination_reference.jl")
+using .ProtectionCoordinationReference: independent_inverse_relay_time,
+                                        independent_loglog_fuse_time,
+                                        independent_ct_knee_ratio,
+                                        independent_iec_60949_cable_withstand,
+                                        independent_ieee_c57_109_xfmr_withstand
+export independent_inverse_relay_time,
+       independent_loglog_fuse_time,
+       independent_ct_knee_ratio,
+       independent_iec_60949_cable_withstand,
+       independent_ieee_c57_109_xfmr_withstand
 
 end
