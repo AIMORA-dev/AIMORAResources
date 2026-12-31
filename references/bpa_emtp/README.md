@@ -113,6 +113,6 @@ The restored machine continues with its accepted network histories, held control
 
 ## Licensing and provenance
 
-The AIMORA-authored Julia wrapper, portability, build, test, and documentation files are distributed under the PolyForm Noncommercial License 1.0.0. Research, education, personal study, public-interest noncommercial use, and other purposes permitted by that licence are free; commercial use requires a separate written agreement with Ahmed Elkholy. Contact AIMORA at https://aimora-access.ahmed-elkholy.workers.dev/contact. Copies received under the earlier MIT licence retain those prior grants.
+The AIMORA-authored Julia wrapper, portability, build, test, and documentation files are distributed under the PolyForm Noncommercial License 1.0.0. Research, education, personal study, public-interest noncommercial use, and other purposes permitted by that licence are free; commercial use requires a separate written agreement with Ahmed Elkholy. Contact AIMORA at https://aimora-access.ahmelkholy.workers.dev/contact. Copies received under the earlier MIT licence retain those prior grants.
 
 The historical BPA source retains its original notices. `MAIN00.FOR` states that BPA disseminated the program materials freely under its long-standing policy and the Freedom of Information Act, without warranty. See `LEGACY-NOTICE.md`; the AIMORA wrapper licence does not replace those historical notices.
