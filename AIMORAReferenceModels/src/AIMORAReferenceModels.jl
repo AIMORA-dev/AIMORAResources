@@ -151,7 +151,12 @@ export amplitude_invariant_clarke_matrix,
        independent_svc_vs_statcom_limit_q,
        independent_vsc_hvdc_emt_rk4_reference,
        SmallSignalReference,
-       independent_smib_classical_modal_reference
+       independent_smib_classical_modal_reference,
+       two_bus_radial_pv_nose,
+       two_bus_radial_voltages,
+       two_bus_radial_qv_point,
+       two_bus_reduced_vq_eigenvalue,
+       ieee14_voltage_stability_benchmark_data
 
 export IndependentAverageBuckTrace,
        independent_average_buck_trace,
@@ -893,5 +898,11 @@ using .PhasorFACTSHVDCReference: IndependentEMTEnvelopeResult,
                                  independent_vsc_hvdc_emt_rk4_reference
 include("small_signal_reference.jl")
 using .SmallSignalReference: independent_smib_classical_modal_reference
+include("voltage_stability_reference.jl")
+using .VoltageStabilityReference: two_bus_radial_pv_nose,
+                                  two_bus_radial_voltages,
+                                  two_bus_radial_qv_point,
+                                  two_bus_reduced_vq_eigenvalue,
+                                  ieee14_voltage_stability_benchmark_data
 
 end
