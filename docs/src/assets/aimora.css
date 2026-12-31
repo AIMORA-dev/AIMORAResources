@@ -227,3 +227,31 @@ html:root #documenter-page .table-scroll tr:hover{background:var(--wash)}
   #documenter-page .manual-hero{background:none;color:black;padding:0}
   #documenter-page .manual-hero h1 a.docs-heading-anchor{color:black}
 }
+/* Avoid theme-specific white margins around nested chapter links. */
+html:root #documenter nav.docs-sidebar ul.docs-menu li.is-active{
+  background-color:var(--navy);border-color:#284759
+}
+html:root #documenter nav.docs-sidebar ul.docs-menu li.is-active ul.internal{border-color:#284759}
+html:root #documenter nav.docs-sidebar ul.docs-menu li.is-active ul.internal a.tocitem{padding:.32rem .55rem}
+html:root #case-browser :is(input,select){background:var(--paper);color:var(--text);border-color:var(--quiet)}
+html:root #case-browser input::placeholder{color:var(--quiet)}
+html:root #case-browser button{background:var(--link);color:var(--paper);font-weight:600}
+html:root[data-aimora-theme="dark"] #documenter .docs-sidebar #documenter-search-query{
+  background:var(--wash);color:var(--text);border:1px solid #547485;box-shadow:none
+}
+html:root[data-aimora-theme="dark"] #documenter-page p>a[download]:first-child{
+  background:var(--mint);color:var(--navy)
+}
+@media screen and (max-width:767px){
+  html:root #documenter .docs-main header.docs-navbar .breadcrumb{display:none}
+  html:root #documenter .docs-main header.docs-navbar .docs-right{margin-left:auto;gap:.45rem}
+  html:root #documenter .docs-main header.docs-navbar .docs-sidebar-button{
+    font:600 .94rem system-ui,sans-serif;display:flex;align-items:center;gap:.55rem;color:var(--accent);margin-right:.5rem
+  }
+  html:root #documenter #documenter-sidebar-button::before{
+    content:"";width:1rem;height:.8rem;border-block:2px solid currentColor;
+    background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat
+  }
+  html:root #documenter #documenter-sidebar-button::after{content:"Chapters"}
+  html:root #documenter .docs-right a[title="View the repository on GitHub"]{display:none}
+}

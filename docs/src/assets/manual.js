@@ -9,6 +9,7 @@
     root.classList.add("manual-ready");
     sidebar.id ||= "manual-chapters";
     sidebar.setAttribute("aria-label", "Chapters");
+    document.getElementById("documenter-sidebar-button")?.setAttribute("aria-label", "Toggle chapters");
     const chapterHome = sidebar.querySelector(".docs-package-name a");
     if (chapterHome) chapterHome.textContent = "Engineering manual";
     const toggle = document.createElement("button");
