@@ -1,0 +1,47 @@
+name: Study result or example error
+description: Report a problem reproducing a public case, calculation or waveform.
+title: "[Study] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [public run report](https://aimora-dev.github.io/AIMORAResources/public-case-run/) first. Use only material you can share publicly. Remove credentials, private paths, license details and customer data.
+  - type: input
+    id: case-reference
+    attributes:
+      label: Public case or lesson
+      description: Link the example or give its folder name and revision if known.
+      placeholder: classic_emtp/case0007_capacitor_bank_recovery_voltage
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: How did you obtain the result?
+      options:
+        - Opened a saved plot or table
+        - Processed an archived CSV or notebook
+        - Ran a new calculation
+        - Execution stopped before a result appeared
+        - Other or unsure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the settings you changed. For a script, give the command, operating system and runtime version.
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What happened and what did you expect?
+      description: Include the observed value or a short redacted error. Explain the basis for the expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: channels
+    attributes:
+      label: Waveform details
+      description: If applicable, give the channel, units, base quantities, sampling interval and event times.

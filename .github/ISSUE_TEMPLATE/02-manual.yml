@@ -1,0 +1,28 @@
+name: Documentation correction
+description: Flag an unclear step, missing unit, broken link or layout problem in the manual.
+title: "[Docs] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Include public information only. Remove personal details and confidential model data from screenshots.
+  - type: input
+    id: location
+    attributes:
+      label: Manual page or README
+      description: Include the link and section heading.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Where did you get stuck?
+      description: Tell us what you were trying to do and which step, figure or sentence caused the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Suggested correction or display details
+      description: For a layout issue, include the browser, approximate screen width and light or dark theme.

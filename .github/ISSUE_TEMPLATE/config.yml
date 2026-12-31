@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Engineering questions
+    url: https://github.com/AIMORA-dev/AIMORA.jl/discussions/categories/q-a
+    about: Ask about a model, study setup or interpretation of a result.
+  - name: Access and licensing
+    url: https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md
+    about: Find the private contact route for research and industry.
+  - name: Security reports
+    url: https://github.com/AIMORA-dev/.github/blob/main/SECURITY.md
+    about: Report sensitive issues privately.
