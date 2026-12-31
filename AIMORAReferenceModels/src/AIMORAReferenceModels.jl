@@ -160,7 +160,12 @@ export amplitude_invariant_clarke_matrix,
        star_delta_kron_reference,
        two_machine_zhukov_reference,
        rlc_two_port_exact_admittance,
-       synthetic_norton_snapshots
+       synthetic_norton_snapshots,
+       exact_rl_step_waveform,
+       exact_rl_fisher_crlb,
+       exact_exponential_recovery_load,
+       exact_tgov1_step_response,
+       deterministic_gaussian_noise
 
 export IndependentAverageBuckTrace,
        independent_average_buck_trace,
@@ -913,5 +918,11 @@ using .NetworkReductionReference: star_delta_kron_reference,
                                   two_machine_zhukov_reference,
                                   rlc_two_port_exact_admittance,
                                   synthetic_norton_snapshots
+include("parameter_identification_reference.jl")
+using .ParameterIdentificationReference: exact_rl_step_waveform,
+                                         exact_rl_fisher_crlb,
+                                         exact_exponential_recovery_load,
+                                         exact_tgov1_step_response,
+                                         deterministic_gaussian_noise
 
 end
