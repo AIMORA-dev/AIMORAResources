@@ -61,12 +61,14 @@ function main()
     bess_models = FR.build_bess_attribution_models(ibr_ind)
     attr = FR.run_bess_attribution_on_pmu_record(pmu_rec, bess_models; estimation_window_s = 1.0)
     @printf(
-        "20 ms PMU Attribution (true H_post=%.1f s): measured=%.2f s (%s) | reconstructed=%.2f s (%s) | omitted=%.2f s (%s) | recon_RMSE=%.2f MW\n",
+        "20 ms PMU Attribution (90/600/200, win=1.0 s, true H_post=%.1f s): measured=%.2f s (%s) | reconstructed=%.2f s (%s) | omitted=%.2f s (%s) | actual_RMSE=%.2f MW (lookahead=%.3f s) | causal_RMSE=%.2f MW\n",
         attr.true_h_post_s,
         attr.measured.h_est_s, String(attr.measured.inertia_kind),
         attr.reconstructed.h_est_s, String(attr.reconstructed.inertia_kind),
         attr.omitted.h_est_s, String(attr.omitted.inertia_kind),
         attr.reconstruction_rmse_mw,
+        attr.estimator_lookahead_latency_s,
+        attr.causal_reconstruction_rmse_mw,
     )
 end
 
