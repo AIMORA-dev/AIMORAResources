@@ -7,7 +7,7 @@ Use the [case catalog](examples/catalog.toml) to select a network and locate its
 ```text
 examples/
   catalog.toml
-  emt/                    runnable EMT examples and their input decks
+  emt/                    EMT scripts, input decks and saved results
   line_constants/         line studies and their input decks
   cable_constants/        cable studies and their input decks
   transformer_parameters/
@@ -29,14 +29,16 @@ AIMORACases.available_cases()
 AIMORACases.case_path(:emt_rlc_energization)
 ```
 
-The engine repository intentionally contains no examples. Run `make check`, `make test`, and `make example` before publishing a case revision. The `example` target runs the catalog listing and every registered EMT example. Use the local Makefile for individual studies. The following network case requires production EMT access.
+Run `make check` and `make test` from the package directory to inspect the catalog and run the package tests. The full `make example` target invokes the release suite and can require production access. Check the [public execution record](https://aimora-dev.github.io/AIMORAResources/public-case-run/) for known import failures.
+
+To repeat the RLC network study with production EMT access, use a working copy. Running the case can replace saved output files.
 
 ```bash
 cd examples/emt/rlc_energization
 make run
 ```
 
-Input decks are data, not Fortran source: Julia parses them into typed AIMORA models and executes them through the public engine. An example adapted from another source must add its own provenance and redistribution licence before publication.
+AIMORA parses input decks into network models. An example adapted from another source must add its own provenance and redistribution licence before publication.
 
 ## Licence
 

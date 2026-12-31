@@ -1,9 +1,17 @@
 # AIMORA resources
 
 [![Resources CI](https://github.com/AIMORA-dev/AIMORAResources/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AIMORA-dev/AIMORAResources/actions/workflows/ci.yml)
-[AIMORA website](https://aimora-dev.github.io/) · [Engineering manual](https://aimora-dev.github.io/AIMORAResources/) · [Case library](https://aimora-dev.github.io/AIMORAResources/generated/case-library/) · [Engineering records](docs/src/benchmark-guide.md) · [Study availability](docs/src/study-reference.md) · [Licensing](licensing.toml)
+[AIMORA website](https://aimora-dev.github.io/) · [Engineering manual](https://aimora-dev.github.io/AIMORAResources/) · [Case library](https://aimora-dev.github.io/AIMORAResources/generated/case-library/) · [Engineering records](https://aimora-dev.github.io/AIMORAResources/benchmark-guide/) · [Study availability](https://aimora-dev.github.io/AIMORAResources/generated/availability/) · [Licensing](licensing.toml)
 
-Explore how power systems respond to switching, faults and control changes. Each worked case connects an engineering question to its inputs, assumptions and recorded outputs.
+AIMORA Resources brings together the engineering manual, network cases, equipment data and reference calculations for the AIMORA power system simulation platform.
+
+## Explore a study
+
+- [Capacitor bank switching](https://aimora-dev.github.io/switching/) — Select a breaker pole and replay 50 ms of archived voltages in your browser.
+- [Lightning on a 230 kV line](https://aimora-dev.github.io/AIMORAResources/generated/tower-surge/) — Calculate the voltage across a tower insulator from two recorded channels.
+- [Series RLC circuit](https://aimora-dev.github.io/AIMORAResources/generated/rlc-step/) — Change the resistance and calculate a new analytical response.
+
+[Download the eight lessons](https://aimora-dev.github.io/AIMORAResources/generated/aimora-examples.zip) with scripts, data and plots. Seven lessons analyze archived samples. The RLC lesson evaluates the circuit equations. See the [public run report](https://aimora-dev.github.io/AIMORAResources/public-case-run/) before running a network case.
 
 ## Find engineering material
 
