@@ -1,6 +1,6 @@
 # IEC 60909-0:2016 AC Short-Circuit Analysis and Reusable `FaultDutyResult`
 
-`AIMORA.IECShortCircuitStudy` implements AC three-phase and unbalanced sequence short-circuit calculations per **IEC 60909-0:2016 (Edition 2.0)** and returns the canonical reusable [`AIMORA.FaultDuty.FaultDutyResult`](@ref) contract consumed by protection coordination, arc-flash, switchgear/equipment rating, cable thermal withstand, grounding, planning, and reliability studies.
+`AIMORA.IECShortCircuitStudy` implements AC three-phase and unbalanced sequence short-circuit calculations per **IEC 60909-0:2016 (Edition 2.0)** and returns the canonical reusable `AIMORA.FaultDuty.FaultDutyResult` contract consumed by protection coordination, arc-flash, switchgear/equipment rating, cable thermal withstand, grounding, planning, and reliability studies.
 
 ## Standard Scope and Equations
 

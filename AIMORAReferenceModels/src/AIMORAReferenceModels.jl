@@ -1062,8 +1062,10 @@ export independent_steinmetz_breakdown_torque,
        independent_iec62271_asym_and_trv,
        independent_fortescue_vuf
 include("grounding_planning_reference.jl")
-using .GroundingPlanningReference: independent_ieee80_annex_b_reference
-export independent_ieee80_annex_b_reference
+using .GroundingPlanningReference: independent_ieee80_annex_b_reference,
+                                     independent_two_layer_stefanescu_rho
+export independent_ieee80_annex_b_reference,
+       independent_two_layer_stefanescu_rho
 include("resilience_asset_twin_reference.jl")
 using .ResilienceAssetTwinReference: independent_single_asset_resilience_exact,
                                      independent_weibull_conditional_rul
