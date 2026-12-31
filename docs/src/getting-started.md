@@ -46,8 +46,8 @@ Open the [RLC energization case](https://github.com/AIMORA-dev/AIMORAResources/t
 
 ## Request access to licensed studies
 
-For **noncommercial research**, access is free after notification. [Email the AIMORA owner from your university account](mailto:ahmed_elkholy@f-eng.tanta.edu.eg?subject=AIMORA%20research%20access) with your institution, a brief description of the study and confirmation that the work is noncommercial. If you have no institutional address, request individual review.
+For **noncommercial research**, access is free after notification. [Email the AIMORA owner from your university account](mailto:ahm_elkholy@outlook.com?subject=AIMORA%20research%20access) with your institution, a brief description of the study and confirmation that the work is noncommercial. If you have no institutional address, request individual review.
 
-For **industry**, a paid license is required. [Contact the owner about licensing](mailto:ahmed_elkholy@f-eng.tanta.edu.eg?subject=AIMORA%20industry%20license) for commercial work or to clarify the terms of a joint project.
+For **industry**, a paid license is required. [Contact the owner about licensing](mailto:ahm_elkholy@outlook.com?subject=AIMORA%20industry%20license) for commercial work or to clarify the terms of a joint project.
 
 Keep account details and private project information out of public issues and discussions. The public packages retain their own licenses.
