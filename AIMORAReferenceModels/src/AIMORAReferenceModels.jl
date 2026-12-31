@@ -1003,5 +1003,16 @@ using .ArcFlashReference: independent_lee_ac_arc_flash,
 export independent_lee_ac_arc_flash,
        independent_dc_max_power_arc_flash,
        independent_dc_stokes_oppenlander_bisect
+include("harmonic_reference.jl")
+using .HarmonicReference: independent_parallel_resonance_order,
+                          independent_distributed_line_quarter_wave,
+                          independent_single_tuned_filter_z,
+                          independent_ctype_filter_z,
+                          independent_ieee_c57_110_k_factor
+export independent_parallel_resonance_order,
+       independent_distributed_line_quarter_wave,
+       independent_single_tuned_filter_z,
+       independent_ctype_filter_z,
+       independent_ieee_c57_110_k_factor
 
 end
