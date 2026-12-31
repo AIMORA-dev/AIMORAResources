@@ -1064,5 +1064,10 @@ export independent_steinmetz_breakdown_torque,
 include("grounding_planning_reference.jl")
 using .GroundingPlanningReference: independent_ieee80_annex_b_reference
 export independent_ieee80_annex_b_reference
+include("resilience_asset_twin_reference.jl")
+using .ResilienceAssetTwinReference: independent_single_asset_resilience_exact,
+                                     independent_weibull_conditional_rul
+export independent_single_asset_resilience_exact,
+       independent_weibull_conditional_rul
 
 end
