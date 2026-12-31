@@ -810,3 +810,25 @@ end
     @test real(ref.participation_delta + ref.participation_omega) ≈ 1.0 atol = 1.0e-12
     @test real(ref.d_lambda_dD) ≈ -0.05 atol = 1.0e-12
 end
+
+@testset "VoltageStabilityReference closed-form 2-bus PV, QV, and V-Q modal" begin
+    n0 = two_bus_radial_pv_nose(E = 1.0, R = 0.0, X = 0.25, tan_phi = 0.0)
+    @test n0.p_max_pu ≈ 2.0 atol = 1.0e-12
+    @test n0.v_nose_pu ≈ 1.0 / sqrt(2.0) atol = 1.0e-12
+
+    vsol = two_bus_radial_voltages(E = 1.0, R = 0.02, X = 0.25, P = 0.8, Q = 0.2)
+    @test vsol.feasible && vsol.v_upper_pu > vsol.v_lower_pu > 0.0
+    qv_at_base = two_bus_radial_qv_point(E = 1.0, R = 0.02, X = 0.25, P = 0.8, Q_load = 0.2, V = vsol.v_upper_pu)
+    @test abs(qv_at_base.q_fict_pu) < 1.0e-12
+
+    vq_eig = two_bus_reduced_vq_eigenvalue(E = 1.0, R = 0.02, X = 0.25, P = 0.8, Q_load = 0.2)
+    @test vq_eig.feasible && vq_eig.mu_vq > 0.0
+    # Verify exact analytical mu_vq == dQ_fict/dV at base operating point
+    dv = 1.0e-6
+    qp = two_bus_radial_qv_point(E = 1.0, R = 0.02, X = 0.25, P = 0.8, Q_load = 0.2, V = vsol.v_upper_pu + dv).q_fict_pu
+    qm = two_bus_radial_qv_point(E = 1.0, R = 0.02, X = 0.25, P = 0.8, Q_load = 0.2, V = vsol.v_upper_pu - dv).q_fict_pu
+    @test abs(vq_eig.mu_vq - (qp - qm) / (2.0 * dv)) < 1.0e-7
+
+    d14 = ieee14_voltage_stability_benchmark_data()
+    @test length(d14.buses) == 14 && length(d14.branches) == 20
+end
