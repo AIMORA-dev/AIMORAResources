@@ -1,6 +1,22 @@
-# Results and Reporting
+# Read and report results
 
-AIMORA results are typed engineering data bound to exact project, scenario, study, solver, schema, unit-base, assumption, warning, and upstream-result identities. A report is a semantic document built from those immutable results. It is not a screenshot, console transcript, mutable spreadsheet, or template that recomputes the study.
+Use the event record to locate changes in the network, then inspect the corresponding voltage and current channels. Keep the original time base, terminal orientation and units with each waveform.
+
+## Read a breaker record
+
+In the [capacitor bank case](https://github.com/AIMORA-dev/AIMORAResources/tree/main/AIMORACases/examples/classic_emtp/case0007_capacitor_bank_recovery_voltage), the opening command is set to 1 ms. The CSV records each pole voltage every 50 µs.
+
+1. Select the bus voltage and bank voltage for the same phase.
+2. Subtract the bank voltage from the bus voltage at each timestamp.
+3. Locate the first sample where the magnitude exceeds 0.001 pu. This threshold is a reading convention for this record.
+
+| Pole | First sample above threshold | Maximum magnitude in the record |
+| --- | ---: | ---: |
+| A | 7.05 ms | 1.88091 pu |
+| B | 7.05 ms | 1.85059 pu |
+| C | 2.90 ms | 2.51504 pu |
+
+The threshold marks visible voltage separation. To determine current interruption, inspect pole current and breaker state. The largest phase A value falls on the last sample, so a longer record is needed to establish a later maximum. [Source data and calculation](https://github.com/AIMORA-dev/.github/blob/main/examples/network.md)
 
 ## Result identity
 

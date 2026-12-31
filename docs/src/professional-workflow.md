@@ -1,6 +1,6 @@
-# Professional Engineering Workflow
+# Configure and run a study
 
-AIMORA projects should be treated as controlled engineering analyses, not as isolated scripts. A reproducible study records the software revision, input provenance, model fidelity, validity domain, solver policy, events, output contract, diagnostics, and acceptance evidence.
+Define the output, assemble the network and set the event sequence. Keep the case revision and solver settings with each run so that another engineer can recreate it.
 
 ## 1. Establish the analysis question
 

@@ -1,0 +1,37 @@
+/* AIMORA documentation. Preserve the reader's selected code and math theme. */
+#documenter{--accent:#006c70;--ink:#112f43;--muted:#415b6b;--rule:#ccdcdf;--tint:#edf6f6;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+html[class*="dark"] #documenter,html[class*="mocha"] #documenter,html[class*="frappe"] #documenter,html[class*="macchiato"] #documenter{--accent:#77e1d0;--ink:#e7f2fe;--muted:#bdd1de;--rule:#486572;--tint:#20394b}
+#documenter .docs-sidebar{background:#092335;color:#eef6fa;border-right:0}
+#documenter .docs-package-name{padding:1.55rem 1rem .9rem;text-align:left}
+#documenter .docs-package-name a{color:white;font-weight:750;letter-spacing:.14em;font-size:1.32rem}
+#documenter .docs-sidebar .docs-menu{background:transparent;padding:.65rem 0 2rem}
+#documenter .docs-sidebar .docs-menu .tocitem{color:#d8e6ee;background:transparent;line-height:1.4;padding-block:.48rem;font-size:.88rem}
+#documenter .docs-sidebar .docs-menu>li>.tocitem{font-weight:600;color:#f2fbff;padding-block:.65rem}
+#documenter .docs-sidebar .docs-menu .tocitem:hover,#documenter .docs-sidebar .docs-menu .is-active>.tocitem{background:#154154;color:#97f5e1}
+#documenter .docs-sidebar .docs-menu .internal{border-color:#389e9d}
+#documenter .docs-sidebar .docs-menu .internal .tocitem{color:#a6cbd3;font-size:.8rem}
+#documenter .docs-sidebar .docs-menu li{border-color:#23465a}
+#documenter #documenter-search-query{background:#fff;color:#244255;border-radius:4px;padding-block:.55rem!important;height:auto}
+#documenter .docs-navbar{border-bottom:1px solid var(--rule)}
+#documenter .docs-navbar a,#documenter .docs-footer a{color:var(--accent)}
+#documenter-page{font-size:1rem;line-height:1.7;overflow-wrap:anywhere;padding-block:2rem;color:var(--ink)}
+#documenter-page p,#documenter-page li{max-width:80ch}
+#documenter-page :is(h1,h2,h3,h4){line-height:1.23;letter-spacing:-.02em;color:var(--ink);font-weight:620;scroll-margin-top:5rem}
+#documenter-page h1{font-size:clamp(1.9rem,3.8vw,2.65rem);margin-bottom:1.2rem}
+#documenter-page h1:first-child:before{content:"";display:block;width:3.4rem;height:4px;background:#159c95;margin-bottom:1.1rem}
+#documenter-page h2{border-top:1px solid var(--rule);padding-top:1.3rem;margin:2.1rem 0 1rem;font-size:1.46rem}
+#documenter-page h3{font-size:1.15rem;margin-top:1.7rem}
+#documenter-page a:not(.docs-heading-anchor,.docs-heading-anchor-permalink){color:var(--accent);text-underline-offset:.2em}
+#documenter-page a:hover{text-decoration:underline}
+#documenter-page table{display:block;max-width:100%;overflow-x:auto;font-size:.92rem;line-height:1.5;margin:1.2rem 0 2rem}
+#documenter-page table :is(td,th){border-color:var(--rule);padding:.75rem .9rem;vertical-align:top;min-width:9rem;overflow-wrap:normal}
+#documenter-page table th{background:var(--tint);color:var(--ink);font-weight:650}
+#documenter-page pre{border:1px solid var(--rule);border-left:3px solid #159c95;border-radius:3px;line-height:1.55}
+#documenter-page code{font-size:.875em}
+#documenter-page .katex-display{overflow-x:auto;padding:.45rem 0}
+#documenter-page blockquote{background:var(--tint);border-color:#159c95;color:var(--ink)}
+#documenter-page h1#AIMORA-documentation~ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.1rem 2rem;margin:1.25rem 0;list-style:none}
+#documenter-page h1#AIMORA-documentation~ul li{margin:0;color:var(--muted);font-size:.94rem}
+#documenter-page h1#AIMORA-documentation~ul li>a:first-child{display:block;font-size:1.04rem;font-weight:650}
+#documenter :focus-visible{outline:3px solid #dd9138;outline-offset:3px}
+@media print{#documenter .docs-sidebar,#documenter .docs-navbar,#documenter .docs-footer{display:none}#documenter .docs-main{margin:0}#documenter-page table{display:table;font-size:9pt}#documenter-page table :is(td,th){min-width:0;overflow-wrap:anywhere}}

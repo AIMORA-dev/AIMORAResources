@@ -1,22 +1,19 @@
-# Study Reference and Capability Maturity
+# Study availability
 
-AIMORA uses typed study descriptors so roadmap breadth is visible without confusing a declared interface with an implemented calculation. The generated [Complete Study Catalog](generated/study-catalog.md) lists every descriptor directly from the engine and is the authoritative inventory for identifiers, domains, maturity, and the current implemented/total count.
+Use the [study index](generated/study-catalog.md) to check the status of each identifier in this build. The index comes from the engineering package. The [solver reference](solver-reference.md) describes how to check the capabilities of an installation.
 
-The catalogue count measures top-level callable study APIs, not overall AIMORA completion. The accepted model, event, solver, restart, converter, machine, line, transformer, control, and validation mechanisms inside `emt` increase EMT capability without creating separate top-level study IDs.
+## Select a calculation path
 
-## Capability guide
-
-| Study | Public starting point | Execution and checks |
+| Study | Public material | Calculation requirements |
 | --- | --- | --- |
-| Converter current control | [Inverter walkthrough](getting-started.md) | Public average-value simulation. Compare with the [analytical response](https://github.com/AIMORA-dev/AIMORA.jl/blob/main/VERIFICATION.md). |
-| Network transients | [Ten worked cases](https://github.com/AIMORA-dev/AIMORAResources/blob/main/GALLERY.md) | [Compare five archived traces with circuit equations](https://github.com/AIMORA-dev/.github/blob/main/examples/comparisons.md). Network runs require the corresponding solver capability. |
-| Lines and cables | [Line parameters](wideband-line-parameters.md) | Use the [solver reference](solver-reference.md) to check geometry and frequency support. |
-| Power flow | [Balanced networks](balanced-power-flow.md) and [DC networks](dc-power-flow.md) | Public case checks and independent calculations. Verify backend availability before requesting a network solution. |
-| Short circuit and protection | [Fault study](short-circuit-iec.md) and [coordination](protection-coordination.md) | Check study assumptions, input duties and the installed backend. Published examples do not establish compliance. |
-| Client applications | [Interface architecture](architecture-reference.md) | The public Studio repository provides the message format. |
+| Electromagnetic transients | [Input cards](deck-card-reference.md) and [recorded cases](example-catalog.md) | Network execution requires the EMT capability and compatible equipment models. |
+| Lines and cables | [Geometry and units](wideband-line-parameters.md) | Check conductor, soil and frequency support for the selected method. |
+| Transformer studies | [Winding and terminal models](transformer-reactor-hierarchy.md) | Parameter conversion and time-domain simulation have separate requirements. |
+| Power flow | [Balanced](balanced-power-flow.md) and [DC](dc-power-flow.md) formulations | Check the study identifier and available network solution method. |
+| Short circuit | [AC](short-circuit-iec.md) and [DC](short-circuit-dc.md) inputs | Check the fault type and source representation for the selected method. |
+| Protection | [Coordination](protection-coordination.md) and [EMT logic](emt-protection-breaker.md) | Static coordination and time-domain relay operation use different inputs. |
 
-Record the exact model and solver revisions alongside each result. The inventory below reports study status for the documentation build.
-
+Topic pages describe the methods and data. A study marked planned in the index has no production execution path for that revision.
 
 ## Maturity is part of the numerical contract
 

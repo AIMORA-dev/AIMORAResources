@@ -5,12 +5,6 @@
 
 Explore how power systems respond to switching, faults and control changes. Each worked case connects an engineering question to its inputs, assumptions and recorded outputs.
 
-## Start with a waveform
-
-![Inverter active power rises past 0.85 pu and settles after a change in the power command](https://raw.githubusercontent.com/AIMORA-dev/.github/main/profile/response.svg)
-
-The [public inverter example](AIMORACases/examples/emt/inverter/) reaches 0.86531 pu at 51.30 ms. [Repeat the calculation](docs/src/getting-started.md), inspect the [recorded samples](AIMORACases/examples/emt/inverter/outputs/inverter_timeseries.csv) or compare [five control settings](https://github.com/AIMORA-dev/AIMORA.jl/blob/main/VERIFICATION.md) against an analytical response.
-
 ## Find engineering material
 
 | Task | Resource |

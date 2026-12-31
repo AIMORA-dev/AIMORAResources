@@ -1,56 +1,25 @@
-# AIMORA Professional User Manual
+# Choose a study
 
-Use this manual to choose a model, prepare a case and interpret its results. Begin with the public inverter study. For network simulations, check the study status and solver requirements before preparing the input deck.
+The required output determines the study type. For example, a cable parameter calculation gives impedance per unit length. To find the voltage at the far end of an energized cable, you also need its length, termination, source and switching sequence.
 
-## Documentation map
+## Select the calculation
 
-| Need | Reference |
-| --- | --- |
-| Run the public inverter example | [Getting started](getting-started.md) |
-| Understand package and private/public boundaries | [Architecture](architecture.md) and [Architecture reference](architecture-reference.md) |
-| Select a study and confirm whether it is implemented | [Study reference](study-reference.md) |
-| Select an accepted electrical or control model and identify planned boundaries | [Model reference](model-reference.md) |
-| Author or audit an AIMORA input deck | [Deck-card reference](deck-card-reference.md) |
-| Run public examples and understand their outputs | [Example catalogue](example-catalog.md) |
-| Activate and diagnose the production backend | [Solver reference](solver-reference.md) |
-| Interpret tables, waveforms, residuals, and manifests | [Results and reporting](results-and-reporting.md) |
-| Resolve installation, data, convergence, and publication failures | [Troubleshooting](troubleshooting.md) |
-| Audit documentation completeness | [Source coverage](source-coverage.md) |
-| Look up AIMORA terminology | [Glossary](glossary.md) |
+| Required result | Start with | Prepare |
+| --- | --- | --- |
+| Instantaneous current or voltage after an event | [Electromagnetic transients](consistent-emt-initialization.md) | Network topology, initial conditions, switching schedule and recording interval |
+| Series impedance and shunt admittance | [Line and cable parameters](wideband-line-parameters.md) | Conductor dimensions, positions, materials, soil and frequency range |
+| Terminal response of a winding | [Transformers and reactors](transformer-reactor-hierarchy.md) | Winding connections, test data and frequency range |
+| Relay action or breaker sequence | [Protection and breakers](emt-protection-breaker.md) | Measurement channels, settings, logic and timing |
+| Steady-state bus magnitudes and angles | [Balanced power flow](balanced-power-flow.md) | Bus types, injections, controls, limits and network impedances |
 
-## Product status rule
+## Select model detail
 
-AIMORA distinguishes **implemented**, **planned**, **prototype**, and **legacy-reference** study contracts. A parser type, source file, catalogue row, attractive figure, or future interface does not prove that a study is executable. The current public study catalogue identifies these implemented study families:
+Use the lowest level of detail that represents the physical effect you need to observe. For instance, a terminal equivalent can represent the external response of a transformer while omitting internal winding stresses. If the required quantity is internal, select a model that exposes it and obtain the corresponding parameters.
 
-- electromagnetic transients (EMT);
-- overhead-line constants;
-- cable constants and frequency scans;
-- transformer-parameter conversion and branch generation.
+## Check availability
 
-Power flow, short circuit, protection, arc flash, grounding, harmonic, sizing, renewable-energy, optimization, reliability, and other study families remain planned unless a later accepted revision explicitly changes their status.
+Find the study in the [study index](generated/study-catalog.md). Check its status and the [solver requirements](solver-reference.md) for your installation. Some topics document model definitions and planned studies. The [study reference](study-reference.md) explains how to interpret each status.
 
-## Standard engineering workflow
+## Next steps
 
-1. **Identify the physical question.** Decide whether the required representation is instantaneous EMT, frequency-domain line/cable constants, transformer-parameter conversion, or a planned study that AIMORA must currently refuse.
-2. **Choose the validity domain.** State frequency range, timestep, duration, phase representation, fidelity, initialization, event treatment, and applicable equipment assumptions.
-3. **Create or select canonical input.** Use a versioned public case or an open-text project/deck. Do not duplicate the same physical asset in separate study files without an explicit mapping.
-4. **Run readiness and parsing checks.** Invalid cards, missing units, unsupported components, contradictory topology, and unavailable solver capabilities must fail before numerical execution.
-5. **Activate the authorized solver when required.** The public engine can load without the private backend. Production EMT execution requires explicit process-local activation.
-6. **Execute the study.** Preserve exact project, scenario, study, solver, and result revisions.
-7. **Review result quality.** Check convergence, KCL, energy balance, passivity, initialization residuals, timestep refinement, event localization, and deterministic restart as applicable.
-8. **Generate a semantic report.** Bind the immutable typed result and render portable Markdown, HTML, JSON, TeX, CSV, SVG, or other admitted outputs without recomputing physics in a template.
-9. **Freeze or revise.** A reviewed and approved report is frozen by content hash. Corrections create a new revision and supersede the prior publication.
-
-## Running an example
-
-From the initialized workspace:
-
-```bash
-make -C AIMORAResources/AIMORACases/examples/emt/rlc_energization run
-```
-
-A dynamic example normally writes a CSV time series, SVG waveform, and Markdown summary under its `outputs/` directory. Static examples write matrices, frequency scans, parameter tables, or text reports appropriate to the study.
-
-## Documentation acceptance boundary
-
-Every public model family, implemented study family, deck-card family, solver-facing public contract, result family, and registered example must be reachable from this manual or from the canonical README stored beside the executable case. Private solver algorithms and restricted qualification evidence are documented only at their public behavioral boundary.
+[Prepare a network study](getting-started.md) · [Select equipment](model-reference.md) · [Find a case](example-catalog.md)
