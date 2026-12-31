@@ -950,5 +950,12 @@ using .StateEstimationReference: independent_2bus_ac_measurements,
 include("dynamic_state_estimation_reference.jl")
 using .DynamicStateEstimationReference: independent_linear_kalman_filter,
                                         independent_rk4_truth_trajectory
+include("short_circuit_iec_reference.jl")
+using .IECShortCircuitReference: independent_iec_radial_analytical,
+                                 independent_iec_dense_sequence_solve,
+                                 independent_iec_fortescue_fault
+export independent_iec_radial_analytical,
+       independent_iec_dense_sequence_solve,
+       independent_iec_fortescue_fault
 
 end
