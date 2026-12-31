@@ -6,6 +6,3 @@ contact_links:
   - name: Access and licensing
     url: https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md
     about: Find the private contact route for research and industry.
-  - name: Security reports
-    url: https://github.com/AIMORA-dev/.github/blob/main/SECURITY.md
-    about: Report sensitive issues privately.
