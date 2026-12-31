@@ -148,7 +148,7 @@ makedocs(
         AIMORA_PATH => Documenter.Remotes.GitHub("AIMORA-dev", "AIMORA.jl"),
     ),
     format = Documenter.HTML(
-        assets = ["assets/aimora.css", "assets/library.js"],
+        assets = ["assets/aimora.css", "assets/library.js", "assets/manual.js"],
         collapselevel = 1,
         canonical = "https://aimora-dev.github.io/AIMORAResources/",
         edit_link = "main",
@@ -189,6 +189,7 @@ function add_manual_navigation(build)
         html = replace(html, marker => bar * marker, count=1)
         version = get(ENV, "GITHUB_SHA", "local")
         html = replace(html, "assets/aimora.css\"" => "assets/aimora.css?v=$version\"")
+        html = replace(html, "assets/manual.js\"" => "assets/manual.js?v=$version\"")
         html = replace(html, r"<a href=\"([^\"]+\.(?:jl|csv))\">Download " => s"<a download href=\"\1\">Download ")
         write(path, html)
     end

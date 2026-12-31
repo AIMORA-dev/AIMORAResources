@@ -2,15 +2,21 @@
 
 Use AIMORA to model electrical networks, configure electromagnetic transient studies and interpret voltages, currents and equipment states.
 
-- [Capacitor bank switching](generated/breaker-voltage.md) Find the most stressed pole and check whether the recording window is long enough.
-- [Lightning surge](generated/tower-surge.md) Calculate the voltage across a tower insulator from its two terminals.
-- [First circuit](generated/rlc-step.md) Set the component values, run a script and open the voltage plot.
-- [Examples](example-catalog.md) Open a worked study with input data, code and plotted results.
-- [Case library](generated/case-library.md) Filter all registered cases by topic, study group and solver requirement.
-- [Calculation availability](generated/availability.md) Find models and inputs you can use with your installation.
-- [Get started](getting-started.md) Prepare a network study from equipment data and a switching schedule.
-- [Study availability](study-reference.md) Find the model inputs, calculation requirements and outputs for each study.
-- [Model reference](model-reference.md) Look up electrical parameters, units and initial conditions.
+- [Get started](getting-started.md) Define a network, specify a switching event and choose the signals to record.
+- [Explore examples](example-catalog.md) Open a worked study, download its data and follow the calculation.
+- [Search the case library](generated/case-library.md) Find network models by equipment, study type and execution requirements.
+
+## Tutorials
+
+- [Capacitor bank switching](generated/breaker-voltage.md) Find which breaker pole experiences the highest recovery voltage.
+- [Lightning on a 230 kV line](generated/tower-surge.md) Calculate the voltage across a tower insulator from two terminal voltages.
+- [Series RLC circuit](generated/rlc-step.md) Change the resistance and plot the voltage across the capacitor.
+
+## Study reference
+
+- [Study types](study-reference.md) Choose a calculation and identify its inputs and outputs.
+- [Equipment models](model-reference.md) Look up electrical parameters, units and initial conditions.
+- [Calculation availability](generated/availability.md) Check which calculations your installation can run.
 - [Results and reporting](results-and-reporting.md) Read waveform channels, event records and diagnostics.
 
 ## Engineering applications
