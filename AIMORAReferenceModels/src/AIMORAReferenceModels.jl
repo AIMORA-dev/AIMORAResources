@@ -165,7 +165,11 @@ export amplitude_invariant_clarke_matrix,
        exact_rl_fisher_crlb,
        exact_exponential_recovery_load,
        exact_tgov1_step_response,
-       deterministic_gaussian_noise
+       deterministic_gaussian_noise,
+       independent_bess_soc_trajectory,
+       independent_pv_ieee1547_output,
+       independent_oltc_delay_trace,
+       diurnal_qsts_profiles
 
 export IndependentAverageBuckTrace,
        independent_average_buck_trace,
@@ -924,5 +928,10 @@ using .ParameterIdentificationReference: exact_rl_step_waveform,
                                          exact_exponential_recovery_load,
                                          exact_tgov1_step_response,
                                          deterministic_gaussian_noise
+include("qsts_reference.jl")
+using .QSTSReference: independent_bess_soc_trajectory,
+                      independent_pv_ieee1547_output,
+                      independent_oltc_delay_trace,
+                      diurnal_qsts_profiles
 
 end
