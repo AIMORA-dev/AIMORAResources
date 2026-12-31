@@ -1054,5 +1054,12 @@ using .UnitCommitmentReconfigReference: baran_wu_33bus_feeder_data,
 export baran_wu_33bus_feeder_data,
        independent_exact_3unit_4h_uc_enumeration,
        independent_exact_6bus_spanning_tree_reconfig
+include("motor_starting_pq_reference.jl")
+using .MotorStartingPQReference: independent_steinmetz_breakdown_torque,
+                                 independent_iec62271_asym_and_trv,
+                                 independent_fortescue_vuf
+export independent_steinmetz_breakdown_torque,
+       independent_iec62271_asym_and_trv,
+       independent_fortescue_vuf
 
 end
