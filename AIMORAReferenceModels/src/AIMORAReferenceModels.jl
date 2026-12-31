@@ -1061,5 +1061,8 @@ using .MotorStartingPQReference: independent_steinmetz_breakdown_torque,
 export independent_steinmetz_breakdown_torque,
        independent_iec62271_asym_and_trv,
        independent_fortescue_vuf
+include("grounding_planning_reference.jl")
+using .GroundingPlanningReference: independent_ieee80_annex_b_reference
+export independent_ieee80_annex_b_reference
 
 end
