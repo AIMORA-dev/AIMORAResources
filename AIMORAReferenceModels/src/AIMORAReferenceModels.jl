@@ -1035,5 +1035,10 @@ export independent_radial_2section_reliability,
        independent_parallel_2branch_cutset,
        independent_3unit_copt_exact,
        independent_2bus_gaussian_voltage_linear_approx
+include("equipment_sizing_thermal_reference.jl")
+using .EquipmentSizingThermalReference: independent_iec60287_ampacity,
+                                        independent_ieee_c57_91_step_response
+export independent_iec60287_ampacity,
+       independent_ieee_c57_91_step_response
 
 end
