@@ -1014,5 +1014,12 @@ export independent_parallel_resonance_order,
        independent_single_tuned_filter_z,
        independent_ctype_filter_z,
        independent_ieee_c57_110_k_factor
+include("opf_security_hosting_reference.jl")
+using .OPFSecurityHostingReference: independent_3bus_congested_dc_opf,
+                                    independent_3bus_lodf_triangle,
+                                    independent_2bus_radial_hosting_overvoltage
+export independent_3bus_congested_dc_opf,
+       independent_3bus_lodf_triangle,
+       independent_2bus_radial_hosting_overvoltage
 
 end
