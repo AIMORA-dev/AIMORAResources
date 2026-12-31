@@ -784,3 +784,20 @@ end
     @test infeasible.maximum_residual_a > 0.5
     @test isempty(infeasible.node_voltage_phasors)
 end
+
+@testset "PhasorFACTSHVDCReference independent equations and 50 us EMT RK4" begin
+    lcc = independent_lcc_hvdc_steady_state(v1_pu = 1.02, v2_pu = 0.99, p_ref_pu = 0.50)
+    @test lcc.p_r ≈ 0.50 atol = 1.0e-12
+    @test lcc.p_r - lcc.p_i ≈ lcc.p_dc_loss atol = 1.0e-12
+    @test lcc.q_r > 0.0 && lcc.q_i > 0.0
+
+    sh = independent_svc_vs_statcom_limit_q(v_pu = 0.80, b_max_pu = 1.0, i_max_pu = 1.0)
+    @test sh.q_svc_pu ≈ 0.64 atol = 1.0e-12
+    @test sh.q_statcom_pu ≈ 0.80 atol = 1.0e-12
+    @test sh.ratio_statcom_to_svc ≈ 1.25 atol = 1.0e-12
+
+    emt = independent_vsc_hvdc_emt_rk4_reference(p0_pu = 0.50, p_step_pu = 0.25, t_step_s = 0.10, t_stop_s = 1.50)
+    @test emt.dt_emt_s == 5.0e-5
+    @test abs(emt.p1_pu[end] - 0.75) < 1.0e-6
+    @test abs(emt.v_dc_pu[end] - 1.0) < 1.0e-3
+end
