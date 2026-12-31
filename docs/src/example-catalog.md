@@ -23,4 +23,6 @@ Explore three electromagnetic transient studies using archived AIMORA simulation
 
 ## Downloads and network models
 
+[Explore capacitor bank switching in your browser](https://aimora-dev.github.io/switching/). Select a pole to see its two terminal voltages, watch the replay or download the Python notebook to change the time window.
+
 [Download all eight lessons](https://aimora-dev.github.io/AIMORAResources/generated/aimora-examples.zip) with scripts, data and plots. Seven scripts process saved samples. To run a network simulation, [browse the case library](generated/case-library.md) and check the [execution requirements](generated/availability.md).
