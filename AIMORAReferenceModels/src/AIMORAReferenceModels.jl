@@ -174,7 +174,9 @@ export amplitude_invariant_clarke_matrix,
        independent_proportional_allocation,
        independent_2bus_ac_measurements,
        independent_fd_gauss_newton_wls,
-       independent_3ph_coupled_branch_flows
+       independent_3ph_coupled_branch_flows,
+       independent_linear_kalman_filter,
+       independent_rk4_truth_trajectory
 
 export IndependentAverageBuckTrace,
        independent_average_buck_trace,
@@ -945,5 +947,8 @@ include("state_estimation_reference.jl")
 using .StateEstimationReference: independent_2bus_ac_measurements,
                                  independent_fd_gauss_newton_wls,
                                  independent_3ph_coupled_branch_flows
+include("dynamic_state_estimation_reference.jl")
+using .DynamicStateEstimationReference: independent_linear_kalman_filter,
+                                        independent_rk4_truth_trajectory
 
 end

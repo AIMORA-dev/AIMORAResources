@@ -914,3 +914,11 @@ end
     fl = independent_3ph_coupled_branch_flows(ComplexF64[1.0, cis(-2π/3), cis(2π/3)], ComplexF64[0.98*cis(-0.05), 0.96*cis(-2π/3-0.06), 0.99*cis(2π/3-0.04)], Z3, zeros(ComplexF64, 3, 3))
     @test all(>(0.0), real.(fl.Sf_mva))
 end
+
+@testset "DynamicStateEstimationReference linear Kalman filter and RK4 truth" begin
+    A = [-0.5 0.0; 1.0 -0.2]; C = [1.0 0.0]
+    ts = collect(0.0:0.1:1.0)
+    Z = fill(0.5, 1, length(ts))
+    kf = independent_linear_kalman_filter(A, C, [0.0, 0.0], Matrix(0.1I, 2, 2), Matrix(1e-3I, 2, 2), fill(0.01, 1, 1), ts, Z)
+    @test size(kf.x_est) == (2, length(ts)) && isposdef(Hermitian(kf.P_hist[end]))
+end
