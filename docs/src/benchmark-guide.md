@@ -13,6 +13,8 @@ Choose the engineering quantity you want to examine. Each record links to the mo
 | [Cable transient](https://github.com/AIMORA-dev/AIMORAResources/tree/f004f93/AIMORACases/examples/line_runtime/cable) | Receiving voltage and terminal current | The 2 ms record uses a 10 µs step. Inspect the fault between 0.75 and 1.25 ms. The [refinement record](https://github.com/AIMORA-dev/AIMORAResources/blob/f004f93/AIMORACases/examples/line_runtime/cable/outputs/runtime_refinement.csv) lists differences at common time samples. |
 | [Circuit breaker](generated/breaker-voltage.md) | Pole voltage after interruption | The opening command is at 1 ms. The largest recorded magnitude is 2.51504 pu on phase C at 44.45 ms. Current and switch state are needed to identify the interruption time. |
 
+[Which cases ran successfully?](public-case-run.md)
+
 ## Other studies
 
 | Study | Public material | Scope |

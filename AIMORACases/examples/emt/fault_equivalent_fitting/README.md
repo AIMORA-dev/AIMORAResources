@@ -1,5 +1,7 @@
 # Fault Generator-Equivalent Fitting
 
+> **Execution status** — The [public test](https://github.com/AIMORA-dev/.github/actions/runs/53043260804) stopped at a module import before this case produced results. Files in `outputs/` are archived records.
+
 [Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
 
 This static preparation example fits one passive generator equivalent per

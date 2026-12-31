@@ -1,5 +1,7 @@
 # Tabulated and Analytic Source Program
 
+> **Execution status** — The [public test](https://github.com/AIMORA-dev/.github/actions/runs/53043260804) stopped at a module import before this case produced results. Files in `outputs/` are archived records.
+
 [Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
 
 This example combines two input mechanisms used by an EMT source loop:

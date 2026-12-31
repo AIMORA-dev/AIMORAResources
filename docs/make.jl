@@ -115,6 +115,7 @@ const PAGES = [
     "Results and reporting" => [
         "Read and report results" => "results-and-reporting.md",
         "Engineering records" => "benchmark-guide.md",
+        "Public execution record" => "public-case-run.md",
         "Evaluate results" => "results-and-validation.md",
         "Validation methods" => "validation.md",
         "Historical benchmarks" => "bpa-ipf-ts-audit-and-benchmarks.md",

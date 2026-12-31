@@ -40,6 +40,8 @@ function example(id, title, lead, folder, csv, model, task, operation, expected,
 
         $lead
 
+        **Data source** · Recorded AIMORA results. This script reads the saved samples and does not rerun the network. [Execution details](../public-case-run.md)
+
         [Download Julia script]($id.jl) · [Download data]($csv) · [Open network case]($root/$folder)
 
         ## Model

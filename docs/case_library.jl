@@ -8,6 +8,16 @@ const revision = get(ENV, "GITHUB_SHA", "main")
 const repo = "https://github.com/AIMORA-dev/AIMORAResources"
 const entries = TOML.parsefile(joinpath(cases, "examples", "catalog.toml"))["case"]
 const ids = Dict(c["id"] => c for c in entries)
+# The table comes from the pinned public run. A new case starts untested.
+const audit = read(joinpath(@__DIR__, "src", "public-case-run.md"), String)
+const outcomes = Dict(m.captures[1] => m.captures[2] for m in eachmatch(
+    r"(?m)^\| \[`([a-z0-9_]+)`\]\([^\n]+?\) \| (Completed|Needs review) \|", audit))
+@assert length(outcomes) == 14 "The pinned execution record must contain exactly 14 distinct cases"
+function execution(c)
+    c["requires_solver"] && return "Licensed"
+    result = get(outcomes, c["id"], "Untested")
+    return result == "Completed" ? "Public run passed" : result == "Needs review" ? "Import failed" : result
+end
 const groups = Dict("emt"=>"Electromagnetic transients", "core"=>"Study setup",
     "line_constants"=>"Overhead line constants", "cable_constants"=>"Cable constants",
     "line_parameters"=>"Line parameters", "line_fitting"=>"Line fitting",
@@ -46,12 +56,14 @@ end
 function render(io)
     total = length(entries)
     @assert total == length(ids)
-    free = count(c -> !c["requires_solver"], entries)
+    passed = count(c -> execution(c) == "Public run passed", entries)
+    failed = count(c -> execution(c) == "Import failed", entries)
+    licensed = count(c -> execution(c) == "Licensed", entries)
     println(io, """# Case library
 
-    Browse **$total network and equipment cases** in $(length(unique(c["study"] for c in entries))) study groups. The catalog lists **$free** cases without a production solver requirement and **$(total-free)** that require one. Open any case to inspect its inputs and available files.
+    Browse **$total network and equipment cases** in $(length(unique(c["study"] for c in entries))) study groups. In the [public run](../public-case-run.md), **$passed** cases completed and **$failed** stopped at an import. **$licensed** cases require a licensed solver. Open a case to inspect its inputs and saved files.
 
-    For step-by-step lessons, open [Guided examples](../example-catalog.md). For study status, see [Calculation availability](availability.md).
+    For additional input scripts outside the registry, see the [phasor collection](https://github.com/AIMORA-dev/AIMORAResources/tree/main/AIMORACases/examples/phasor). For step-by-step lessons, open [Guided examples](../example-catalog.md). For study status, see [Calculation availability](availability.md).
 
     ```@raw html
     <section id="case-browser" aria-label="Engineering case library">
@@ -59,7 +71,7 @@ function render(io)
     <label class="case-search">Find a case<input type="search" id="case-search" placeholder="Search equipment, event or case ID"></label>""")
     select_box(io,"topic","Topic",sort(unique(topic.(entries))))
     select_box(io,"group","Study group",sort(unique(groups[c["study"]] for c in entries)))
-    select_box(io,"access","Execution",["Public","Licensed"])
+    select_box(io,"access","Execution",sort(unique(execution.(entries))))
     select_box(io,"files","Saved results",["Available","No files"])
     println(io, """<button type="button" id="case-clear">Clear filters</button></div>
     <p role="status" id="case-count">$total cases</p>""")
@@ -70,7 +82,7 @@ function render(io)
         dir = joinpath(cases, folder)
         files = isdir(joinpath(dir,"outputs")) ? readdir(joinpath(dir,"outputs")) : String[]
         saved = isempty(files) ? "No files" : "Available"
-        access = c["requires_solver"] ? "Licensed" : "Public"
+        access = execution(c)
         group = groups[c["study"]]
         base = "$repo/tree/$revision/AIMORACases/$folder"
         blob = "$repo/blob/$revision/AIMORACases"
@@ -99,7 +111,7 @@ function render(io)
     println(io, """</section>
     ```
 
-    “Public” describes the catalog requirement for that example. Dependencies and licensing terms still apply. “Licensed” applies to running the case. Its published inputs and results remain viewable. See the [full case index](case-catalog.md) for identifiers and execution details.""")
+    “Public run passed” means a script produced files on the tested revision. “Import failed” means the script stopped before calculation. The recorded data can still be viewed. “Licensed” applies to running the case. Its published inputs and results remain viewable. See the [full case index](case-catalog.md) for identifiers and execution details.""")
 end
 
 function availability(io)
@@ -110,7 +122,7 @@ function availability(io)
 
     ## Run an example
 
-    | Calculation | Input and model | Run requirement | Available result |
+    | Calculation | Input and model | Execution | Available result |
     | --- | --- | --- | --- |""")
     for (id, name, result) in [
         ("emt_rlc_energization", "Series RLC network","Capacitor voltage"),
@@ -125,7 +137,7 @@ function availability(io)
         c = ids[id]
         folder = dirname(c["entrypoint"])
         url = "$repo/tree/$revision/AIMORACases/$folder"
-        req = c["requires_solver"] ? "Licensed solver" : "Public package"
+        req = execution(c)
         data = isdir(joinpath(cases,folder,"outputs")) ? "[$result]($url/outputs)" : result
         println(io,"| $name | [Case]($url) | $req | $data |")
     end
