@@ -964,5 +964,12 @@ using .ANSIShortCircuitReference: independent_ansi_parallel_xr_analytical,
 export independent_ansi_parallel_xr_analytical,
        independent_ansi_dense_rx_solve,
        independent_ansi_breaker_duty
+include("short_circuit_unbalanced_reference.jl")
+using .UnbalancedFaultReference: independent_open_conductor_sequence_analytical,
+                                 independent_cross_country_dense_solve,
+                                 independent_nonlinear_hif_thevenin_root
+export independent_open_conductor_sequence_analytical,
+       independent_cross_country_dense_solve,
+       independent_nonlinear_hif_thevenin_root
 
 end
