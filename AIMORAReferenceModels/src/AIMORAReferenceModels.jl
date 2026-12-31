@@ -171,7 +171,10 @@ export amplitude_invariant_clarke_matrix,
        independent_oltc_delay_trace,
        diurnal_qsts_profiles,
        independent_kalman_bayesian_allocation,
-       independent_proportional_allocation
+       independent_proportional_allocation,
+       independent_2bus_ac_measurements,
+       independent_fd_gauss_newton_wls,
+       independent_3ph_coupled_branch_flows
 
 export IndependentAverageBuckTrace,
        independent_average_buck_trace,
@@ -938,5 +941,9 @@ using .QSTSReference: independent_bess_soc_trajectory,
 include("load_allocation_reference.jl")
 using .LoadAllocationReference: independent_kalman_bayesian_allocation,
                                 independent_proportional_allocation
+include("state_estimation_reference.jl")
+using .StateEstimationReference: independent_2bus_ac_measurements,
+                                 independent_fd_gauss_newton_wls,
+                                 independent_3ph_coupled_branch_flows
 
 end
