@@ -875,3 +875,21 @@ end
     nz = deterministic_gaussian_noise(2, 100; sigma = 0.1, seed = 7)
     @test size(nz) == (2, 100) && all(isfinite, nz)
 end
+
+@testset "QSTSReference BESS conservation, IEEE 1547 PV, OLTC delay, and diurnal profiles" begin
+    bess = independent_bess_soc_trajectory(
+        [-5.0, -5.0, 0.0, 8.0, 8.0], fill(0.25, 5);
+        p_max_mw = 10.0, e_max_mwh = 20.0, soc_init = 0.5, eta_charge = 0.94, eta_discharge = 0.96,
+    )
+    @test abs(bess.energy_balance_error_mwh) < 1.0e-14
+    @test bess.loss_mwh > 0.0
+
+    pv_hi = independent_pv_ieee1547_output(irradiance_w_m2 = 900.0, ambient_temp_c = 30.0, v_pu = 1.08, p_rated_mw = 10.0, s_rated_mva = 11.0)
+    @test pv_hi.curtailed_mw > 0.0 && pv_hi.q_mvar < 0.0
+
+    oltc = independent_oltc_delay_trace([0.99, 0.99, 0.99, 1.02], [15.0, 15.0, 15.0, 15.0]; v_target_pu = 1.02, deadband_pu = 0.015, delay_s = 30.0)
+    @test oltc.total_ops == 1 && oltc.taps[2] < 1.0
+
+    prof = diurnal_qsts_profiles(collect(0.0:900.0:(95 * 900.0)))
+    @test length(prof.load_p) == 96 && maximum(prof.irradiance_w_m2) > 900.0 && prof.irradiance_w_m2[1] == 0.0
+end
