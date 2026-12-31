@@ -855,3 +855,23 @@ end
     sn = synthetic_norton_snapshots(fill(ComplexF64(1.0 - 4.0im), 1, 1), ComplexF64[0.5 - 0.2im]; n_samples = 12, noise_std = 0.0)
     @test size(sn.V) == (1, 12) && size(sn.I) == (1, 12)
 end
+
+@testset "ParameterIdentificationReference exact RL waveform, CRLB, ZIP recovery, and TGOV1" begin
+    t = collect(0.0:0.002:0.20)
+    rl = exact_rl_step_waveform(t; R = 0.4, L = 0.02, v_step = 10.0, t_onset = 0.02)
+    @test rl.i_t[1] == 0.0
+    @test abs(rl.i_t[end] - (10.0 / 0.4) * (1.0 - exp(-20.0 * 0.18))) < 1.0e-12
+    crlb = exact_rl_fisher_crlb(t; R = 0.4, L = 0.02, v_step = 10.0, t_onset = 0.02, sigma = 0.05)
+    @test all(>(0.0), crlb.crlb_se) && isposdef(Hermitian(crlb.fisher))
+
+    zl = exact_exponential_recovery_load(collect(0.0:0.05:3.0); P0 = 1.0, z_p = 0.4, p_p = 0.6, T_p = 0.5, alpha_t = 2.0, V0 = 1.0, V1 = 0.85, t_onset = 0.2)
+    @test abs(zl[1] - 1.0) < 1.0e-12
+    @test zl[end] > zl[6]  # recovers back toward static power after transient drop
+
+    tg = exact_tgov1_step_response(collect(0.0:0.05:5.0); p0_pu = 0.8, droop_r = 0.05, T1 = 0.2, T3 = 1.0, df_step_pu = -0.005, t_onset = 0.1)
+    @test abs(tg[1] - 0.8) < 1.0e-12
+    @test abs(tg[end] - 0.9) < 0.01
+
+    nz = deterministic_gaussian_noise(2, 100; sigma = 0.1, seed = 7)
+    @test size(nz) == (2, 100) && all(isfinite, nz)
+end
