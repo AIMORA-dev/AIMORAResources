@@ -49,6 +49,7 @@ using AIMORA
 include(joinpath(REPOSITORY_ROOT, "generate_reference_pages.jl"))
 AIMORAReferenceGenerator.generate_reference_pages(AIMORA_PATH, AIMORA)
 include(joinpath(REPOSITORY_ROOT, "worked_examples.jl"))
+include(joinpath(REPOSITORY_ROOT, "case_library.jl"))
 include(joinpath(REPOSITORY_ROOT, "content_audit.jl"))
 include(joinpath(REPOSITORY_ROOT, "check_content.jl"))
 

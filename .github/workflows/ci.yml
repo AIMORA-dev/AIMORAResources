@@ -79,6 +79,7 @@ jobs:
         run: |
           julia --startup-file=no --project=docs -e 'using Pkg; Pkg.instantiate()'
           make -C docs build
+          python3 docs/pack_examples.py
       - uses: actions/configure-pages@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3

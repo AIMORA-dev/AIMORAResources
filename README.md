@@ -1,7 +1,7 @@
 # AIMORA resources
 
 [![Resources CI](https://github.com/AIMORA-dev/AIMORAResources/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AIMORA-dev/AIMORAResources/actions/workflows/ci.yml)
-[AIMORA website](https://aimora-dev.github.io/) · [Engineering manual](https://aimora-dev.github.io/AIMORAResources/) · [Case gallery](GALLERY.md) · [Study availability](docs/src/study-reference.md) · [Licensing](licensing.toml)
+[AIMORA website](https://aimora-dev.github.io/) · [Engineering manual](https://aimora-dev.github.io/AIMORAResources/) · [Case library](https://aimora-dev.github.io/AIMORAResources/generated/case-library/) · [Engineering records](docs/src/benchmark-guide.md) · [Study availability](docs/src/study-reference.md) · [Licensing](licensing.toml)
 
 Explore how power systems respond to switching, faults and control changes. Each worked case connects an engineering question to its inputs, assumptions and recorded outputs.
 

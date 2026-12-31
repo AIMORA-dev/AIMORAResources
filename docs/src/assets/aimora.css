@@ -64,3 +64,17 @@ html[class*="dark"] #documenter,html[class*="mocha"] #documenter,html[class*="fr
 #documenter-page p>a[download]:first-child:hover{background:#005054}
 @media(max-width:640px){#documenter .manual-sections{gap:0 1rem}#documenter .manual-sections a{font-size:.84rem;padding:.4rem 0}}
 @media print{#documenter .manual-sections{display:none}}
+#case-browser [hidden]{display:none!important}
+#case-browser .case-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.9rem 1rem;background:var(--tint);padding:1.15rem;border-top:3px solid #169a92}
+#case-browser label{display:grid;gap:.35rem;font-size:.86rem;font-weight:600;min-width:0}
+#case-browser .case-search{grid-column:1/-1}
+#case-browser :is(input,select,button){border:1px solid #7894a4;border-radius:4px;padding:.55rem .65rem;background:white;color:#163043;width:100%;font:400 .94rem system-ui;min-width:0;height:2.65rem}
+#case-browser button{align-self:end;color:#fff;background:#00696d;border:none;cursor:pointer}
+#case-browser #case-count{color:var(--muted);margin:1rem 0;font-size:.91rem}
+#case-browser details{padding:0;margin:0;border-top:1px solid var(--rule);scroll-margin-top:6rem}
+#case-browser summary{cursor:pointer;padding:1rem .5rem;line-height:1.45;color:var(--accent);font-weight:600}
+#case-browser summary small{display:inline-block;margin-left:.85rem;font-weight:400;color:var(--muted)}
+#case-browser details[open] summary{background:var(--tint)}
+#case-browser .case-body{padding:1rem;font-size:.93rem}
+#case-browser .case-body img{display:block;max-height:22rem;max-width:100%;background:#fff;margin:1rem auto 0}
+#case-browser .case-body code{white-space:normal;overflow-wrap:anywhere}

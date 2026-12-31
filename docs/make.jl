@@ -24,6 +24,7 @@ const PAGES = [
     "Documentation" => "index.md",
     "Examples" => [
         "Browse examples" => "example-catalog.md",
+        "Search the case library" => "generated/case-library.md",
         "Simulate a series RLC circuit" => "generated/rlc-step.md",
         "Find the peak capacitor voltage" => "generated/capacitor-peak.md",
         "Measure the travel time of a voltage step" => "generated/wave-arrival.md",
@@ -37,6 +38,7 @@ const PAGES = [
         "Choose a study" => "professional-manual.md",
         "Engineering workflow" => "professional-workflow.md",
         "Study availability" => "study-reference.md",
+        "Public and licensed calculations" => "generated/availability.md",
         "Installation and solver access" => "solver-reference.md",
         "Troubleshooting" => "troubleshooting.md",
     ],
@@ -112,6 +114,7 @@ const PAGES = [
     ],
     "Results and reporting" => [
         "Read and report results" => "results-and-reporting.md",
+        "Engineering records" => "benchmark-guide.md",
         "Evaluate results" => "results-and-validation.md",
         "Validation methods" => "validation.md",
         "Historical benchmarks" => "bpa-ipf-ts-audit-and-benchmarks.md",
@@ -143,7 +146,7 @@ makedocs(
         AIMORA_PATH => Documenter.Remotes.GitHub("AIMORA-dev", "AIMORA.jl"),
     ),
     format = Documenter.HTML(
-        assets = ["assets/aimora.css"],
+        assets = ["assets/aimora.css", "assets/library.js"],
         collapselevel = 1,
         canonical = "https://aimora-dev.github.io/AIMORAResources/",
         edit_link = "main",
@@ -159,7 +162,7 @@ makedocs(
 # Keep the main learning paths visible even when the chapter tree is collapsed.
 function add_manual_navigation(build)
     routes = ["Overview" => "", "Get started" => "getting-started",
-              "Examples" => "example-catalog", "Functions" => "api",
+              "Examples" => "example-catalog", "Cases" => "generated/case-library", "Functions" => "api",
               "Models" => "model-reference", "Studies" => "study-reference"]
     marker = """<article class="content" id="documenter-page">"""
     for (directory, _, files) in walkdir(build), file in files

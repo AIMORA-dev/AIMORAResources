@@ -1,6 +1,6 @@
 # Examples
 
-Start with an adjustable circuit or open a recorded AIMORA study. Every example includes a downloadable Julia script, an output plot and a short exercise.
+Start with an adjustable circuit or open a guided exercise below. For the full collection, [search the case library](generated/case-library.md) by equipment, event or solver requirement. [Download the offline examples](https://aimora-dev.github.io/AIMORAResources/generated/aimora-examples.zip) to run the scripts without a network connection.
 
 - [![Series RLC circuit](generated/rlc-circuit.svg)](generated/rlc-step.md) [Simulate a series RLC circuit](generated/rlc-step.md) Change the resistance and plot the voltage across the capacitor.
 

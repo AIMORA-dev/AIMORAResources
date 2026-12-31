@@ -1,5 +1,7 @@
 # Power system case gallery
 
+[Search all registered cases](https://aimora-dev.github.io/AIMORAResources/generated/case-library/) · [Guided examples](https://aimora-dev.github.io/AIMORAResources/example-catalog/) · [Engineering records](docs/src/benchmark-guide.md)
+
 Start with the first row to run an example without production access. The remaining rows link to archived evidence that can be inspected without running a solver. A network case may require a licensed backend to repeat. The [case catalog](AIMORACases/examples/catalog.toml) records requirements.
 
 | Study and input | What to inspect | Published evidence |

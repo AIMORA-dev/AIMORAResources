@@ -4,6 +4,8 @@ Use AIMORA to model electrical networks, configure electromagnetic transient stu
 
 - [First circuit](generated/rlc-step.md) Set the component values, run a script and open the voltage plot.
 - [Examples](example-catalog.md) Open a worked study with input data, code and plotted results.
+- [Case library](generated/case-library.md) Filter all registered cases by topic, study group and solver requirement.
+- [Calculation availability](generated/availability.md) Find models and inputs you can use with your installation.
 - [Get started](getting-started.md) Prepare a network study from equipment data and a switching schedule.
 - [Study availability](study-reference.md) Find the model inputs, calculation requirements and outputs for each study.
 - [Model reference](model-reference.md) Look up electrical parameters, units and initial conditions.

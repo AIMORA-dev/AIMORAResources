@@ -1,6 +1,6 @@
 # Study availability
 
-Use the [study index](generated/study-catalog.md) to check the status of each identifier in this build. The index comes from the engineering package. The [solver reference](solver-reference.md) describes how to check the capabilities of an installation.
+Use [Calculation availability](generated/availability.md) to find which examples need a licensed solver. See the [complete index](generated/study-catalog.md) for all study identifiers and their current status.
 
 ## Select a calculation path
 
