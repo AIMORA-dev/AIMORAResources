@@ -971,5 +971,12 @@ using .UnbalancedFaultReference: independent_open_conductor_sequence_analytical,
 export independent_open_conductor_sequence_analytical,
        independent_cross_country_dense_solve,
        independent_nonlinear_hif_thevenin_root
+include("short_circuit_dc_reference.jl")
+using .DCShortCircuitReference: independent_dc_rl_step_exact,
+                                independent_dc_rlc_discharge_exact,
+                                independent_dc_breaker_clearing_exact
+export independent_dc_rl_step_exact,
+       independent_dc_rlc_discharge_exact,
+       independent_dc_breaker_clearing_exact
 
 end
