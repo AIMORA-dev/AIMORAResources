@@ -156,7 +156,11 @@ export amplitude_invariant_clarke_matrix,
        two_bus_radial_voltages,
        two_bus_radial_qv_point,
        two_bus_reduced_vq_eigenvalue,
-       ieee14_voltage_stability_benchmark_data
+       ieee14_voltage_stability_benchmark_data,
+       star_delta_kron_reference,
+       two_machine_zhukov_reference,
+       rlc_two_port_exact_admittance,
+       synthetic_norton_snapshots
 
 export IndependentAverageBuckTrace,
        independent_average_buck_trace,
@@ -904,5 +908,10 @@ using .VoltageStabilityReference: two_bus_radial_pv_nose,
                                   two_bus_radial_qv_point,
                                   two_bus_reduced_vq_eigenvalue,
                                   ieee14_voltage_stability_benchmark_data
+include("network_reduction_reference.jl")
+using .NetworkReductionReference: star_delta_kron_reference,
+                                  two_machine_zhukov_reference,
+                                  rlc_two_port_exact_admittance,
+                                  synthetic_norton_snapshots
 
 end

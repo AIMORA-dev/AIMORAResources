@@ -832,3 +832,26 @@ end
     d14 = ieee14_voltage_stability_benchmark_data()
     @test length(d14.buses) == 14 && length(d14.branches) == 20
 end
+
+@testset "NetworkReductionReference Star-Delta, Zhukov, RLC 2-port, and Norton snapshots" begin
+    sd = star_delta_kron_reference(
+        z1 = 0.01 + 0.10im, z2 = 0.02 + 0.15im, z3 = 0.015 + 0.12im,
+        y0_shunt = 0.0 + 0.0im, i0_inj = 1.0 - 0.3im,
+    )
+    @test maximum(abs, sd.Y_eq - transpose(sd.Y_eq)) < 1.0e-14
+    @test abs(sum(sd.i_eq) - (1.0 - 0.3im)) < 1.0e-14
+    @test maximum(abs, sum(sd.Y_eq; dims = 2)) < 1.0e-13
+
+    zh = two_machine_zhukov_reference(s1_mva = 900.0, h1_s = 6.5, xdp1_pu = 0.30, s2_mva = 900.0, h2_s = 6.175, xdp2_pu = 0.30)
+    @test zh.s_eq_mva == 1800.0
+    @test zh.ke_eq_mws ≈ 900.0 * (6.5 + 6.175) atol = 1.0e-10
+    @test zh.xdp_eq_pu ≈ 0.30 atol = 1.0e-12
+
+    Y60 = rlc_two_port_exact_admittance(60.0)
+    @test size(Y60) == (2, 2)
+    @test Y60[1, 2] == Y60[2, 1]
+    @test minimum(eigvals(Hermitian(0.5 .* (Y60 .+ Y60')))) > 0.0
+
+    sn = synthetic_norton_snapshots(fill(ComplexF64(1.0 - 4.0im), 1, 1), ComplexF64[0.5 - 0.2im]; n_samples = 12, noise_std = 0.0)
+    @test size(sn.V) == (1, 12) && size(sn.I) == (1, 12)
+end
