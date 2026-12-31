@@ -1040,5 +1040,12 @@ using .EquipmentSizingThermalReference: independent_iec60287_ampacity,
                                         independent_ieee_c57_91_step_response
 export independent_iec60287_ampacity,
        independent_ieee_c57_91_step_response
+include("renewable_microgrid_reference.jl")
+using .RenewableMicrogridReference: independent_ideal_pv_voc,
+                                    independent_bess_1rc_constant_current_step,
+                                    independent_two_gfm_droop_sharing
+export independent_ideal_pv_voc,
+       independent_bess_1rc_constant_current_step,
+       independent_two_gfm_droop_sharing
 
 end
