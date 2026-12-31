@@ -1,5 +1,7 @@
 # IEEE 14-Bus 24-Hour QSTS Study with PV, Smart Inverters, BESS Arbitrage, OLTC, and Capacitors
 
+[Study guide](../../../../docs/src/study-reference.md) · [Solver requirements](../../../../docs/src/solver-reference.md) · [Independent references](../../../../AIMORAReferenceModels/)
+
 This example runs a 96-step (15-minute resolution) 24-hour quasi-static time-series study on the IEEE 14-bus network with:
 
 - Diurnal residential/commercial load profiles and clear-sky PV weather profiles from `AIMORAReferenceModels`.

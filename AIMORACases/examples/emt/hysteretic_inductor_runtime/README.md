@@ -1,6 +1,8 @@
 # Hysteretic Inductor Runtime
 
-This Julia-only case drives a type-96 hysteretic inductor through AIMORA's
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
+This case drives a type-96 hysteretic inductor through AIMORA's
 primary sparse-network timestep loop. The characteristic table gives flux
 linkage \(\lambda\) as a function of current:
 

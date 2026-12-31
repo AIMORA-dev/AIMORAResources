@@ -1,5 +1,7 @@
 # IEEE 9-Bus Dynamic Parameter Calibration Example
 
+[Study guide](../../../../docs/src/study-reference.md) · [Solver requirements](../../../../docs/src/solver-reference.md) · [Independent references](../../../../AIMORAReferenceModels/)
+
 Demonstrates full coupled-network synchronous machine parameter calibration `(H, D)` directly through `AIMORA.RMSDynamics` and `AIMORA.ParameterIdentificationStudy` on the WSCC IEEE 9-bus benchmark system, with multi-event training, leave-one-event-out cross-validation, Fisher-information 95% uncertainty intervals, and frozen held-out fault validation.
 
 ## Running

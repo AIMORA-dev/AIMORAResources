@@ -1,5 +1,7 @@
 # Nonlinear Devices with TACS Control
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This example assembles a source, diode valve, controlled switch, load, and
 saturable inductor in one nodal EMT system. A first-order TACS function drives
 the switch command.

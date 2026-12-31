@@ -1,5 +1,7 @@
 # Checkpoint and Restart Continuation
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This example runs the same switched line in two ways:
 
 1. one uninterrupted 1 ms EMT simulation;

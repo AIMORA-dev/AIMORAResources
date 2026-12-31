@@ -1,5 +1,7 @@
 # Four-Winding Sectioned White-Box Transformer
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This generic white-box product executes four explicitly ordered windings with eight geometry-owned sections per winding. Every section retains complete mutual series resistance and inductance plus shunt conductance and capacitance matrices, declared section length, winding incidence, geometry hash, response band, and mesh-refinement residual. AIMORA advances the represented internal node voltages, branch currents, charge, energy, and external terminal response through the production nonlinear nodal path for 1,000 fixed 10 µs steps at 100 Hz.
 
 ## Run the example

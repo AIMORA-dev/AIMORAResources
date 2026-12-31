@@ -1,5 +1,7 @@
 # Classic Case 0007 — Capacitor-Bank Recovery Voltage
 
+[All examples](../../README.md) · [Classic cases](../README.md) · [Source record](../SOURCE.md) · [Recorded outputs](outputs/)
+
 ## Purpose
 
 Three source-fed phases energize an ungrounded shunt capacitor bank. The three

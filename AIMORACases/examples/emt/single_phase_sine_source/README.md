@@ -1,5 +1,7 @@
 # Single-Phase Sine Source
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This is the smallest time-domain waveform example in the gallery. A stiff
 Thevenin source energizes a resistive load with
 

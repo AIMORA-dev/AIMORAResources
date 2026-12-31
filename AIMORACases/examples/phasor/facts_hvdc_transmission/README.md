@@ -1,5 +1,7 @@
 # Phasor FACTS and HVDC Transmission Corridor Example
 
+[Study guide](../../../../docs/src/study-reference.md) · [Solver requirements](../../../../docs/src/solver-reference.md) · [Independent references](../../../../AIMORAReferenceModels/)
+
 This example exercises dynamic-phasor FACTS and HVDC equipment in `AIMORA.RMSDynamics` on a three-bus synchronous transmission network:
 
 1. Compares shunt `:svc` (`Q ~ V^2`) vs `:statcom` (`Q ~ V`) reactive support under a bus voltage sag.

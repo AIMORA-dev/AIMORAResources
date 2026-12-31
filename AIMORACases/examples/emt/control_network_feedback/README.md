@@ -1,5 +1,7 @@
 # TACS Network Feedback
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This example closes a dynamic feedback loop between AIMORA's electromagnetic
 network and typed TACS/control runtime:
 

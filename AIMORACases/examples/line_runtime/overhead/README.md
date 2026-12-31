@@ -1,5 +1,7 @@
 # Coupled Overhead-Line Runtime
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 ## Model and limits
 
 This public example consumes the exact accepted generic overhead-line parameter and complete coupled fit artifacts, discretizes the full six-port scattering realization at a fixed 10 µs timestep, initializes its discrete sinusoidal state, and executes it through the production nodal backend without replacing it by a scalar, constant-parameter, or modal-only line.

@@ -1,5 +1,7 @@
 # Three-Phase Sampled Measurement Chain
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable synthetic case executes an unbalanced three-phase nodal source, one passive analog filter per channel, an exact 20 kHz clock, deterministic 100 µs delay, clipping and ties-to-even quantization, instantaneous/RMS/fundamental-phasor outputs, symmetrical components, frequency estimation, complete digital snapshot state, and synthetic COMTRADE serialization. The 5 ms magnitude event tests same-path estimator validity and deterministic replay.
 
 ## Run

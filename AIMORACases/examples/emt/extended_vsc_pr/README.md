@@ -1,5 +1,7 @@
 # Stationary PR Grid-Following VSC
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This public synthetic case executes the extended switching-detailed VSC with a stationary-frame proportional-resonant controller, selected harmonic resonators, a three-wire shunt-LC filter, exact sampled control and PWM, typed plant requests, disturbances, commanded block/restart, sequence extraction, and DC/AC energy accounting.
 
 The case uses a bounded generic active-power request, passive shunt damping, and explicit first, fifth, and seventh harmonic resonator state. It composes the canonical B200 two-level bridge, selected D200 device state, S210 task boundaries, I200-compatible initialization, and the private production nonlinear backend. Current is positive from converter to grid and active power is positive from DC to AC. No average-value converter or hidden settling model substitutes for the switching network.

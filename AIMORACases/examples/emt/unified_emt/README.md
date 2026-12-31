@@ -1,5 +1,7 @@
 # Unified EMT Workflow
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This example presents the same reduced feeder/inverter model as one compact
 high-level AIMORA workflow. It is intended for users who want to configure and
 run a study before learning individual nodal stamps.

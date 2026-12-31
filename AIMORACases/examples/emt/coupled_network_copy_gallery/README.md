@@ -1,6 +1,8 @@
 # Coupled Network and COPY Gallery
 
-This Julia-only gallery executes three related multiductor/line cases: an
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
+This gallery executes three related multiductor/line cases: an
 explicit four-phase coupled R–L matrix, a copied three-phase coupled R–L
 group, and a copied distributed transposed line.
 

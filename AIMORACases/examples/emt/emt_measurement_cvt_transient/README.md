@@ -1,5 +1,7 @@
 # Coupling-Capacitor Voltage-Transformer Transient Chain
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable synthetic case executes a CVT divider, tuned compensation reactor, suppression branch, electromagnetic unit, secondary burden, analog filter, exact sampler, causal delay, RMS and phasor estimators, and COMTRADE writer as one coupled product. The 5 ms source change reveals divider, compensation, electromagnetic, and digital-chain transients rather than replacing the CVT by an ideal ratio.
 
 ## Run

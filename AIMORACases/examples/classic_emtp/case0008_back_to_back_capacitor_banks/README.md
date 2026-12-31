@@ -1,5 +1,7 @@
 # Classic Case 0008 — Back-to-Back Capacitor Banks
 
+[All examples](../../README.md) · [Classic cases](../README.md) · [Source record](../SOURCE.md) · [Recorded outputs](outputs/)
+
 ## Purpose
 
 This three-phase case switches two delta-connected capacitor banks onto the

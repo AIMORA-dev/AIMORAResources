@@ -1,5 +1,7 @@
 # Cable Geometry Gallery
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This gallery compares four cable-constants configurations:
 
 - type 2, one dielectric layer;

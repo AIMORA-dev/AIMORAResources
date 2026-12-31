@@ -1,5 +1,7 @@
 # Specialized Switch-Type Gallery
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This gallery runs two stateful switch models:
 
 - a current-zero opening switch (type 3), which waits for current extinction

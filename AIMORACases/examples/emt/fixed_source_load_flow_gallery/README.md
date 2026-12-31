@@ -1,5 +1,7 @@
 # FIX SOURCE Load-Flow Gallery
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 Seventeen Julia-executed decks demonstrate AIMORA's steady-state `FIX SOURCE`
 preparation before a transient. The gallery covers:
 

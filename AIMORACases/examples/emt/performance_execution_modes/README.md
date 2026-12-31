@@ -1,5 +1,7 @@
 # Performance execution modes
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This public example records the equal-accuracy execution definitions and the accepted native-Linux tower crossover for deterministic serial CPU, sparse CPU, threaded independent batches, local-process independent batches, and the admitted native CUDA fixed-admittance batch.
 
 The small analytic solve is independently reproducible without the private solver. Larger rows are public workload definitions and reviewed aggregate results; they do not expose private kernels or claim speedup on another machine. CUDA is selected only at or above the measured 256-right-hand-side crossover on the recorded RTX 3060 profile. Unavailable modes return typed refusals, and explicit fallback occurs only before execution.

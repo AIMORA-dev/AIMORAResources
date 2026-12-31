@@ -1,5 +1,7 @@
 # Classic Case 0013 — Potential-Transformer Ferroresonance
 
+[All examples](../../README.md) · [Classic cases](../README.md) · [Source record](../SOURCE.md) · [Recorded outputs](outputs/)
+
 ## Purpose
 
 This case studies ferroresonance of a potential transformer connected to a

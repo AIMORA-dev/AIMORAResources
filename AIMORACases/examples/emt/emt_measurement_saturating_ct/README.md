@@ -1,5 +1,7 @@
 # Saturating and Remanent Current-Transformer Measurement Chain
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable synthetic case executes a magnetic-equivalent-circuit CT with two flux-continuous limbs, explicit turns, leakage, winding loss, a Tellinen hysteresis material, nonzero remanent flux, and explicit burden/cable branches. The coupled electrical and magnetic endpoint is solved at every 10 µs step before the accepted signal enters the production filter, sampler, delay, RMS, phasor, and COMTRADE chain.
 
 ## Run

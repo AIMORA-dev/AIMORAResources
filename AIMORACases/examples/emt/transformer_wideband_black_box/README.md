@@ -1,5 +1,7 @@
 # Passive Wideband Black-Box Transformer
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This generic product executes a passive twelve-port, twenty-four-state transformer realization over its declared 10 Hz–40 kHz response band. The stable real state matrix, explicit input/output maps, direct admittance, storage matrix, passivity margin, port order, and response hash are immutable preparation data. AIMORA advances the actual rational state through the production nonlinear nodal path for 1,000 fixed 10 µs steps at 100 Hz and applies one terminal-fault event at 5 ms.
 
 ## Run the example

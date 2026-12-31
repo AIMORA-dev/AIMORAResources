@@ -1,5 +1,7 @@
 # Nonlinear Network Discontinuity
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This AIMORA-authored instantaneous-EMT example couples a fixed ideal source, a series RLC companion, a passive shunt conductance, a fitted odd-symmetric ZnO current branch, and a switched current injection. It also executes an independent eight-node manufactured network whose exact solution is preserved across a real sparse-topology change. Both slices demonstrate the reusable physical residual/Jacobian contract and the private scaled safeguarded network solve without copying a proprietary ATP or PSCAD model.
 
 ## Model, units, and assumptions

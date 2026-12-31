@@ -1,5 +1,7 @@
 # Power-Droop Grid-Forming VSC
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This public synthetic case executes the extended switching-detailed VSC with active-power/frequency and reactive-power/voltage droop, a four-wire LCL filter and explicit neutral, exact sampled control and PWM, typed plant requests, unbalance and zero sequence, disturbances, commanded block/restart, and DC/AC energy accounting.
 
 The converter uses the canonical B200 four-leg two-level topology, selected D200 device state, S210 task boundaries, I200-compatible initialization, and the private production nonlinear backend. The grid-forming controller owns filtered power, oscillator angle and frequency, voltage-loop state, current limiting, anti-windup, and virtual impedance state. Four-wire execution owns the neutral R-L branch and reports neutral current and its KCL closure explicitly.

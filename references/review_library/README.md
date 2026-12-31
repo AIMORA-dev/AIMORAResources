@@ -1,5 +1,7 @@
 # AIMORA Rights-Aware Review Library
 
+[Rights by path](../../licensing.toml) · [Provenance records](../../provenance/)
+
 This index describes the local review library materialized under `.aimora/cache/references/review_library/`. It deliberately separates redistributable sources from files that the current user may access but AIMORA may not publish.
 
 ## Local private collections

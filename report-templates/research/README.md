@@ -1,3 +1,3 @@
 # Research Templates
 
-No report template is published in the initial scaffold. Future research templates require an executable `AIMORAReporting.jl` consumer, reproducibility metadata, renderer tests, and redistribution-compatible assets.
+Use the [reproducible research profile](../v1/research-reproducible.toml). Record the input revision, time step, assumptions and comparison metric with each figure. Publisher artwork requires separate permission.

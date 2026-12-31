@@ -1,5 +1,7 @@
 # Generic Bridge Topology Library
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This public synthetic case composes the accepted semiconductor-switch owner into diode and thyristor Graetz bridges, a complementary full bridge, step-down, step-up, and bidirectional choppers, a two-group polyphase rectifier, neutral-point-clamped and T-type legs, a flying-capacitor leg, and a two-cell cascaded H-bridge phase. One Graetz valve also selects the generic nonlinear junction-charge fidelity so the mixed network executes both the linear aggregate stamps and the private nonlinear nodal path.
 
 The source and load values are AIMORA-authored generic SI inputs with no manufacturer identity. Exact scheduled operations exercise complementary gate changes, block and restart, a stuck-open position and recovery, three-level redundant states, flying-capacitor charge, and opposite cascaded-cell polarities. The runner checks finite accepted state, aggregate terminal KCL, nonnegative passive storage and dissipation, exact split-checkpoint replay, and deterministic topology/state signatures.

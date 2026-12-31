@@ -1,5 +1,7 @@
 # Inductive Voltage-Transformer Measurement Chain
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable synthetic case executes a coupled two-winding inductive voltage transformer with explicit terminal resistance, inductance, burden, cable capacitance, analog conditioning, exact sampling, causal delay, RMS and fundamental-phasor estimation, deterministic restart, and synthetic COMTRADE output. A source magnitude event at 5 ms exposes the physical and digital transient path.
 
 ## Run

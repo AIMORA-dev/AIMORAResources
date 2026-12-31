@@ -1,5 +1,7 @@
 # Thirty-Two-Node Grey-Box Transformer Ladder
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable grey-box product executes a declared thirty-two-node physical R-L-C-G ladder between two external transformer terminals. Every branch owns its resistance and inductance, every represented node owns shunt capacitance and conductance, and internal nodes are condensed only for the external network solve while their accepted voltages and branch currents remain explicit outputs. The production path advances 1,000 fixed 10 µs steps at 100 Hz with a terminal fault at 5 ms.
 
 ## Run the example

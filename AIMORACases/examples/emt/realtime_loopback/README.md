@@ -1,5 +1,7 @@
 # Native-Linux Real-Code Loopback
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This public case executes one fixed-step scalar plant against an independently compiled AIMORA C controller through the version-one shared-library ABI. It uses an absolute monotonic 10 ms calendar for 100 steps, records every response/jitter sample, compares the closed-loop trace with the independent Julia formulation, and writes CSV plus SVG outputs.
 
 ## Run the example

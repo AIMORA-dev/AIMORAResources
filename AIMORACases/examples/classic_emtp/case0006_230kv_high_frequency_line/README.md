@@ -1,5 +1,7 @@
 # Classic Case 0006 — 230 kV High-Frequency Line
 
+[All examples](../../README.md) · [Classic cases](../README.md) · [Source record](../SOURCE.md) · [Recorded outputs](outputs/)
+
 ## Purpose
 
 This geometry case evaluates a 230 kV line at 500 kHz using the legacy

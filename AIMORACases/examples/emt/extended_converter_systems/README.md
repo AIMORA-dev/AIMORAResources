@@ -1,5 +1,7 @@
 # Extended Converter Systems
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This public AIMORA-authored case exposes the complete released converter family/fidelity boundary and executes one inspectable switching-detailed physical workflow through the public Engine API and explicitly activated production backend.
 
 The capability matrix contains every combination of the three released fidelity labels with all 22 standalone converter families and all five application compositions.

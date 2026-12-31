@@ -9,7 +9,7 @@ AIMORA is a coordinated multi-repository system. Each semantic responsibility ha
 | `AIMORA.jl` | Public engine, typed study/model/result contracts, open models, parsers, study orchestration, reports at the engine compatibility boundary |
 | `AIMORAPlatform` | Project, format, layout, service, visual, reporting, and symbol packages |
 | `AIMORAResources` | Public cases, catalogues, independent reference models, documentation, templates, teaching, provenance, redistributable reference material |
-| `AIMORAStudio` | Browser, desktop, and VS Code clients; TypeScript presentation and protocol clients only |
+| `AIMORAStudio` | Versioned message format for client applications |
 
 The public contributor workspace pins these repositories at reviewed revisions without copying their source, cases, or documentation between owners.
 

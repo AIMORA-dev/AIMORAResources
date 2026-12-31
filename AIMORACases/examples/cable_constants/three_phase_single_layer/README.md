@@ -1,5 +1,7 @@
 # Three-Phase Single-Layer Cable Constants
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This original AIMORA case defines three buried single-core cables, each with a
 metallic sheath and one insulation layer. The Julia cable-constants study
 builds geometry, internal/earth-return impedance, electrostatic admittance,

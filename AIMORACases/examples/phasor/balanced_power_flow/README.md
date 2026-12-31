@@ -1,5 +1,7 @@
 # Balanced AC Power Flow Examples (`REQ-PF-BALANCED-001`)
 
+[Study guide](../../../../docs/src/study-reference.md) · [Solver requirements](../../../../docs/src/solver-reference.md) · [Independent references](../../../../AIMORAReferenceModels/)
+
 This example demonstrates `AIMORA.BalancedPowerFlow` on:
 
 1. **IEEE 14-bus transmission system** solved with both full sparse polar Newton-Raphson (`:newton_raphson`) and Stott-Alsac Fast Decoupled Load Flow (`:fast_decoupled_xb`), including off-nominal taps, shunts, and generator reactive power limits.

@@ -1,5 +1,7 @@
 # Wound-Field Synchronous Machine
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable generic product executes a three-phase, explicit-neutral wound-field synchronous generator with field and d/q damper circuits, convex cross-saturation, shaft state, one command event, energy diagnostics, and exact checkpoint continuation.
 
 ## Model and limits

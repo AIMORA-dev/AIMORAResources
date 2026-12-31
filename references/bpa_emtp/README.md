@@ -1,5 +1,7 @@
 # BPAEMTPReference.jl
 
+[Classic cases](../../AIMORACases/examples/classic_emtp/) · [Comparison methodology](../../docs/src/validation.md)
+
 `BPAEMTPReference.jl` packages the historical Bonneville Power Administration Electromagnetic Transients Program as an external compiled reference for AIMORA. It is not part of AIMORA's production Julia simulation loop.
 
 The repository contains:

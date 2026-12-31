@@ -1,5 +1,7 @@
 # Synchronous Condenser
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable generic product executes a wound-field synchronous condenser with field and damper circuits, excitation task and limits, phase unbalance, a voltage-reference event, energy diagnostics, and exact checkpoint continuation.
 
 ## Model and limits

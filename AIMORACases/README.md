@@ -1,6 +1,6 @@
 # AIMORACases
 
-`AIMORACases` is the canonical source of public AIMORA examples and benchmark inputs. Documentation, package tests, and qualification systems should consume versioned cases instead of maintaining copies.
+Use these cases to investigate switching transients, transmission lines, equipment models and control behavior. Start with the [inverter](examples/emt/inverter/README.md) or compare the [ten worked cases](../GALLERY.md). Each case keeps its input, instructions and results together.
 
 ## Organization
 

@@ -1,6 +1,8 @@
 # Study Catalog and Scenario Data
 
-This Julia-only example is the orientation point for AIMORA's open engineering
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
+This example is the orientation point for AIMORA's open engineering
 core. It creates a project, case, scenario, inverter asset table, and EMT study
 settings, then compares the complete top-level study API catalog with the currently implemented study APIs. This is an API-maturity inventory, not an overall product-completion or EMT-capability percentage; accepted mechanisms inside `emt` are not counted as separate studies.
 

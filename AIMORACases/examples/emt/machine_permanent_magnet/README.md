@@ -1,5 +1,7 @@
 # Permanent-Magnet Synchronous Machine
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable generic product executes a salient permanent-magnet synchronous generator with three phases, explicit neutral, permanent flux, shaft state, a source-unbalance and torque event, energy diagnostics, and exact checkpoint continuation.
 
 ## Model and limits

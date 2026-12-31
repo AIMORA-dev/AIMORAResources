@@ -1,5 +1,7 @@
 # Double-Circuit Overhead Line Constants
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This study converts physical conductor geometry into phase and sequence
 impedance/capacitance matrices with Carson earth-return corrections.
 

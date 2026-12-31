@@ -1,5 +1,7 @@
 # External Three-Bus Unbalanced Feeder Adaptation
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This is a Julia-only EMT adaptation of the topology and selected public data
 in PowerModelsDistribution's OpenDSS `case3_unbalanced.dss`. It retains:
 

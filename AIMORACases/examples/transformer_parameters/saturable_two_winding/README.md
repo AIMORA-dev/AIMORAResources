@@ -1,5 +1,7 @@
 # Saturable Two-Winding Transformer Parameters
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This example uses typed winding and magnetizing data to generate the linear
 branch matrices that support a saturable transformer model.
 

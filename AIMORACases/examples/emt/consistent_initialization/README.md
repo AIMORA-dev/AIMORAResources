@@ -1,6 +1,8 @@
 # Consistent EMT Initialization and Mapped Case Sequencing
 
-This Julia-only example constructs a three-node R-L network directly at its declared 50 Hz equilibrium, evaluates both physical-frequency and timestep-matched harmonic formulations on a 10/50/70 Hz scan, initializes companion histories and complete runtime state with an explicit 500 μs probe timestep, imports one typed peak node-voltage operating quantity, and maps the accepted first-case state into a second isolated data case.
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
+This example constructs a three-node R-L network directly at its declared 50 Hz equilibrium, evaluates both physical-frequency and timestep-matched harmonic formulations on a 10/50/70 Hz scan, initializes companion histories and complete runtime state with an explicit 500 μs probe timestep, imports one typed peak node-voltage operating quantity, and maps the accepted first-case state into a second isolated data case.
 
 For the physical-frequency formulation, AIMORA solves
 

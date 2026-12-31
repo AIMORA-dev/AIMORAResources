@@ -1,5 +1,7 @@
 # Separately Fitted Mixed Route
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This public product demonstrates the required boundary for a route containing unlike propagation media. Its 1 km overhead and 500 m phase-mapped cable sections use one homogeneous-soil record, but each uniform segment receives its own coupled response, modal preparation, common-pole fit, continuous passivity certificate, and enforcement report. Layered-soil fitting remains covered independently rather than hidden in this route example.
 
 ## Run

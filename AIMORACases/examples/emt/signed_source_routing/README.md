@@ -1,6 +1,8 @@
 # Signed Source and Control Routing
 
-This Julia-only example shows how fixed-card source routing keeps direction
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
+This example shows how fixed-card source routing keeps direction
 separate from model selection. It includes ordinary sources, a type-17
 controlled source, a type-60 source, a first-order TACS filter, a controlled
 switch, and requested network/control outputs.

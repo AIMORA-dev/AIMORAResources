@@ -1,5 +1,7 @@
 # Deep-Bar Induction Machine
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable generic product executes a three-phase, explicit-neutral induction motor with four passive rotor branches rather than a scalar slip-resistance substitution, plus shaft state, an event, energy diagnostics, and exact checkpoint continuation.
 
 ## Model and limits

@@ -1,5 +1,7 @@
 # Type-18 Ideal Transformer
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This example demonstrates the fixed-card type-18 ideal-transformer source.
 The source constrains primary and secondary voltages without adding leakage
 impedance:

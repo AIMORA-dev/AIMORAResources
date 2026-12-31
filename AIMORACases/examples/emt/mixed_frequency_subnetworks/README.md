@@ -1,5 +1,7 @@
 # Mixed-Frequency Steady-State Subnetworks
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This case places a 50 Hz source/load pair and a 60 Hz source/load pair in two
 electrically disconnected subnetworks. AIMORA assigns frequency by connected
 component, solves both phasor networks, and initializes a single EMT trace

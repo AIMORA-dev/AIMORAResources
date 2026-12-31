@@ -1,5 +1,7 @@
 # Generic Fixed-Step Protection Products
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This public example executes five AIMORA-authored protection products through the canonical typed preparation, exact seven-stage protection task pipeline, public relay-element and logic owners, deterministic communication where declared, and a real three-pole fixed-step breaker connected to an EMT nodal network.
 
 The products cover radial phase/residual overcurrent with failure/reclose ownership, directional-distance line protection with an admitted incremental wave and permissive message, transformer/bus biased differential, machine/converter frequency-ROCOF, and DC differential/overcurrent logic. Each CSV and SVG exposes element assertion, trip command, physical contact state, and load-voltage collapse after the actual breaker contacts open. The summaries bind exact product and preparation signatures.

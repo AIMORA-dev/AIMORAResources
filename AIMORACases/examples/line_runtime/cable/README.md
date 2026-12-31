@@ -1,5 +1,7 @@
 # Coupled Cable Runtime
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 ## Model and limits
 
 This public example consumes the exact accepted generic three-single-core cable parameter and complete coupled fit artifacts. It executes the full six-port phase-domain state realization with sheath- and earth-return effects already retained by the admitted L200/L205 source rather than substituting a constant-parameter or independent-phase approximation.

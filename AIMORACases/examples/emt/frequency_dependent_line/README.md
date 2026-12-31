@@ -1,5 +1,7 @@
 # Frequency-Dependent Semlyen Line
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This example constructs a one-mode frequency-dependent transmission line from
 stable rational terms. A response term has the continuous form
 

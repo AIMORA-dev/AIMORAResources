@@ -1,5 +1,7 @@
 # Coupled Overhead-Line Fitting
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This AIMORA-authored public example converts one uniform three-phase L200 overhead segment into a complete shared-pole terminal scattering realization. It selects the smallest accepted order from 20, 40, 60, and 80 poles, continuously certifies global multiport passivity, records the physical-admittance effect of enforcement, and writes exact interchange and report artifacts.
 
 ## Run

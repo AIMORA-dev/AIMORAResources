@@ -1,5 +1,7 @@
 # Phasor DAE Kernel and Compositional Model Example
 
+[Study guide](../../../../docs/src/study-reference.md) · [Solver requirements](../../../../docs/src/solver-reference.md) · [Independent references](../../../../AIMORAReferenceModels/)
+
 This example demonstrates `AIMORA.PhasorDAEModelAPI`:
 
 1. Composing a classical single-machine-infinite-bus (`ClassicalSwingBusModel`) and an anti-windup limited lag (`LimitedLagModel`) into a `PhasorDAEProblem`.

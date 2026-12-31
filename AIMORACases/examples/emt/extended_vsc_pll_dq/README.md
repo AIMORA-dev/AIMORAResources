@@ -1,5 +1,7 @@
 # Synchronous PLL-dq Grid-Following VSC
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This public synthetic case executes the extended switching-detailed VSC with a synchronous-reference-frame PLL and current controller, a three-wire series-L filter, exact sampled control and PWM, typed plant requests, disturbances, commanded block/restart, sequence extraction, and DC/AC energy accounting.
 
 The case uses the canonical B200 two-level bridge, selected D200 device state, S210 task boundaries, I200-compatible initialization, and the private production nonlinear backend. Current is positive from converter to grid and active power is positive from DC to AC. The PLL estimates the positive-sequence angle and frequency; the dq loop maps the typed plant power request into a bounded current reference and applies explicit voltage limiting and anti-windup.

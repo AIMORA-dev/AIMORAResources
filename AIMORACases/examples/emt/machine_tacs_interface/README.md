@@ -1,5 +1,7 @@
 # Machine–TACS Signal Interface
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This focused Julia example shows how synchronous-machine state is transferred
 to TACS/control storage. It is useful when building excitation, governor, or
 machine-protection controls.

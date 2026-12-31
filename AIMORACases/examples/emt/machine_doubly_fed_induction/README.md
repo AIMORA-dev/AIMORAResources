@@ -1,5 +1,7 @@
 # Doubly Fed Induction Machine
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable generic product executes a wound-rotor induction generator with an explicit d/q rotor electrical port, positive-into-machine stator and rotor powers, shaft state, a source-unbalance and torque event, energy diagnostics, and exact checkpoint continuation.
 
 ## Model and limits

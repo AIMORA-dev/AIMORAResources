@@ -1,5 +1,7 @@
 # Classic Case 0010 — Parallel EHV Resonance
 
+[All examples](../../README.md) · [Classic cases](../README.md) · [Source record](../SOURCE.md) · [Recorded outputs](outputs/)
+
 ## Purpose
 
 This is a steady-state-only classic input: its deck timestep and transient

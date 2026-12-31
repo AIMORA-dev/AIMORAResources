@@ -1,5 +1,7 @@
 # Local Multirate and Partitioned EMT Network
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable Julia case executes one analytic passive two-region boundary and one explicitly declared eight-region local-multirate EMT network. The coupled network retains the same physical model owners used by monolithic instantaneous EMT: a source and feed, a Semlyen frequency-dependent history line, an instrument transformer and sampled measurement, a passive filter, a modern permanent-magnet machine, a switch-detailed converter leg and PWM task, a timed topology transition, and a terminal load.
 
 The eight regions communicate through seven oriented voltage/current ports. Their local steps use three exact commensurate rates. The 80 microsecond physical transition is both a topology event and a machine event; every region and interface rolls back together if a window fails. The runner checkpoints the accepted state at that transition and proves byte-stable result equality after a split restore, including line histories, machine state, measurement state, PWM scheduling, bridge state, topology, interface traces, and deterministic signatures.

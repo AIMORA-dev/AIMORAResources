@@ -1,5 +1,7 @@
 # Multi-Case Study Sequence
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 One input stream may contain several isolated studies. This example has:
 
 1. a 1 pu source feeding a voltage divider;

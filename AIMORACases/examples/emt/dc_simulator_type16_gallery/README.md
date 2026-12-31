@@ -1,6 +1,8 @@
 # Type-16 DC-Simulator Source Gallery
 
-This Julia-only gallery compares the fixed-field and comma-separated forms of
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
+This gallery compares the fixed-field and comma-separated forms of
 the two-card type-16 DC-simulator source. Both inputs must produce the same
 typed source rows, startup topology, initialization, and timestep behavior.
 

@@ -1,5 +1,7 @@
 # Two-Winding Short-Circuit Conversion
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This typed Julia example converts nameplate/test data into a passive two-winding
 transformer impedance/admittance representation and generated branch rows.
 

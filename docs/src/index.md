@@ -1,22 +1,33 @@
 # AIMORA
 
-**Analytical Integration for Multiphase Overvoltage and Response Analysis**
+![AIMORA power system simulation platform and the single-line diagram of the example inverter](https://raw.githubusercontent.com/AIMORA-dev/.github/e84a98a7073f727845ea4060b3dafb0c93cec9b2/profile/platform.svg)
 
-AIMORA is a Julia-native platform for power and energy systems. It combines open engineering interfaces with separately distributed production capabilities:
+AIMORA is a **power system simulation platform** for engineers studying electromagnetic transients. Build a network from equipment data, specify when an event occurs, and examine the voltages and currents that follow. A study can capture a capacitor bank switching operation, the arrival of a travelling wave or a converter responding to a new power command.
 
-- public study contracts, project schemas, models, cases, catalogs, and reporting boundaries;
-- an external compiled BPA EMTP reference for qualification, never for the production timestep loop.
+[Run your first simulation](getting-started.md) · [Browse example cases](example-catalog.md) · [Check study availability](study-reference.md)
 
-The authorized engine preserves the generated `aimora_bpa_emtp_replacement_v4` Julia-only regression set and adds separately bounded modern EMT owners for events, transactions, exact schedules, semiconductor fidelity, bridge topology, converter controls, extended converter systems, initialization, snapshots, lines, transformers, machines, measurements, protection, surges, multirate execution and optional DASSL-class average/passive integration. Each chapter states its exact accepted boundary; this does not imply completion of the broader planned EMT platform, power flow, short circuit, arc flash, unified phasor dynamics, optimization, graphical workflows, universal ATP/PSCAD equivalence or certification.
+## A first study in converter control
 
-## Repositories
+A 1 MVA inverter feeds a balanced 4.16 kV grid through a series filter. At 50 ms the active power command increases from 0.45 to 0.85 pu. The controller briefly delivers more power than requested. The highest recorded sample is **0.86531 pu at 51.30 ms**.
 
-| Repository | Visibility | Purpose |
-|---|---:|---|
-| [AIMORA.jl](https://github.com/AIMORA-dev/AIMORA.jl) | Public | Open engine contracts and package entrypoint |
-| [AIMORAResources/references/bpa_emtp](https://github.com/AIMORA-dev/AIMORAResources/tree/main/references/bpa_emtp) | Public | Compiled historical reference |
-| [AIMORAResources/AIMORACases](https://github.com/AIMORA-dev/AIMORAResources/tree/main/AIMORACases) | Public | Versioned examples and benchmark inputs |
-| [AIMORAResources/AIMORACatalogs](https://github.com/AIMORA-dev/AIMORAResources/tree/main/AIMORACatalogs) | Public | Open equipment data and study facets |
-| [AIMORAResources/AIMORAReferenceModels](https://github.com/AIMORA-dev/AIMORAResources/tree/main/AIMORAReferenceModels) | Public | Independent analytical and manufactured scientific checks |
+![Active power during the step and a magnified view of the decay toward the 0.85 pu setpoint](https://raw.githubusercontent.com/AIMORA-dev/.github/e84a98a7073f727845ea4060b3dafb0c93cec9b2/profile/response.svg)
 
-Installation and licensing information for production capabilities is published through the product distribution channel.
+The left panel shows the rise. The right panel expands the vertical scale to show the overshoot. Both use selected samples from the same [public data file](https://github.com/AIMORA-dev/AIMORAResources/blob/5c4c791d6bc0278a43962ff109e6b8f85cad67f0/AIMORACases/examples/emt/inverter/outputs/inverter_timeseries.csv). The [worked example](getting-started.md) explains the model assumptions, numerical error and how to repeat the calculation.
+
+## Choose a workflow
+
+| Task | Start with |
+| --- | --- |
+| Define a network, an event sequence and the channels to record | [Engineering workflow](professional-workflow.md) and [input cards](deck-card-reference.md) |
+| Select equipment representations and check their limits | [Models](model-reference.md) and [equipment catalogs](cases-and-catalogs.md) |
+| Compare an output with an analytical solution or a historical case | [Numerical evidence](results-and-validation.md) and [case gallery](https://github.com/AIMORA-dev/AIMORAResources/blob/main/GALLERY.md) |
+| Trace a result to the original case and settings | [Results and reporting](results-and-reporting.md) |
+| Integrate the platform into an existing application | [Architecture](architecture-reference.md) and [public API](api.md) |
+
+## What can I run?
+
+The public package includes the inverter example, project data structures, validation tools and model descriptions. A production solver is required for many network calculations. Use the [study catalog](study-reference.md) for maturity, the [solver reference](solver-reference.md) for available operations and the [access guide](https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md) for research and industry terms.
+
+Historical BPA EMTP calculations serve as external comparisons for selected cases. The scope of the `aimora_bpa_emtp_replacement_v4` regression set is limited to the cases it covers. See [validation](validation.md) for how AIMORA distinguishes a reference comparison from an independently derived solution.
+
+*AIMORA stands for Analytical Integration for Multiphase Overvoltage and Response Analysis.*

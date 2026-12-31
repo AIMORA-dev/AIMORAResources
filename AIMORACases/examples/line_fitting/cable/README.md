@@ -1,5 +1,7 @@
 # Coupled Cable Fitting
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This AIMORA-authored public example converts one uniform three-single-core L200 cable segment into a complete shared-pole terminal scattering realization. It selects the smallest accepted order, preserves every coupling term, continuously certifies global passivity, and exposes fit and enforcement error in both wave and physical-admittance domains.
 
 ## Run

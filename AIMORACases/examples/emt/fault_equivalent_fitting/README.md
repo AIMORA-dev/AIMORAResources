@@ -1,5 +1,7 @@
 # Fault Generator-Equivalent Fitting
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This static preparation example fits one passive generator equivalent per
 sequence-network node. For network admittance \(Y_n\) and diagonal generator
 admittance \(Y_g\), AIMORA solves

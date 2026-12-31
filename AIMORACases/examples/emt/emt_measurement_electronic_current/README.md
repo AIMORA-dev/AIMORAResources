@@ -1,5 +1,7 @@
 # Electronic Current-Sensor Measurement Chain
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable synthetic case executes an explicit series-loading electronic current sensor, passive continuous-time transducer state, accepted-step analog filtering, exact sampling, deterministic delay, clipping/quantization policy, causal estimators, checkpoint state, and synthetic COMTRADE output. The source event at 5 ms tests that loading, transducer, filter, and delayed outputs remain ordered and restartable.
 
 ## Run

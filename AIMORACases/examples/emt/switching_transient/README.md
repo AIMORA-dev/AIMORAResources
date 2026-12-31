@@ -1,5 +1,7 @@
 # Timed Switching Transient
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This example demonstrates a scheduled topology change in the production Julia
 EMT loop. A normally open tie switch closes between two buses.
 

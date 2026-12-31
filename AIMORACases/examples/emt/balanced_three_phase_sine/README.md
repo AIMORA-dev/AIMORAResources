@@ -1,5 +1,7 @@
 # Balanced Three-Phase Sine Sources
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This example creates three 50-Hz voltage sources separated by 120 electrical
 degrees:
 

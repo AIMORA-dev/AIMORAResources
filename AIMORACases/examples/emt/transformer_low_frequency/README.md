@@ -1,5 +1,7 @@
 # Low-Frequency Terminal-Matrix Transformer
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable generic product executes one explicitly selected coupled low-frequency transformer terminal matrix through AIMORA's production nonlinear nodal path. The model retains its complete resistance, leakage-inductance, terminal-capacitance, dielectric-conductance, and mutual-coupling matrices. It advances 1,000 fixed 10 µs steps at 100 Hz, applies one terminal fault at 5 ms through the apparatus event contract, accepts state only after network convergence, and repeats the second half from a typed midpoint checkpoint.
 
 ## Run the example

@@ -1,12 +1,12 @@
 # AIMORA Professional User Manual
 
-This manual is the canonical user-facing entry point for AIMORA’s public engineering platform. It is organized by workflow rather than repository internals and is intended to provide the same kinds of answers engineers expect from mature simulation products: what a model represents, which study can use it, which data are required, how to run a case, which results are produced, how to judge numerical quality, and where the validity limits are.
+Use this manual to choose a model, prepare a case and interpret its results. Begin with the public inverter study. For network simulations, check the study status and solver requirements before preparing the input deck.
 
 ## Documentation map
 
 | Need | Reference |
 | --- | --- |
-| Install and initialize an authorized workspace | [Getting started](getting-started.md) |
+| Run the public inverter example | [Getting started](getting-started.md) |
 | Understand package and private/public boundaries | [Architecture](architecture.md) and [Architecture reference](architecture-reference.md) |
 | Select a study and confirm whether it is implemented | [Study reference](study-reference.md) |
 | Select an accepted electrical or control model and identify planned boundaries | [Model reference](model-reference.md) |

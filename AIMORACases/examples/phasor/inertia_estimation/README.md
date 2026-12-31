@@ -1,5 +1,7 @@
 # Regional Inertia Estimation — Independent PMU Data Pilot Example
 
+[Study guide](../../../../docs/src/study-reference.md) · [Solver requirements](../../../../docs/src/solver-reference.md) · [Independent references](../../../../AIMORAReferenceModels/)
+
 Demonstrates `AIMORA.InertiaEstimationStudy` on deterministic 20 ms synthetic PMU measurements (from `AIMORAReferenceModels.simulate_regional_frequency_truth`) across:
 
 1. Disturbance integral-swing and quadratic frequency fitting.

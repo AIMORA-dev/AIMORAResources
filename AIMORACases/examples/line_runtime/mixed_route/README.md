@@ -1,5 +1,7 @@
 # Coupled Mixed-Route Runtime
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 ## Model and limits
 
 This public example executes an overhead segment followed by a cable segment as two separate complete coupled runtimes. The transition explicitly maps the overhead `a,b,c` receiving nodes into the cable fit's `c,a,b` sending order through shared physical junction nodes; no length-averaged uniform route or hidden lower-fidelity line is created.

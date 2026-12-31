@@ -1,5 +1,7 @@
 # Tabulated and Analytic Source Program
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This example combines two input mechanisms used by an EMT source loop:
 
 - a CSV time table, linearly interpolated between samples;

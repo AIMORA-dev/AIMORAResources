@@ -1,5 +1,7 @@
 # Finite Active Negative-Resistance R–L Branch
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This example demonstrates a physically active series R–L branch with
 \(R=-0.5\ \Omega\) and a 1 Ω inductive reactance at 60 Hz, corresponding to
 \(L=1/(2\pi 60)=2.6526\ \mathrm{mH}\). Negative resistance supplies energy,

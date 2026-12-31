@@ -1,5 +1,7 @@
 # Transmission Fault Switching
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This larger three-phase example combines distributed-line behavior, a fault
 connection, and breaker timing. It demonstrates how a study can request many
 waveform channels from one Julia deck execution.

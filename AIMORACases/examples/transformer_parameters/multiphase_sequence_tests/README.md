@@ -1,5 +1,7 @@
 # Multiphase Transformer Sequence Tests
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This typed BCTRAN-style example converts positive- and zero-sequence
 short-circuit test data into a full three-phase terminal representation.
 

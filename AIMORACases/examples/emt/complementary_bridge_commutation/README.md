@@ -1,6 +1,8 @@
 # Complementary Bridge Commutation
 
-This Julia-only example drives one reusable AIMORA half-bridge with exact trailing-edge PWM and solves its coupled resistive-inductive load at a one-microsecond EMT step. The upper and lower positions are IGBTs with natural antiparallel-diode paths, finite on-state voltage, series-RC snubbers, a complementary gate interlock, and two microseconds of commutation dead time. The public bridge owner—not the example—decides the gate sequence and applies every due turn-off before any same-time turn-on.
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
+This example drives one reusable AIMORA half-bridge with exact trailing-edge PWM and solves its coupled resistive-inductive load at a one-microsecond EMT step. The upper and lower positions are IGBTs with natural antiparallel-diode paths, finite on-state voltage, series-RC snubbers, a complementary gate interlock, and two microseconds of commutation dead time. The public bridge owner—not the example—decides the gate sequence and applies every due turn-off before any same-time turn-on.
 
 The positive DC terminal is held at 400 V and the negative terminal is the reference node. The midpoint supplies an 8 Ω, 1 mH series R-L load. Device terminal current is positive from each switch's DC-side terminal toward its AC-side terminal, load current is positive from the bridge midpoint to the negative rail, and reported energy is in joules. The 20 µs carrier uses 50% duty. During each commanded transition, both applied gates must remain off for the configured dead time; the inductive current then transfers naturally through an antiparallel diode rather than violating the complementary interlock.
 

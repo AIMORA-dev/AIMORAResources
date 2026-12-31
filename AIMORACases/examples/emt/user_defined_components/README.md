@@ -1,5 +1,7 @@
 # Native User-Defined Components
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This AIMORA-authored public example implements three native Julia component types outside the Engine repository, registers their exact package UUID, namespace, semantic type/version, API version, implementation symbol, and SHA-256 content identity explicitly, binds them to callback-free `AIMORAProject.ExtensionDeclaration` records, and executes them through the existing private numerical owners. Project data contains no source text, closure, module path, library path, `eval` input, loading instruction, or private repository metadata.
 
 ## Components and equations

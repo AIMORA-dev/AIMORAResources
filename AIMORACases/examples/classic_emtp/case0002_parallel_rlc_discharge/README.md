@@ -1,5 +1,7 @@
 # Classic Case 0002 — Parallel RLC Discharge
 
+[All examples](../../README.md) · [Classic cases](../README.md) · [Source record](../SOURCE.md) · [Recorded outputs](outputs/)
+
 ## Purpose
 
 This case starts with an energized capacitor and closes a switch at 0.5 ms,

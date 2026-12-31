@@ -1,6 +1,8 @@
 # RLC Energization
 
-This canonical Julia-only EMT case energizes a shunt capacitor through a series
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
+This EMT case energizes a shunt capacitor through a series
 resistance and inductance. It is the best starting point for understanding
 timestep selection and RLC companion models.
 

@@ -4,6 +4,20 @@ AIMORA uses typed study descriptors so roadmap breadth is visible without confus
 
 The catalogue count measures top-level callable study APIs, not overall AIMORA completion. The accepted model, event, solver, restart, converter, machine, line, transformer, control, and validation mechanisms inside `emt` increase EMT capability without creating separate top-level study IDs.
 
+## Capability guide
+
+| Study | Public starting point | Execution and checks |
+| --- | --- | --- |
+| Converter current control | [Inverter walkthrough](getting-started.md) | Public average-value simulation. Compare with the [analytical response](https://github.com/AIMORA-dev/AIMORA.jl/blob/main/VERIFICATION.md). |
+| Network transients | [Ten worked cases](https://github.com/AIMORA-dev/AIMORAResources/blob/main/GALLERY.md) | Inspect archived traces directly. Network runs require the corresponding solver capability. |
+| Lines and cables | [Line parameters](wideband-line-parameters.md) | Use the [solver reference](solver-reference.md) to check geometry and frequency support. |
+| Power flow | [Balanced networks](balanced-power-flow.md) and [DC networks](dc-power-flow.md) | Public case checks and independent calculations. Verify backend availability before requesting a network solution. |
+| Short circuit and protection | [Fault study](short-circuit-iec.md) and [coordination](protection-coordination.md) | Check study assumptions, input duties and the installed backend. Published examples do not establish compliance. |
+| Client applications | [Interface architecture](architecture-reference.md) | The public Studio repository provides the message format. |
+
+Record the exact model and solver revisions alongside each result. The inventory below reports study status for the documentation build.
+
+
 ## Maturity is part of the numerical contract
 
 | Status | User meaning | Required behavior |

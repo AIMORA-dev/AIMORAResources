@@ -1,5 +1,7 @@
 # Magnetic-Equivalent-Circuit Transformer
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable product executes one unified magnetic-equivalent-circuit transformer with explicit electrical windings, leakage matrices, terminal capacitance, dielectric conductance, magnetic continuity, winding turns, branch geometry, and a nonlinear piecewise material law. AIMORA advances the coupled algebraic and accepted magnetic state through the production nonlinear nodal path for 1,000 fixed 10 µs steps at 100 Hz. A terminal fault is localized at 5 ms and the second half is replayed from a typed midpoint checkpoint.
 
 ## Run the example

@@ -1,6 +1,8 @@
 # Source Waveform Gallery
 
-This Julia-only gallery plots the source families available to EMT workflows:
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
+This gallery plots the source families available to EMT workflows:
 
 - sinusoid and cosine;
 - constant/DC;

@@ -1,70 +1,41 @@
-# AIMORAResources
+# AIMORA resources
 
-`AIMORAResources` is the canonical public owner for AIMORA cases, catalogues, independent reference models, documentation, report templates, teaching material, provenance, and redistributable scientific-reference content.
+[![Resources CI](https://github.com/AIMORA-dev/AIMORAResources/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AIMORA-dev/AIMORAResources/actions/workflows/ci.yml)
+[Engineering manual](https://aimora-dev.github.io/AIMORAResources/) · [Case gallery](GALLERY.md) · [Study availability](docs/src/study-reference.md) · [Licensing](licensing.toml)
 
-## Repository map
+Explore how power systems respond to switching, faults and control changes. Each worked case connects an engineering question to its inputs, assumptions and recorded outputs.
 
-| Path | Purpose |
+## Start with a waveform
+
+![Inverter active power rises past 0.85 pu and settles after a change in the power command](https://raw.githubusercontent.com/AIMORA-dev/.github/main/profile/response.svg)
+
+The [public inverter example](AIMORACases/examples/emt/inverter/) reaches 0.86531 pu at 51.30 ms. [Repeat the calculation](docs/src/getting-started.md), inspect the [recorded samples](AIMORACases/examples/emt/inverter/outputs/inverter_timeseries.csv) or compare [five control settings](https://github.com/AIMORA-dev/AIMORA.jl/blob/main/VERIFICATION.md) against an analytical response.
+
+## Find engineering material
+
+| Task | Resource |
 | --- | --- |
-| `AIMORACases/` | Versioned executable public examples and case catalogue |
-| `AIMORACatalogs/` | Public engineering catalogues and catalogue APIs |
-| `AIMORAReferenceModels/` | Independent public analytical/manufactured reference models |
-| `docs/` | Documenter-based professional user, engineering, and developer manual |
-| `report-templates/` | Versioned declarative report profiles and licence metadata |
-| `examples/reporting/` | Public semantic-reporting fixtures and claim boundaries |
-| `provenance/` | Source, transformation, and rights records |
-| `references/` | Tracked redistributable reference source and exact external-package pins |
-| `teaching/` | Teaching material and lawful educational assets |
+| Select a study and check solver requirements | [Case catalog](AIMORACases/examples/catalog.toml) · [Examples](AIMORACases/examples/) |
+| Look up equipment ratings and study parameters | [Equipment catalogs](AIMORACatalogs/) |
+| Check a formulation independently | [Reference models](AIMORAReferenceModels/) |
+| Inspect historical comparisons | [BPA EMTP reference](references/bpa_emtp/) |
+| Build an engineering report | [Report profiles](report-templates/) · [Worked report](examples/reporting/complete_report/) |
+| Prepare a laboratory exercise | [Teaching material](teaching/) |
+| Trace data sources and permissions | [Provenance](provenance/) · [Licenses by path](licensing.toml) |
 
-## Professional documentation
+## Reproduce a case
 
-Start at:
+Place [AIMORA.jl](https://github.com/AIMORA-dev/AIMORA.jl) beside this repository. From the repository root, use a fresh destination for the example output.
 
-```text
-docs/src/professional-manual.md
+```sh
+julia --startup-file=no AIMORACases/examples/emt/inverter/run.jl inverter-output
 ```
 
-The manual covers architecture, accepted public model families with planned boundaries labelled, implemented and planned studies, deck-card families, registered cases through their canonical per-case READMEs, solver availability and diagnostics, result interpretation, semantic reporting, troubleshooting, source coverage, and terminology.
+This writes a CSV, two plots and a summary. For network cases, confirm the required capabilities in the [solver guide](docs/src/solver-reference.md). Recorded results are available even when a calculation requires a production license.
 
-Build and check it with:
+## Contribute and cite
 
-```bash
-julia --startup-file=no docs/check_content.jl
-make -C docs build
-```
-
-## Public cases
-
-`AIMORACases/examples/catalog.toml` is the machine-readable case index. Each released case owns a substantive README, Julia entry point, input, local Makefile, canonical outputs, and provenance.
-
-```bash
-cd AIMORACases
-make check
-make test
-make example
-```
-
-Run one case:
-
-```bash
-make -C AIMORACases/examples/emt/rlc_energization run
-```
-
-The engine repository intentionally does not duplicate examples.
-
-## Report templates
-
-The versioned template inventory is:
-
-```text
-report-templates/v1/manifest.toml
-```
-
-Profiles cover general engineering, reproducible research, qualification, education, EMT, line/cable constants, transformer parameters, and combined reports. Templates own structure and required semantic roles, not engineering equations or result transformations.
-
-## Reporting example
-
-`examples/reporting/complete_report/` documents the complete typed-result-to-publication lifecycle implemented by `AIMORAPlatform/AIMORAReporting`. Its manufactured fixture validates reporting behavior only and is not a numerical-solver qualification claim.
+Follow the [documentation build guide](docs/), [contribution terms](CONTRIBUTING.md) and [citation metadata](CITATION.cff). Include the case path, input revision, time step, analysis window and the version of the engine you used.
 
 ## Scientific and rights boundary
 

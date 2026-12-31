@@ -1,5 +1,7 @@
 # Linear Current-Transformer Measurement Chain
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable synthetic case executes a two-winding linear current-transformer apparatus, explicit series-RL and shunt-capacitance burden and cable branches, and the production analog filter, exact sampler, causal delay, sliding RMS, fundamental phasor, and deterministic COMTRADE path. The source changes at 5 ms, every physical step runs through the private nonlinear nodal backend, and the second half is replayed from an exact coupled checkpoint.
 
 ## Run

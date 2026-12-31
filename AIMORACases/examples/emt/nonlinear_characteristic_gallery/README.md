@@ -1,5 +1,7 @@
 # Nonlinear Characteristic Gallery
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This example prepares three physical curves used by nonlinear EMT devices:
 
 - a current–flux saturation curve obtained by integrating incremental

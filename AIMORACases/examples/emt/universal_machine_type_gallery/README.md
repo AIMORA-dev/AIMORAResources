@@ -1,6 +1,8 @@
 # Universal and Detailed Machine Gallery
 
-This Julia-only example runs every shippable universal-machine and detailed
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
+This example runs every shippable universal-machine and detailed
 synchronous-machine deck promoted from AIMORA's validation corpus. It contains
 29 canonical input decks, executes each through its production timestep owner,
 and writes a complete time-series CSV plus an SVG waveform for every case. A

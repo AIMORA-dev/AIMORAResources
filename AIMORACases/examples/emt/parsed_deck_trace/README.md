@@ -1,5 +1,7 @@
 # Small Parsed-Deck EMT Trace
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This is an end-to-end deck tutorial: write readable deck rows, parse and
 validate them, run a fixed-step EMT simulation, and generate AIMORA report
 artifacts. It also demonstrates the fixed-card grounded-scalar reference form,

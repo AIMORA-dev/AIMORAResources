@@ -1,5 +1,7 @@
 # Fixed-Step CPU Timing
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This example measures whether a Julia inverter step can execute within a
 20-microsecond budget. It is a software timing study, not a claim of hard
 real-time hardware qualification.

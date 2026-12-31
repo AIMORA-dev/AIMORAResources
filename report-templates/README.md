@@ -1,6 +1,8 @@
 # AIMORAReportTemplates
 
-`AIMORAReportTemplates` is the minimal Layer-B owner reserved for research, education, and commercial semantic-report templates, TeX classes/styles, themes, localization, examples, schemas, and per-asset licences. The scaffold publishes no template or third-party asset and therefore makes no publisher, standard, client, or commercial-document claim.
+Choose a [versioned profile](v1/manifest.toml) for the report. The profile specifies required sections, review information and output formats. It does not recalculate electrical results.
+
+Start with the [engineering profile](v1/engineering-standard.toml), [EMT study](v1/emt-study.toml), [research record](v1/research-reproducible.toml) or [laboratory report](v1/education-laboratory.toml). See the [complete reporting example](../examples/reporting/complete_report/) for a worked fixture.
 
 ## Licence
 

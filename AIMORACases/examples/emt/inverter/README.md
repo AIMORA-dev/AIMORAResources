@@ -1,8 +1,8 @@
 # Standalone Grid-Following Inverter
 
-This dependency-light example exercises AIMORA's open Julia inverter model
-without constructing a full network deck. It is the quickest introduction to a
-stateful fixed-step model.
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
+Use this case to measure how quickly an inverter responds to a change in active power demand. The average-value model runs independently of the network solver. Compare the [recorded samples](outputs/inverter_timeseries.csv) with the [analytical response](https://github.com/AIMORA-dev/AIMORA.jl/blob/main/VERIFICATION.md).
 
 ## Model, units, and assumptions
 
@@ -16,7 +16,7 @@ make run
 
 ## Outputs
 
-- `inverter_timeseries.csv`: time, terminal voltage/current, and P/Q channels.
+- `inverter_timeseries.csv`: time, current components, active and reactive power, and their references.
 - `inverter_power.svg`: active and reactive power waveform.
 - `inverter_current.svg`: current waveform.
 - `summary.json`: final values and runtime.
@@ -26,4 +26,4 @@ reported P/Q should transition smoothly rather than jump instantaneously.
 
 ## Interpretation
 
-Use the current plot to see the controller state respond to the reference transition and the power plot to check the direction and settling of P and Q. A finite transition is expected because the current command is dynamic. This demonstrates the public state-update API; it is not yet a switch-detailed converter or grid-fault benchmark.
+Use the current plot to see the controller state respond to the reference transition and the power plot to check the direction and settling of P and Q. A finite transition is expected because the current command is dynamic. The 0.85 pu command produces a sampled peak of 0.865314 pu at 51.30 ms. The result applies to this average-value model only.

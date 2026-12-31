@@ -1,5 +1,7 @@
 # Classic Case 0009 — Capacitor-Switch Restrike
 
+[All examples](../../README.md) · [Classic cases](../README.md) · [Source record](../SOURCE.md) · [Recorded outputs](outputs/)
+
 ## Purpose
 
 This variation of the back-to-back bank system opens phase A and then restrikes

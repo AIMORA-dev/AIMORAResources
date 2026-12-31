@@ -1,5 +1,7 @@
 # Battery precharge, reversal and grid disturbance
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This generic instantaneous EMT example connects an 800 V, 50 Ah constant-OCV pack to a 1 mF DC link. The pack resistance is 0.6 Ω, the initial SOC is 0.60, and the temperature boundary is fixed at 25 °C. During precharge the converter is isolated. A 59.4 Ω series precharge resistor limits inrush, and the main contactor closes on the first accepted tick at or above 760 V.
 
 The accepted precharge voltage initializes the grid-connected, two-level switching-detailed converter with a series-L filter, a PLL current controller and a 1 kΩ reference resistor from each DC rail to ground. The case requests −45 kW for charging, then +30 kW for discharge at 60 ms after close. The 400 V line-to-line RMS, 50 Hz grid source falls to 55% of nominal from 100 to 120 ms after close. The default step is 2 µs and the carrier is 10 kHz.

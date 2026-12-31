@@ -1,5 +1,7 @@
 # IEEE 9-Bus RMS Transient Stability Example
 
+[Study guide](../../../../docs/src/study-reference.md) · [Solver requirements](../../../../docs/src/solver-reference.md) · [Independent references](../../../../AIMORAReferenceModels/)
+
 This example demonstrates `AIMORA.RMSDynamics` on the canonical 60 Hz IEEE 9-bus WSCC 3-machine test system:
 
 1. Solves the balanced AC power flow (`AIMORA.BalancedPowerFlow`) to obtain a verified `BalancedOperatingPointResult`.

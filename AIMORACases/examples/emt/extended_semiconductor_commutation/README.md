@@ -1,5 +1,7 @@
 # Generic Extended Semiconductor Commutation
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This executable public case exercises AIMORA's generic recovered-charge, nonlinear-junction-charge, event-energy-map, and passive two-stage thermal components through the public `PowerSemiconductorSwitch` interface and an explicitly activated production backend.
 
 The parameters are synthetic and have no manufacturer identity. The case demonstrates deterministic charge depletion, displacement current, nondecreasing accepted dissipated energy, and bounded passive temperature; it does not claim arbitrary SPICE or encrypted-model compatibility, manufacturer prediction, destructive failure, lifetime, standard conformance, ATP/PSCAD equivalence, or certification.

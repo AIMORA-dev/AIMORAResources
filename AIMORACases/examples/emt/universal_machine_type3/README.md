@@ -1,5 +1,7 @@
 # Universal Machine Type 3
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This example runs a three-phase induction-machine case through AIMORA's
 universal-machine deck intake, initialization, network coupling, and reporting
 path.

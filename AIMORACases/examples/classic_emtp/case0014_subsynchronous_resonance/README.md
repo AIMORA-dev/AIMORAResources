@@ -1,5 +1,7 @@
 # Classic Case 0014 — Subsynchronous Resonance
 
+[All examples](../../README.md) · [Classic cases](../README.md) · [Source record](../SOURCE.md) · [Recorded outputs](outputs/)
+
 ## Purpose
 
 This is the IEEE second benchmark-style self-excitation problem with 55%

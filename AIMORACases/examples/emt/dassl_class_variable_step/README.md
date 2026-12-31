@@ -1,5 +1,7 @@
 # Optional DASSL-Class Variable-Step EMT
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable Julia case demonstrates AIMORA's explicitly selected variable-step, variable-order implicit DAE mode without changing the fixed-step EMT default. It executes the same canonical public physical owners through the private production backend; the public package retains only solver selection, settings, readiness/refusal, result, diagnostics, and snapshot contracts.
 
 The passive slice contains a finite Thevenin source and one series R-L-C branch. It publishes requested-grid dense output, KVL/charge/stored-energy checks, and exact portable split/restart identity. The nonlinear slice combines a capacitor, conductance, cubic current law, and an exact closing/opening resistance switch; left and right transition states prove that dense output does not cross either discontinuity. The machine slice executes the admitted wound-field electromagnetic flux, single-mass shaft, one source event, and two exact sampled-control releases. A separate ideal-transformer constraint proves typed readiness refusal for an owner outside the frozen admission matrix.

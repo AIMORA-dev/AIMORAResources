@@ -1,5 +1,7 @@
 # Reproducible Switching Ensemble
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This example varies a breaker closing instant systematically across seven EMT
 energizations. The opening instant depends on the sampled closing instant:
 

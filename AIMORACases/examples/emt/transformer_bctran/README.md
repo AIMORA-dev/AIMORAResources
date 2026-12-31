@@ -1,5 +1,7 @@
 # BCTRAN-Style Multiwinding Transformer
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable product executes a generic three-phase, three-winding BCTRAN-style terminal representation. Nine ordered physical terminals retain complete symmetric resistance, leakage-inductance, shunt, and mutual-coupling matrices reconstructed with explicitly zero declared pair-test residuals. The production nonlinear nodal path advances 1,000 fixed 10 µs steps at 100 Hz and applies a terminal fault at 5 ms through the stable apparatus event order. No lower-fidelity scalar or ideal-transformer substitute is used.
 
 ## Run the example

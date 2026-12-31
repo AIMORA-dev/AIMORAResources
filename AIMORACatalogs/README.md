@@ -1,5 +1,7 @@
 # AIMORACatalogs
 
+[Generic equipment](catalogs/generic/) · [Usage examples](examples/) · [Study cases](../AIMORACases/)
+
 `AIMORACatalogs` provides open, versioned equipment data for AIMORA. Each asset has common nameplate data and separate study facets, allowing a GUI to show ETAP-style tabs without duplicating scientific definitions.
 
 ```julia

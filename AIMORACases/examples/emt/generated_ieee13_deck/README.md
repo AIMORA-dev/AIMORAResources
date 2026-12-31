@@ -1,5 +1,7 @@
 # Generated IEEE 13-Node-Style Deck
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This example demonstrates AIMORA's readable section-based deck syntax on a
 small feeder with IEEE 13-node-style bus names. It parses the network, validates
 the resulting model, exports bus and element tables, and runs a short Julia EMT

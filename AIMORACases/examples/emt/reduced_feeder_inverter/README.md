@@ -1,5 +1,7 @@
 # Reduced Feeder with Inverter
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This example couples the open inverter model to a reduced two-node feeder and
 compares four operating points in Julia: baseline, light load, heavy load, and
 a larger reactive-power command. The companion `unified_emt` example shows one

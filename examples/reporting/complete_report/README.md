@@ -1,5 +1,7 @@
 # Complete Semantic Reporting Example
 
+[Template inventory](../../../report-templates/v1/manifest.toml) · [Results and reporting](../../../docs/src/results-and-reporting.md)
+
 This public example documents the reporting lifecycle implemented by `AIMORAPlatform/AIMORAReporting`. It uses a deterministic manufactured result fixture so the example can exercise result binding, tables, figures, QA, review, approval, freeze, and rendering without becoming a new numerical-solver claim.
 
 ## Purpose

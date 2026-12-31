@@ -1,5 +1,7 @@
 # Virtual-Synchronous Grid-Forming VSC
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This public synthetic case executes the extended switching-detailed VSC with virtual inertia, damping, impedance and current filtering, a four-wire LCL filter and explicit neutral, exact sampled control and PWM, typed plant requests, unbalance and zero sequence, disturbances, commanded block/restart, and DC/AC energy accounting.
 
 The converter uses the canonical B200 four-leg two-level topology, selected D200 device state, S210 task boundaries, I200-compatible initialization, and the private production nonlinear backend. Generic non-standard protection bounds keep the demonstration inside its declared voltage, current, and frequency domain while the swing equation, virtual impedance, voltage loop, and current limit remain fully active. Four-wire execution owns the neutral R-L branch and reports neutral current and its KCL closure explicitly.

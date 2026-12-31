@@ -1,5 +1,7 @@
 # Multi-Mass Controlled Machine
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable generic product executes an eight-mass wound-field synchronous machine with compliant shaft sections, excitation, governor and stabilizer tasks, limiter state, phase unbalance, a voltage-reference event, angular-momentum and energy diagnostics, and exact checkpoint continuation.
 
 ## Model and limits

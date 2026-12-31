@@ -1,5 +1,7 @@
 # Wideband Overhead-Line Parameters
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This AIMORA-authored generic case derives coupled phase-domain `Z(f)` and `Y(f)` for a three-phase overhead segment over homogeneous soil. It writes a typed interchange file, deterministic report, matrix CSV, frequency CSV, and SVG. The case is an engineering example, not utility, vendor, standard, ATP, or PSCAD validation.
 
 The input uses three round bundle-equivalent phase conductors at a common height, explicit horizontal spacing, four subconductors per phase, generic conductor resistance and radius, a 1 km route length, and 100 ohm-metre homogeneous isotropic soil. Frequencies are 10, 60, 600, and 6000 Hz. All geometry and matrices use SI units and the declared `phase_a`, `phase_b`, `phase_c` basis.

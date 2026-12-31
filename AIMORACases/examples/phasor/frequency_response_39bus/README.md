@@ -1,5 +1,7 @@
 # 60 Hz IEEE 39-Bus 7-Site 303 MW BESS Fast Frequency Response Example
 
+[Study guide](../../../../docs/src/study-reference.md) · [Solver requirements](../../../../docs/src/solver-reference.md) · [Independent references](../../../../AIMORAReferenceModels/)
+
 This example runs the documented open 60 Hz IEEE 39-bus New England 7-site 303 MW BESS Fast Frequency Response study:
 
 1. Compares matched-capacity `:no_ffr`, `:aggregate_fleet` (`:shared_coi`), and `:individual_sites` (`:local_pll`) BESS FFR treatments for a 508 MW generator trip (`G5`).

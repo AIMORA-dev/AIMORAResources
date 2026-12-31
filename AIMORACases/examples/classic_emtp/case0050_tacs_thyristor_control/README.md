@@ -1,5 +1,7 @@
 # Classic Case 0050 — TACS Thyristor Control
 
+[All examples](../../README.md) · [Classic cases](../README.md) · [Source record](../SOURCE.md) · [Recorded outputs](outputs/)
+
 ## Purpose
 
 Two antiparallel thyristors connect a 60 Hz source to an R-L load. TACS reads

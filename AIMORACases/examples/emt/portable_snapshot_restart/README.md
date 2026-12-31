@@ -1,5 +1,7 @@
 # Portable EMT Snapshot and Exact Restart
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This redistributable Julia case advances a fixed-step Bergeron-line network to an accepted synchronization point, writes a canonical `portable_full` snapshot, inspects its solver-free descriptor, reconstructs a new private-backend workspace, and proves byte-exact split versus uninterrupted continuation. Repeated capture produces identical bytes and SHA-256 identity.
 
 The runner also writes a `portable_public_reference` snapshot containing only a small public accepted-state record. It can be decoded without a private solver. Deliberate envelope corruption and a changed model identity are rejected before state mutation.

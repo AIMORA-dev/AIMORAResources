@@ -1,5 +1,7 @@
 # Bergeron and Frequency-Point Line Models
 
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
 This example combines a fixed-step Bergeron travelling-wave line with a direct
 frequency-domain line calculation. It shows both a transient workflow and the
 underlying characteristic impedance/propagation quantities.

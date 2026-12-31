@@ -1,6 +1,8 @@
 # Nonlinear Identity and Type-98 Gallery
 
-This Julia-only gallery demonstrates two fixed-card nonlinear ownership rules:
+[Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
+
+This gallery demonstrates two fixed-card nonlinear ownership rules:
 a `NONLIN NAME:` moniker attached to the next type-96 hysteretic inductor, and
 a standalone public numeric type-98 pseudo-nonlinear inductor.
 

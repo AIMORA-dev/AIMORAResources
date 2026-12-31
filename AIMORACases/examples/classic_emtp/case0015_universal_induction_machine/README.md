@@ -1,5 +1,7 @@
 # Classic Case 0015 — Universal Induction Machine
 
+[All examples](../../README.md) · [Classic cases](../README.md) · [Source record](../SOURCE.md) · [Recorded outputs](outputs/)
+
 ## Purpose
 
 This `DCNEW-1` benchmark exercises automatic initialization of a type-4
