@@ -4,7 +4,7 @@
 
 AIMORA is a **power system simulation platform** for engineers studying electromagnetic transients. Build a network from equipment data, specify when an event occurs, and examine the voltages and currents that follow. A study can capture a capacitor bank switching operation, the arrival of a travelling wave or a converter responding to a new power command.
 
-[Run your first simulation](getting-started.md) · [Browse example cases](example-catalog.md) · [Check study availability](study-reference.md)
+[AIMORA website](https://aimora-dev.github.io/) · [Run your first simulation](getting-started.md) · [Browse example cases](example-catalog.md) · [Check study availability](study-reference.md)
 
 ## A first study in converter control
 

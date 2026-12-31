@@ -22,3 +22,11 @@ Start with the first row to run an example without production access. The remain
 The first case has a [public reproduction and closed-form comparison](https://github.com/AIMORA-dev/AIMORA.jl/actions/runs/52977365579). The other entries describe [archived cases at revision 5c4c791](https://github.com/AIMORA-dev/AIMORAResources/tree/5c4c791d6bc0278a43962ff109e6b8f85cad67f0/AIMORACases/examples). Recorded waveforms alone do not establish numerical accuracy. Check channel definitions and base quantities before comparing cases. In particular, the transmission fault summary reports an unusually large voltage. Its scaling needs review before quantitative use.
 
 For a reproducible comparison, record both revisions, the exact input, initialization, time step, event times, voltage and power bases, output channel and error definition. State whether an independent calculation, an external program or a measured trace supplies the reference. Include processor and runtime details for timing claims.
+
+## Five checks you can repeat without a production license
+
+The [archived waveform report](https://github.com/AIMORA-dev/.github/blob/b5af604/examples/comparisons.md) covers a series RLC circuit, a matched line, a switched divider and two sinusoidal sources. The report links to the exact EMT inputs, which are a separate selection from the ten examples above. The comparison uses the original timestamps.
+
+For the capacitor voltage, the peak differs from the analytical value by 0.00049 pu. The largest pointwise difference is 0.03091 pu. Use both measures when judging whether a trace answers your engineering question.
+
+To contribute, [explain the switching sample](https://github.com/AIMORA-dev/AIMORAResources/issues/46) or [measure the travelling wave delay](https://github.com/AIMORA-dev/AIMORAResources/issues/47).
