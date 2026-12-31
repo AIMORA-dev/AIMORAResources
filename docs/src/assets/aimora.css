@@ -1,17 +1,6 @@
 /* AIMORA documentation. Preserve the reader's selected code and math theme. */
 #documenter{--accent:#006c6d;--ink:#112e40;--muted:#405969;--rule:#c1d3d4;--tint:#eef6f5;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 html[class*="dark"] #documenter,html[class*="mocha"] #documenter,html[class*="frappe"] #documenter,html[class*="macchiato"] #documenter{--accent:#77e1d0;--ink:#e7f2fe;--muted:#bdd1de;--rule:#486572;--tint:#20394b}
-#documenter .docs-sidebar{background:#071d2e;color:#eef6fa;border-right:0}
-#documenter .docs-package-name{padding:1.55rem 1rem .9rem;text-align:left}
-#documenter .docs-package-name a{color:white;font-weight:750;letter-spacing:.14em;font-size:1.32rem}
-#documenter .docs-sidebar .docs-menu{background:transparent;padding:.65rem 0 2rem}
-#documenter .docs-sidebar .docs-menu .tocitem{color:#d8e6ee;background:transparent;line-height:1.4;padding-block:.48rem;font-size:.88rem}
-#documenter .docs-sidebar .docs-menu>li>.tocitem{font-weight:600;color:#f2fbff;padding-block:.65rem}
-#documenter .docs-sidebar .docs-menu .tocitem:hover,#documenter .docs-sidebar .docs-menu .is-active>.tocitem{background:#154154;color:#85f0da}
-#documenter .docs-sidebar .docs-menu .internal{border-color:#389e9d}
-#documenter .docs-sidebar .docs-menu .internal .tocitem{color:#a6cbd3;font-size:.8rem}
-#documenter .docs-sidebar .docs-menu li{border-color:#23465a}
-#documenter #documenter-search-query{background:#fff;color:#244255;border-radius:4px;padding-block:.55rem!important;height:auto}
 #documenter .docs-navbar{border-bottom:1px solid var(--rule)}
 #documenter .docs-navbar a,#documenter .docs-footer a{color:var(--accent)}
 #documenter-page{font-size:1rem;line-height:1.7;overflow-wrap:anywhere;padding-block:2rem;color:var(--ink)}
@@ -34,12 +23,6 @@ html[class*="dark"] #documenter,html[class*="mocha"] #documenter,html[class*="fr
 #documenter-page .manual-hero~ul li>a:first-child{display:block;font-size:1.04rem;font-weight:650}
 #documenter :focus-visible{outline:3px solid #e79236;outline-offset:3px}
 @media print{#documenter .docs-sidebar,#documenter .docs-navbar,#documenter .docs-footer{display:none}#documenter .docs-main{margin:0}#documenter-page table{display:table;font-size:9pt}#documenter-page table :is(td,th){min-width:0;overflow-wrap:anywhere}}
-/* Maintain a common navigation surface across the built-in color schemes. */
-#documenter nav.docs-sidebar,#documenter nav.docs-sidebar .docs-menu,#documenter nav.docs-sidebar .docs-menu ul{background-color:#071d2e!important}
-#documenter nav.docs-sidebar .docs-menu .tocitem{color:#d8e6ee!important;background-color:transparent!important}
-#documenter nav.docs-sidebar .docs-menu li.is-active>.tocitem,#documenter nav.docs-sidebar .docs-menu .tocitem:hover{color:#85f0da!important;background-color:#154154!important}
-#documenter nav.docs-sidebar .docs-menu .internal{border-color:#389e9d}
-#documenter nav.docs-sidebar .docs-package-name a{color:white!important}
 #documenter-page blockquote p{margin:0}
 #documenter-page .docs-heading-anchor{color:inherit}
 #documenter-page h2+table{margin-top:1rem}
@@ -170,12 +153,6 @@ html:root #documenter .docs-main header.docs-navbar{background:var(--paper);bord
 html:root #documenter .docs-navbar .breadcrumb li.is-active a{color:var(--ink)}
 html:root #documenter .docs-navbar .docs-right a{color:var(--accent)}
 html:root #documenter .docs-navbar .docs-right a[title="View the repository on GitHub"] .docs-label{display:none}
-html:root #documenter nav.docs-sidebar .docs-package-name{padding:1.15rem 1.15rem .5rem;line-height:1;text-align:left}
-html:root #documenter nav.docs-sidebar .docs-package-name a{
-  color:#70edda!important;font:700 13px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em
-}
-html:root #documenter .docs-sidebar ul.docs-menu{border-color:#284759}
-html:root #documenter .docs-sidebar #documenter-search-query{background:white;color:#112e40;border-radius:4px}
 html:root #documenter .docs-main .docs-footer{border-color:var(--rule)}
 html:root #documenter .manual-links{
   display:flex;flex-wrap:wrap;gap:.65rem 1.7rem;align-items:center;width:100%;margin:1.75rem 0 1rem;
@@ -227,18 +204,9 @@ html:root #documenter-page .table-scroll tr:hover{background:var(--wash)}
   #documenter-page .manual-hero{background:none;color:black;padding:0}
   #documenter-page .manual-hero h1 a.docs-heading-anchor{color:black}
 }
-/* Avoid theme-specific white margins around nested chapter links. */
-html:root #documenter nav.docs-sidebar ul.docs-menu li.is-active{
-  background-color:var(--navy);border-color:#284759
-}
-html:root #documenter nav.docs-sidebar ul.docs-menu li.is-active ul.internal{border-color:#284759}
-html:root #documenter nav.docs-sidebar ul.docs-menu li.is-active ul.internal a.tocitem{padding:.32rem .55rem}
 html:root #case-browser :is(input,select){background:var(--paper);color:var(--text);border-color:var(--quiet)}
 html:root #case-browser input::placeholder{color:var(--quiet)}
 html:root #case-browser button{background:var(--link);color:var(--paper);font-weight:600}
-html:root[data-aimora-theme="dark"] #documenter .docs-sidebar #documenter-search-query{
-  background:var(--wash);color:var(--text);border:1px solid #547485;box-shadow:none
-}
 html:root[data-aimora-theme="dark"] #documenter-page p>a[download]:first-child{
   background:var(--mint);color:var(--navy)
 }
@@ -255,3 +223,52 @@ html:root[data-aimora-theme="dark"] #documenter-page p>a[download]:first-child{
   html:root #documenter #documenter-sidebar-button::after{content:"Chapters"}
   html:root #documenter .docs-right a[title="View the repository on GitHub"]{display:none}
 }
+
+/* Chapters use a single palette throughout the drawer, including nested lists. */
+html:root #documenter nav.docs-sidebar{
+  --chapter-bg:#f3f8f8;--chapter-hover:#e2f1ef;--chapter-active:#d1ede9;
+  --chapter-link:#005e60;--chapter-rule:#c9dcdf;--chapter-input:#fff;
+  background:var(--chapter-bg);color:var(--text);border-right:1px solid var(--chapter-rule);
+  scrollbar-color:var(--chapter-rule) var(--chapter-bg)
+}
+html:root[data-aimora-theme="dark"] #documenter nav.docs-sidebar{
+  --chapter-bg:var(--navy);--chapter-hover:#103447;--chapter-active:#154554;
+  --chapter-link:var(--mint);--chapter-rule:#2a495b;--chapter-input:#143448
+}
+html:root #documenter nav.docs-sidebar .docs-package-name{
+  padding:1.15rem 1.15rem .5rem;line-height:1;text-align:left
+}
+html:root #documenter nav.docs-sidebar .docs-package-name a{
+  color:var(--chapter-link);font:700 13px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em
+}
+html:root #documenter nav.docs-sidebar #documenter-search-query{
+  width:calc(100% - 2.25rem);background:var(--chapter-input);color:var(--text);
+  border:1px solid var(--chapter-rule);border-radius:4px;padding-block:.55rem!important;
+  height:auto;box-shadow:none;font-size:.86rem
+}
+html:root #documenter nav.docs-sidebar #documenter-search-query:hover{border-color:var(--chapter-link)}
+html:root #documenter nav.docs-sidebar ul.docs-menu{padding:.65rem 0 2rem;scrollbar-width:thin}
+html:root #documenter nav.docs-sidebar ul.docs-menu,
+html:root #documenter nav.docs-sidebar ul.docs-menu :is(li,ul,li.is-active),
+html:root #documenter nav.docs-sidebar ul.docs-menu li.is-active ul.internal,
+html:root #documenter nav.docs-sidebar .docs-version-selector{
+  background:var(--chapter-bg);border-color:var(--chapter-rule)
+}
+html:root #documenter nav.docs-sidebar ul.docs-menu .tocitem,
+html:root #documenter nav.docs-sidebar ul.docs-menu li.is-active .tocitem{
+  background:transparent;color:var(--text);padding:.53rem 1rem;line-height:1.4;font-size:.88rem
+}
+html:root #documenter nav.docs-sidebar ul.docs-menu>li>.tocitem{font-weight:600;padding-block:.68rem}
+html:root #documenter nav.docs-sidebar ul.docs-menu li.is-active ul.internal a.tocitem{
+  color:var(--quiet);font-size:.84rem;padding:.38rem .55rem;line-height:1.45
+}
+html:root #documenter nav.docs-sidebar ul.docs-menu ul.internal li{margin-top:.1rem}
+html:root #documenter nav.docs-sidebar ul.docs-menu li.is-active>.tocitem{
+  color:var(--chapter-link);background:var(--chapter-active);font-weight:700;
+  box-shadow:inset 3px 0 var(--chapter-link)
+}
+html:root #documenter nav.docs-sidebar ul.docs-menu li .tocitem:is(:hover,:focus-visible),
+html:root #documenter nav.docs-sidebar ul.docs-menu li.is-active ul.internal a.tocitem:is(:hover,:focus-visible){
+  color:var(--chapter-link);background:var(--chapter-hover)
+}
+html:root #documenter nav.docs-sidebar ul.docs-menu .tocitem:focus-visible{outline-offset:-3px}
