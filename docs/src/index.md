@@ -1,6 +1,6 @@
 # AIMORA documentation
 
-Use AIMORA to model electrical networks, configure electromagnetic transient studies and interpret voltages, currents and equipment states.
+Build a network model, set up a transient study and interpret the voltages and currents at equipment terminals.
 
 - [Get started](getting-started.md) Define a network, specify a switching event and choose the signals to record.
 - [Explore examples](example-catalog.md) Open a worked study, download its data and follow the calculation.

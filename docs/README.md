@@ -4,6 +4,8 @@ This directory builds the [AIMORA engineering manual](https://aimora-dev.github.
 
 [Worked examples](https://aimora-dev.github.io/AIMORAResources/example-catalog/) · [Search cases](https://aimora-dev.github.io/AIMORAResources/generated/case-library/) · [API reference](https://aimora-dev.github.io/AIMORAResources/api/)
 
+The color selector in the main header follows your system by default. Choose **Light** or **Dark** to use the same setting throughout the website and manual. The settings menu also offers additional code themes.
+
 On desktop, select **Hide chapters** for full-width plots and tables. Select **Show chapters** to restore navigation. Long articles also show section links on wide displays.
 
 The documentation consumes an external `AIMORA.jl` checkout through `AIMORA_DOCS_ENGINE_PATH` or a sibling directory. It does not duplicate public packages as nested submodules.

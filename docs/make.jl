@@ -148,7 +148,7 @@ makedocs(
         AIMORA_PATH => Documenter.Remotes.GitHub("AIMORA-dev", "AIMORA.jl"),
     ),
     format = Documenter.HTML(
-        assets = ["assets/aimora.css", "assets/library.js", "assets/manual.js"],
+        assets = ["assets/brand.css", "assets/theme.js", "assets/aimora.css", "assets/library.js", "assets/manual.js"],
         collapselevel = 1,
         canonical = "https://aimora-dev.github.io/AIMORAResources/",
         edit_link = "main",
@@ -161,7 +161,43 @@ makedocs(
     warnonly = [:cross_references, :missing_docs],
 )
 
-# Keep the main learning paths visible even when the chapter tree is collapsed.
+# The documentation lives under /AIMORAResources/ on the same Pages site.
+function add_site_frame(html, overview, home)
+    masthead = """
+    <header class="aimora-site">
+      <a class="skip-manual" href="#documenter-page">Skip to content</a>
+      <nav aria-label="Main">
+        <a class="brand" href="https://aimora-dev.github.io/">AIMORA</a>
+        <a href="https://aimora-dev.github.io/#studies">Applications</a>
+        <a href="$overview" aria-current="location">Documentation</a>
+        <a href="https://aimora-dev.github.io/#access">Access</a>
+        <a href="https://github.com/AIMORA-dev">GitHub ↗</a>
+      </nav>
+    </header>"""
+    foot = """
+    <div class="manual-links">
+      <a href="https://aimora-dev.github.io/">AIMORA</a>
+      <a href="https://www.linkedin.com/company/aimora-dev/">LinkedIn</a>
+      <a href="https://github.com/AIMORA-dev">GitHub</a>
+      <a href="https://github.com/AIMORA-dev/.github/blob/main/CITATION.cff">Citation</a>
+      <a href="https://aimora-dev.github.io/#access">Contact us</a>
+    </div>"""
+    root = """<div id="documenter">"""
+    occursin(root, html) || error("Documenter container missing")
+    html = replace(html, root => masthead * root, count=1)
+    html = replace(html, """<p class="footer-message">""" => foot * """<p class="footer-message">""", count=1)
+    if home
+        introduction = r"""<h1 id="AIMORA-documentation">.*?</h1>\s*<p>.*?</p>"""s
+        occursin(introduction, html) || error("Manual introduction missing")
+        html = replace(html, introduction => (text -> """
+        <div class="manual-hero">
+          $text
+          <a class="study-link" href="https://aimora-dev.github.io/switching/">Explore a switching study →</a>
+        </div>"""), count=1)
+    end
+    return html
+end
+
 function add_manual_navigation(build)
     routes = ["Overview" => "", "Get started" => "getting-started",
               "Examples" => "example-catalog", "Cases" => "generated/case-library", "Functions" => "api",
@@ -173,6 +209,7 @@ function add_manual_navigation(build)
         html = read(path, String)
         occursin(marker, html) || continue
         links = String[]
+        overview = ""
         for (label, route) in routes
             target = isempty(route) ? joinpath(build, "index.html") :
                 get(ENV, "CI", "false") == "true" ? joinpath(build, route, "index.html") : joinpath(build, route * ".html")
@@ -182,14 +219,19 @@ function add_manual_navigation(build)
                 url = replace(url, r"index\.html$" => "")
                 isempty(url) && (url = "./")
             end
+            isempty(route) && (overview = url)
             active = normpath(path) == normpath(target) ? " aria-current=\"page\"" : ""
             push!(links, "<a href=\"$url\"$active>$label</a>")
         end
         bar = """<nav class="manual-sections" aria-label="Documentation sections">$(join(links, " "))</nav>"""
         html = replace(html, marker => bar * marker, count=1)
+        html = add_site_frame(html, overview, normpath(path) == normpath(joinpath(build, "index.html")))
         version = get(ENV, "GITHUB_SHA", "local")
         html = replace(html, "assets/aimora.css\"" => "assets/aimora.css?v=$version\"")
         html = replace(html, "assets/manual.js\"" => "assets/manual.js?v=$version\"")
+        for asset in ("brand.css", "theme.js")
+            html = replace(html, "assets/$asset\"" => "assets/$asset?v=$version\"")
+        end
         html = replace(html, r"<a href=\"([^\"]+\.(?:jl|csv))\">Download " => s"<a download href=\"\1\">Download ")
         write(path, html)
     end
