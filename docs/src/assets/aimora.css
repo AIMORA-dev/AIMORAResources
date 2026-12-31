@@ -51,6 +51,16 @@ html[class*="dark"] #documenter,html[class*="mocha"] #documenter,html[class*="fr
 #documenter-page h1#Examples+ p + ul li a:nth-child(2){font-size:1.09rem;font-weight:650;display:block;margin-bottom:.4rem}
 #documenter-page h1#Examples+ p + ul li img{display:block;width:100%;margin:0}
 #documenter-page h1#Examples+ p + ul li:hover{border-color:var(--accent)}
-#documenter-page a[href$=".jl"]:has(+span),#documenter-page a[href$=".jl"][href^="../"]{text-decoration:underline}
 #documenter-page p:has(>a[href$=".csv"])>a:first-child[href$=".jl"]{display:inline-block;background:#00696d;color:#fff;padding:.46rem .95rem;border-radius:4px;font-weight:600}
 #documenter-page p>img[src$=".svg"]{height:auto;max-width:100%}
+#documenter .manual-sections{display:flex;flex-wrap:wrap;gap:.15rem 1.35rem;align-items:center;padding:.3rem 0 0;border-bottom:1px solid var(--rule)}
+#documenter .manual-sections a{font-size:.92rem;color:var(--ink);font-weight:550;padding:.62rem 0;border-bottom:3px solid transparent}
+#documenter .manual-sections a[aria-current],#documenter .manual-sections a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+#documenter-page .lesson-setup{border:1px solid var(--rule);padding:.6rem 1rem;margin:1rem 0}
+#documenter-page .lesson-setup summary{color:var(--accent);cursor:pointer;font-weight:600}
+#documenter-page h1#Examples+p+ul li img{aspect-ratio:800/382;object-fit:contain}
+#documenter-page h1#Examples+p+ul li a:first-child:focus-visible{outline-offset:-3px}
+#documenter-page p>a[download]:first-child{display:inline-block;background:#00696d;color:#fff;padding:.46rem .95rem;border-radius:4px;font-weight:600;text-decoration:none}
+#documenter-page p>a[download]:first-child:hover{background:#005054}
+@media(max-width:640px){#documenter .manual-sections{gap:0 1rem}#documenter .manual-sections a{font-size:.84rem;padding:.4rem 0}}
+@media print{#documenter .manual-sections{display:none}}

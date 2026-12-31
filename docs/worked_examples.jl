@@ -1,45 +1,8 @@
 module WorkedExamples
-using Printf
 const outdir = joinpath(@__DIR__, "src", "generated")
 const cases = joinpath(@__DIR__, "..", "AIMORACases", "examples")
 const revision = "4766707ab48922eddb8986ffc84abcfd66bdfab6"
-const colors = ["#006e74", "#b54917", "#4955ac"]
-
-function chart(file, x, series, labels, xlabel, ylabel, ticks, title)
-    left, right = extrema(x)
-    X(t) = round(86 + 684*(t-left)/(right-left), digits=2)
-    Y(v) = round(310 - 224*(v-first(ticks))/(last(ticks)-first(ticks)), digits=2)
-    open(file, "w") do io
-        println(io, """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 382" width="800" height="382">
-        <title>$title</title><rect width="800" height="382" fill="#fff"/>
-        <g fill="#203849" font-family="Arial, sans-serif" font-size="17">
-        <text x="86" y="60" font-weight="bold">$ylabel</text>
-        <text x="428" y="370" text-anchor="middle">$xlabel</text>""")
-        for t in range(left, right, length=6)
-            value = @sprintf("%.4g",t)
-            println(io, """<path stroke="#dce5eb" d="M$(X(t)) 86V310"/><text x="$(X(t))" y="338" text-anchor="middle">$value</text>""")
-        end
-        for v in ticks
-            value = @sprintf("%.4g", v)
-            println(io, """<path stroke="#dce5eb" d="M86 $(Y(v))H770"/><text x="73" y="$(Y(v)+6)" text-anchor="end">$value</text>""")
-        end
-        println(io, """<path stroke="#5f7586" d="M86 86V310H770" fill="none"/>""")
-        for (i,s) in enumerate(series)
-            color = colors[i]
-            key = 86 + (i-1)*222
-            data = join(("$(X(t)),$(Y(v))" for (t,v) in zip(x,s)), " ")
-            @assert all(v -> first(ticks)-1e-8 <= v <= last(ticks)+1e-8, s)
-            println(io, """<path stroke="$color" stroke-width="3" d="M$key 24h28"/><text x="$(key+36)" y="30">$(labels[i])</text>
-            <polyline stroke="$color" stroke-width="2.8" stroke-linejoin="round" fill="none" points="$data"/>""")
-            if length(x) <= 10
-                for (t,v) in zip(x,s)
-                    println(io, """<circle cx="$(X(t))" cy="$(Y(v))" r="5" fill="$color" stroke="white"/>""")
-                end
-            end
-        end
-        println(io, "</g></svg>")
-    end
-end
+const plot_helper = read(joinpath(@__DIR__, "lesson_plot.jl"), String)
 
 function example(id, title, lead, folder, csv, model, task, operation, expected, interpretation, explore, xscale, columns, labels, xlabel, ylabel, ticks, related)
     path = "$folder/outputs/$csv"
@@ -58,14 +21,19 @@ function example(id, title, lead, folder, csv, model, task, operation, expected,
     rows = [parse.(Float64, split(line, ',')) for line in lines[2:end]]
     channel(name) = [row[only(findall(==(name), headers))] for row in rows]"""
     script = joinpath(outdir, "$id.jl")
-    write(script, setup * "\nanswer = begin\n" * operation * "\nend\nprintln(answer)\nanswer\n")
+    plot = """
+    # Save the waveform next to the script.
+    x = [r[1] * $xscale for r in rows]
+    series = [channel(name) for name in $(repr(columns))]
+    chart(joinpath(@__DIR__, "$id.svg"), x, series, $(repr(labels)),
+          "$xlabel", "$ylabel", $(repr(collect(ticks))), "$title")
+    println(answer)
+    answer
+    """
+    write(script, setup * "\nanswer = begin\n" * operation * "\nend\n" * plot_helper * "\n" * plot)
     sandbox = Module(gensym(:Lesson), true, true)
     result = Base.include(sandbox, script)
     @assert result == expected "Unexpected output for $id: $result"
-    values = Base.invokelatest
-    x = [r[1]*xscale for r in sandbox.rows]
-    series = [values(sandbox.channel, name) for name in columns]
-    chart(joinpath(outdir, "$id.svg"), x, series, labels, xlabel, ylabel, ticks, title)
     open(joinpath(outdir, "$id.md"), "w") do io
         println(io, """
         # $title
@@ -78,14 +46,22 @@ function example(id, title, lead, folder, csv, model, task, operation, expected,
 
         $model
 
-        ## Read the data
+        ## Open the example
 
-        Save the script in a writable folder and run `julia $id.jl` with Julia 1.10 or later. It reads a saved AIMORA result and downloads the CSV on the first run if needed. No production license is needed for this exercise.
+        Save the script in a writable folder and run `julia $id.jl` with Julia 1.10 or later. The script downloads the data if needed, prints the answer and saves `$id.svg` beside the script. Open that file in a browser to view the plot.
 
-        To work interactively, run these two code blocks in order.
+        If you prefer the Julia prompt, expand the setup code and run it once before the calculation below.
+
+        ```@raw html
+        <details class="lesson-setup"><summary>Show data setup code</summary>
+        ```
 
         ```julia
         $setup
+        ```
+
+        ```@raw html
+        </details>
         ```
 
         ## $task
@@ -237,4 +213,96 @@ example(
     -3:1:3,
     "[Switching events](../emt-protection-breaker.md)")
 
+# A self-contained analytical exercise. It does not use a network backend.
+parameters = """R = 10.0         # resistance (ohms)
+L = 5e-3         # inductance (H)
+C = 5e-6         # capacitance (F)
+t = 0:1e-6:3e-3  # time (s)"""
+solution = """alpha = R / (2L)
+omega0 = 1 / sqrt(L*C)
+@assert 0 < alpha < omega0 "Choose a positive resistance below critical damping."
+omega = sqrt(omega0^2 - alpha^2)
+v = 1 .- exp.(-alpha .* t) .* (cos.(omega .* t) .+
+    (alpha / omega) .* sin.(omega .* t))
+peak, i = findmax(v)
+answer = (peak_V=round(peak, digits=4), time_ms=round(1000*t[i], digits=3))"""
+script = joinpath(outdir, "rlc-step.jl")
+write(script, parameters, "\n", solution, "\n", plot_helper, """
+chart(joinpath(@__DIR__, "rlc-step.svg"), 1000 .* t, [v], ["Capacitor"], "Time (ms)",
+      "Voltage (V)", 0:0.5:2, "Capacitor voltage after a 1 V step")
+println(answer)
+answer
+""")
+result = Base.include(Module(gensym(:Step), true, true), script)
+@assert 1.59 < result.peak_V < 1.62 && 0.50 <= result.time_ms < 0.51
+write(joinpath(outdir,"rlc-circuit.svg"), """
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="210" viewBox="0 0 800 210">
+<title>Series resistor, inductor and capacitor connected to a step source</title>
+<rect width="800" height="210" fill="white"/>
+<g fill="none" stroke="#113449" stroke-width="3">
+<path d="M140 85V54H236l8 -12 16 24 16 -24 16 24 16 -24 16 24 8 -12H420
+a14 14 0 0 1 28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 28 0 H628V104
+M598 104h60 M598 119h60 M628 119V170H140V135"/>
+<circle cx="140" cy="110" r="25"/><path d="M126 120h14V100h14"/>
+<path stroke="#006e74" d="M628 54h94m-94 116h94m-7 -91h14m-7 -7v14m-7 58h14"/>
+</g>
+<g font-family="Arial,sans-serif" font-size="20" text-anchor="middle" fill="#113449">
+<text x="284" y="27">10 Ω</text><text x="476" y="27">5 mH</text>
+<text x="561" y="119">5 µF</text><text x="62" y="116">1 V step</text>
+<text x="722" y="118" fill="#006e74">v<tspan baseline-shift="sub" font-size="14">C</tspan></text>
+</g></svg>
+""")
+open(joinpath(outdir,"rlc-step.md"),"w") do io
+    println(io, """
+    # Simulate a series RLC circuit
+
+    Calculate the capacitor voltage after a 1 V step. Change the resistance to see how it affects the first peak and the decay of the oscillations.
+
+    [Download Julia script](rlc-step.jl) · [Open the waveform](rlc-step.svg)
+
+    ## Circuit
+
+    ![A resistor and inductor in series with a capacitor. The output is the voltage across the capacitor.](rlc-circuit.svg)
+
+    At time zero, the source changes from 0 to 1 V. The initial current and capacitor voltage are zero. This exercise uses the analytical solution for an ideal series circuit. It runs with Julia 1.10 or later and requires no additional packages.
+
+    ## Set the component values
+
+    Save the script in a writable folder and run `julia rlc-step.jl`, or enter the two code blocks in order at the Julia prompt.
+
+    ```julia
+    $parameters
+    ```
+
+    ## Calculate the voltage
+
+    The resistance determines the decay rate `alpha`. The inductance and capacitance determine the undamped angular frequency `omega0`. Use the damped angular frequency `omega` to calculate the voltage at each time sample.
+
+    ```julia
+    $solution
+    ```
+
+    **Output**
+
+    ```text
+    $result
+    ```
+
+    ![Capacitor voltage rises above the applied step and oscillates toward one volt.](rlc-step.svg)
+
+    The capacitor reaches **$(result.peak_V) V** at **$(result.time_ms) ms**. Current through the inductor continues to charge the capacitor after its voltage reaches 1 V. The resistor dissipates energy as the oscillations decay.
+
+    ## Change the resistance
+
+    Set `R = 20.0` and run the script again. Open the updated `rlc-step.svg` in your browser. The first peak is lower and the oscillations decay faster. Save a copy of the original plot before rerunning if you want to keep both.
+
+    ## Limits
+
+    This solution applies to an underdamped circuit. Keep the resistance positive and below `2 * sqrt(L/C)`, about 63.25 Ω for these values. The reported peak is the highest sampled value.
+
+    ## See also
+
+    [Read an archived capacitor waveform](capacitor-peak.md) · [Equipment models](../model-reference.md) · [All examples](../example-catalog.md)
+    """)
+end
 end

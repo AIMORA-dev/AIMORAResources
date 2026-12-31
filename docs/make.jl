@@ -24,6 +24,7 @@ const PAGES = [
     "Documentation" => "index.md",
     "Examples" => [
         "Browse examples" => "example-catalog.md",
+        "Simulate a series RLC circuit" => "generated/rlc-step.md",
         "Find the peak capacitor voltage" => "generated/capacitor-peak.md",
         "Measure the travel time of a voltage step" => "generated/wave-arrival.md",
         "Read bus voltages before and after switching" => "generated/tie-switch.md",
@@ -117,6 +118,8 @@ const PAGES = [
     ],
     "Programming" => [
         "API reference" => "api.md",
+        "studies_by_domain" => "study-functions.md",
+        "solver_status" => "solver-functions.md",
         "Platform architecture" => "architecture-reference.md",
         "Design notes" => "architecture.md",
         "Native extensions" => "native-extensions.md",
@@ -152,3 +155,35 @@ makedocs(
     checkdocs = :none,
     warnonly = [:cross_references, :missing_docs],
 )
+
+# Keep the main learning paths visible even when the chapter tree is collapsed.
+function add_manual_navigation(build)
+    routes = ["Overview" => "", "Get started" => "getting-started",
+              "Examples" => "example-catalog", "Functions" => "api",
+              "Models" => "model-reference", "Studies" => "study-reference"]
+    marker = """<article class="content" id="documenter-page">"""
+    for (directory, _, files) in walkdir(build), file in files
+        endswith(file, ".html") || continue
+        path = joinpath(directory, file)
+        html = read(path, String)
+        occursin(marker, html) || continue
+        links = String[]
+        for (label, route) in routes
+            target = isempty(route) ? joinpath(build, "index.html") :
+                get(ENV, "CI", "false") == "true" ? joinpath(build, route, "index.html") : joinpath(build, route * ".html")
+            isfile(target) || error("Missing manual page $target")
+            url = replace(relpath(target, directory), '\\' => '/')
+            if get(ENV, "CI", "false") == "true"
+                url = replace(url, r"index\.html$" => "")
+                isempty(url) && (url = "./")
+            end
+            active = normpath(path) == normpath(target) ? " aria-current=\"page\"" : ""
+            push!(links, "<a href=\"$url\"$active>$label</a>")
+        end
+        bar = """<nav class="manual-sections" aria-label="Documentation sections">$(join(links))</nav>"""
+        html = replace(html, marker => bar * marker, count=1)
+        html = replace(html, r"<a href=\"([^\"]+\.(?:jl|csv))\">Download " => s"<a download href=\"\1\">Download ")
+        write(path, html)
+    end
+end
+add_manual_navigation(joinpath(@__DIR__, "build"))

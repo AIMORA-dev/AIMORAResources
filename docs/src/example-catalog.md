@@ -1,6 +1,8 @@
 # Examples
 
-Open a worked example to see its model, run the calculation and read the waveform. Each example uses a recorded AIMORA case. You can view the results here or download a script and run it with Julia 1.10 or later.
+Start with an adjustable circuit or open a recorded AIMORA study. Every example includes a downloadable Julia script, an output plot and a short exercise.
+
+- [![Series RLC circuit](generated/rlc-circuit.svg)](generated/rlc-step.md) [Simulate a series RLC circuit](generated/rlc-step.md) Change the resistance and plot the voltage across the capacitor.
 
 - [![Find the peak capacitor voltage](generated/capacitor-peak.svg)](generated/capacitor-peak.md) [Find the peak capacitor voltage](generated/capacitor-peak.md) Find the highest voltage across a capacitor after a switch connects a source to a series RLC circuit.
 
