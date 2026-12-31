@@ -1,6 +1,6 @@
 # Independent reference formulations for REQ-PF-DC-001 (AC linearized & physical DC).
 # Intentionally shares zero types, assembly, Jacobian formulas, or sparse solver code
-# with AIMORA.jl or AIMORASolvers.jl.
+# with AIMORA.jl or production solver code.
 
 struct IndependentACLinearizedBranch
     from_idx::Int
