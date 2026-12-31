@@ -1047,5 +1047,12 @@ using .RenewableMicrogridReference: independent_ideal_pv_voc,
 export independent_ideal_pv_voc,
        independent_bess_1rc_constant_current_step,
        independent_two_gfm_droop_sharing
+include("unit_commitment_reconfig_reference.jl")
+using .UnitCommitmentReconfigReference: baran_wu_33bus_feeder_data,
+                                        independent_exact_3unit_4h_uc_enumeration,
+                                        independent_exact_6bus_spanning_tree_reconfig
+export baran_wu_33bus_feeder_data,
+       independent_exact_3unit_4h_uc_enumeration,
+       independent_exact_6bus_spanning_tree_reconfig
 
 end
