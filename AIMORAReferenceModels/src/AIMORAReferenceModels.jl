@@ -149,7 +149,9 @@ export amplitude_invariant_clarke_matrix,
        IndependentEMTEnvelopeResult,
        independent_lcc_hvdc_steady_state,
        independent_svc_vs_statcom_limit_q,
-       independent_vsc_hvdc_emt_rk4_reference
+       independent_vsc_hvdc_emt_rk4_reference,
+       SmallSignalReference,
+       independent_smib_classical_modal_reference
 
 export IndependentAverageBuckTrace,
        independent_average_buck_trace,
@@ -889,5 +891,7 @@ using .PhasorFACTSHVDCReference: IndependentEMTEnvelopeResult,
                                  independent_lcc_hvdc_steady_state,
                                  independent_svc_vs_statcom_limit_q,
                                  independent_vsc_hvdc_emt_rk4_reference
+include("small_signal_reference.jl")
+using .SmallSignalReference: independent_smib_classical_modal_reference
 
 end

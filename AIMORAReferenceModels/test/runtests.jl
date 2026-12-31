@@ -801,3 +801,12 @@ end
     @test abs(emt.p1_pu[end] - 0.75) < 1.0e-6
     @test abs(emt.v_dc_pu[end] - 1.0) < 1.0e-3
 end
+
+@testset "SmallSignalReference closed-form SMIB modal solution" begin
+    ref = independent_smib_classical_modal_reference(h_s = 5.0, d_pu = 4.0, k_s_pu = 1.5, frequency_hz = 60.0)
+    @test ref.sigma_per_s ≈ -0.2 atol = 1.0e-12
+    @test ref.frequency_hz > 1.0
+    @test 0.0 < ref.damping_ratio < 0.1
+    @test real(ref.participation_delta + ref.participation_omega) ≈ 1.0 atol = 1.0e-12
+    @test real(ref.d_lambda_dD) ≈ -0.05 atol = 1.0e-12
+end
