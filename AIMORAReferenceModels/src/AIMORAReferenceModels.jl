@@ -957,5 +957,12 @@ using .IECShortCircuitReference: independent_iec_radial_analytical,
 export independent_iec_radial_analytical,
        independent_iec_dense_sequence_solve,
        independent_iec_fortescue_fault
+include("short_circuit_ansi_reference.jl")
+using .ANSIShortCircuitReference: independent_ansi_parallel_xr_analytical,
+                                  independent_ansi_dense_rx_solve,
+                                  independent_ansi_breaker_duty
+export independent_ansi_parallel_xr_analytical,
+       independent_ansi_dense_rx_solve,
+       independent_ansi_breaker_duty
 
 end
