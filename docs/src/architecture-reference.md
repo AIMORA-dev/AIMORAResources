@@ -1,8 +1,8 @@
 # Architecture Reference
 
-## Repository ownership
+## How the parts fit together
 
-AIMORA is a coordinated multi-repository system. Each semantic responsibility has one canonical owner.
+A project stores the network and its equipment data. A study selects the models, operating conditions and events. The calculation produces time series or tables that a report can display.
 
 | Repository | Responsibility |
 | --- | --- |
@@ -17,7 +17,7 @@ The public contributor workspace pins these repositories at reviewed revisions w
 
 The public engine defines `AbstractAIMORASolverBackend`, capability metadata, typed unavailable results, state snapshot/restore contracts, and study execution entry points. A separately supplied licensed backend may implement those contracts. Public code contains no licensed implementation source, repository metadata, internal arrays, or assumptions about backend sparse storage.
 
-Activation is explicit and process-local:
+Check the current session after following the activation instructions for your distribution.
 
 ```julia
 using AIMORA

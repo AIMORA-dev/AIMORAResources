@@ -180,8 +180,10 @@ function add_manual_navigation(build)
             active = normpath(path) == normpath(target) ? " aria-current=\"page\"" : ""
             push!(links, "<a href=\"$url\"$active>$label</a>")
         end
-        bar = """<nav class="manual-sections" aria-label="Documentation sections">$(join(links))</nav>"""
+        bar = """<nav class="manual-sections" aria-label="Documentation sections">$(join(links, " "))</nav>"""
         html = replace(html, marker => bar * marker, count=1)
+        version = get(ENV, "GITHUB_SHA", "local")
+        html = replace(html, "assets/aimora.css\"" => "assets/aimora.css?v=$version\"")
         html = replace(html, r"<a href=\"([^\"]+\.(?:jl|csv))\">Download " => s"<a download href=\"\1\">Download ")
         write(path, html)
     end

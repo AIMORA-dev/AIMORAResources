@@ -1,62 +1,60 @@
 # Troubleshooting
 
-Use this guide from the first failing boundary. Do not change numerical tolerances, replace models, or delete evidence until the failure class is identified.
+Find the first step that failed. Start with the script or input file, then check the package environment and the calculation settings.
 
-## Workspace initialization
+## Worked examples
 
-### Submodule is empty or detached
+### The browser shows code instead of downloading a file
 
-**Symptoms**
-
-- component directory is empty;
-- `bin/aimora doctor` reports an uninitialized component;
-- a child repository is on a detached revision when editing is expected.
-
-**Checks**
+Save the Julia script using the file name on the example page. Check that the name ends in `.jl`. Open a terminal in the folder where you saved it. For the [series RLC example](generated/rlc-step.md), run
 
 ```bash
-bin/aimora status
-bin/aimora init
-bin/aimora doctor
+julia rlc-step.jl
 ```
 
-Confirm that the authenticated identity can read every private gitlink. The workspace pins exact revisions; do not replace a missing private child with an unrelated public package.
+Open `rlc-step.svg` from the same folder to see the plot. The script prints the peak voltage and time in the terminal.
 
-### Wrong origin
+### The data download fails
 
-The workspace launcher validates canonical fetch and push identities. A personal fork may be used on a feature branch, but publication must state the fork and upstream explicitly. Do not make a fork-only commit the permanent organization gitlink before the upstream PR is accepted.
+For an example based on recorded results, select **Download data** and save the CSV next to the script. Keep the original file name and run the script again. If a browser added a suffix such as `(1)`, restore the name in the script.
 
-## Julia/package loading
+### The plot has not changed
 
-### Package not found
+Run the script after editing a parameter, then refresh the SVG in the browser. The script replaces the plot in its own folder. The figure on the documentation page always shows the original settings.
 
-Run the example from its documented package environment or set the public engine path:
+## Package setup
 
-```bash
-julia --project=AIMORAResources/AIMORACases -e 'using Pkg; Pkg.instantiate()'
-```
+### Julia cannot find AIMORA
 
-A public example loader searches the workspace sibling or installed package. It does not download arbitrary code at runtime.
-
-### Incompatible Julia version
-
-AIMORA public packages declare Julia 1.10 compatibility. Use a supported Julia version and regenerate only local manifests; do not commit a workstation-specific manifest unless the repository explicitly owns it.
-
-## Solver activation
-
-### `SolverUnavailableResult` or no active backend
-
-The public engine is working, but production numerical execution is not activated.
+Open Julia in the directory that contains the `aimora-study` folder created during [installation](api.md). Activate that environment before loading the package.
 
 ```julia
-using AIMORA, AIMORASolvers
-AIMORA.activate_solver!(AIMORASolvers.production_backend())
-AIMORA.solver_status()
+using Pkg
+Pkg.activate("aimora-study")
+Pkg.instantiate()
+using AIMORA
 ```
 
-### Capability missing
+If the folder does not contain a project file, return to the [installation instructions](api.md). The standalone scripts in [Examples](example-catalog.md) run without installing AIMORA.
 
-Inspect the backend capability list. A missing capability is not solved by renaming the study or requesting a lower fidelity. Select an implemented capability or stop with the typed readiness error.
+### A network calculation reports no active solver
+
+Run `AIMORA.solver_status()` after loading the package. The mode `:open_core` means that no production solver is active in this session. Follow the activation instructions supplied with your distribution or [request access](https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md).
+
+### A study is unavailable
+
+Look up the study in the [index](generated/study-catalog.md). A planned study cannot run as a production calculation in this revision. For an implemented study, check the selected equipment models and [solver settings](solver-reference.md).
+
+## Contributor workspace
+
+If a component folder is empty, run the following commands from the root of [AIMORAOpenWorkspace](https://github.com/AIMORA-dev/AIMORAOpenWorkspace).
+
+```bash
+bin/aimora-open init
+bin/aimora-open doctor
+```
+
+On Windows use `bin/aimora-open.ps1`. The workspace downloads public packages at specific revisions. A detached revision is expected for a pinned component.
 
 ## Parsing and readiness
 

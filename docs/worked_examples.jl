@@ -235,6 +235,9 @@ answer
 """)
 result = Base.include(Module(gensym(:Step), true, true), script)
 @assert 1.59 < result.peak_V < 1.62 && 0.50 <= result.time_ms < 0.51
+variant = replace(read(script, String), "R = 10.0" => "R = 20.0", "rlc-step.svg" => "rlc-damped.svg")
+damped = Base.include_string(Module(gensym(:Damped), true, true), variant, script)
+@assert 1 < damped.peak_V < result.peak_V
 write(joinpath(outdir,"rlc-circuit.svg"), """
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="210" viewBox="0 0 800 210">
 <title>Series resistor, inductor and capacitor connected to a step source</title>
@@ -295,6 +298,18 @@ open(joinpath(outdir,"rlc-step.md"),"w") do io
     ## Change the resistance
 
     Set `R = 20.0` and run the script again. Open the updated `rlc-step.svg` in your browser. The first peak is lower and the oscillations decay faster. Save a copy of the original plot before rerunning if you want to keep both.
+
+    ```@raw html
+    <details class="lesson-setup"><summary>Show the result for 20 Ω</summary>
+    ```
+
+    The first peak is **$(damped.peak_V) V** at **$(damped.time_ms) ms**. Increasing the resistance increases the rate at which the circuit dissipates energy.
+
+    ![Capacitor voltage with a 20 ohm series resistor](rlc-damped.svg)
+
+    ```@raw html
+    </details>
+    ```
 
     ## Limits
 

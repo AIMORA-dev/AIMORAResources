@@ -1,18 +1,36 @@
-# Cases and Catalogs
+# Cases and equipment catalogs
 
-The optional DASSL-class variable-step EMT case publishes passive dense output and exact split/restart, nonlinear left/right switching states, an admitted wound-field machine/control trajectory, and a typed unsupported-owner refusal. It requires an explicitly configured private backend to generate production waveforms, while the public engine and catalog remain solver-free. See [Optional DASSL-Class Variable-Step EMT](dassl-class-variable-step-emt.md) for selection, equations, output contracts, and limits.
+A **case** describes a network, its operating conditions and a calculation. A **catalog** stores equipment data you can reuse in different cases. For instance, a transformer rating belongs to the equipment record. The time at which its breaker closes belongs to the case.
 
-The EMT measurement public set includes seven generic products covering linear and saturating/remanent CTs, inductive VT, explicit CVT, electronic current and voltage sensors, and a complete three-phase sampled chain. Each writes physical/sample and estimator/diagnostic CSV/SVG pairs, a synthetic COMTRADE CFG/DAT record, and exact restart evidence; the generic catalogue owner is `generic_emt_measurement_chains`. See [EMT Instruments and Measurement Chains](emt-measurement-chains.md) for equations, clocks, signs, state, validity, and explicit exclusions.
+## Choose a case
 
-The modern EMT machine public set includes seven generic products covering wound-field synchronous, standard cage, four-branch deep-bar, permanent-magnet, doubly fed induction, synchronous-condenser, and eight-mass controlled-machine execution. Each writes deterministic CSV data, a typed report and summary, and electrical plus mechanical SVG plots; the generic catalogue owner is `generic_modern_machine_families`. See [Modern EMT Machine Families](modern-emt-machine-families.md) for equations, state, signs, validity, evidence, and explicit exclusions.
+| To study | Open | Look for |
+| --- | --- | --- |
+| Capacitor energization | [Series RLC circuit](generated/capacitor-peak.md) | The first voltage peak and its time |
+| Line energization | [Wave travel](generated/wave-arrival.md) | Sending and receiving voltages |
+| Network switching | [Tie switch](generated/tie-switch.md) | The two bus voltages before and after the command |
+| Cable parameters | [Frequency scan](generated/cable-scan.md) | Impedance in ohms at each frequency |
 
-The extended switching-detailed VSC public set includes `emt_extended_vsc_pll_dq`, `emt_extended_vsc_pr`, `emt_extended_vsc_droop`, and `emt_extended_vsc_virtual_synchronous`. Each case produces deterministic CSV data, a scalar summary, and current plus DC/sequence SVG plots; the generic catalogue owner is `extended_vsc_control_filter_platform`.
+## Find the files
 
-## Canonical cases
+1. Open a worked example and choose **Open network case**.
+2. Read the case README for the connections, units and initial conditions.
+3. Open the `outputs` folder for the recorded CSV data. When available, the SVG file shows the waveform and the summary lists the calculation settings.
 
-`AIMORACases` is the single public source for examples and benchmark inputs.
-Tests and documentation should reference a case revision instead of copying
-decks.
+To change the network or event schedule, edit a copy of the input and run the model with the required solver. Editing a saved CSV only changes the recorded values.
+
+## Find a specialized model
+
+- [Current and voltage measurement](emt-measurement-chains.md) covers instrument transformers, electronic sensors and sampling.
+- [Rotating machines](modern-emt-machine-families.md) covers electrical and mechanical outputs for synchronous and induction machines.
+- [Converter controls and filters](extended-vsc-controls-and-filters.md) covers controller settings and filter connections.
+- [Variable time steps](dassl-class-variable-step-emt.md) explains how to record output around switching events.
+
+The following commands require the resource packages in your [contributor environment](https://github.com/AIMORA-dev/AIMORAOpenWorkspace).
+
+## Locate a case by name
+
+Use `available_cases()` to list cases and `case_path` to locate the input for a particular case.
 
 ```julia
 using AIMORACases

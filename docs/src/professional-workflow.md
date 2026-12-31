@@ -2,61 +2,45 @@
 
 Define the output, assemble the network and set the event sequence. Keep the case revision and solver settings with each run so that another engineer can recreate it.
 
-## 1. Establish the analysis question
+## 1. Choose the output
 
-Write the decision or phenomenon before selecting a model. Examples include:
+Start with the quantity the study must report. Use the same terminal order, measurement units and time window throughout the calculation.
 
-- maximum transient recovery voltage after capacitor-bank interruption;
-- current and DC-link response of a switching converter during a voltage sag;
-- frequency-dependent impedance of an overhead line or cable;
-- transformer inrush and core-flux trajectory;
-- machine torque, speed, slip, and control response after an event;
-- deterministic replay of an EMT case from a checkpoint.
+| Engineering question | Record | Example |
+| --- | --- | --- |
+| How high does the capacitor voltage rise? | The voltage across the capacitor and the time of its first peak | [Capacitor energization](generated/capacitor-peak.md) |
+| When does a wave reach the far end of a line? | Both terminal voltages on a common time axis | [Wave arrival](generated/wave-arrival.md) |
+| Which pole sees the largest recovery voltage? | The voltage across each pole after the opening command | [Breaker voltage](generated/breaker-voltage.md) |
 
-The question determines the required study, bandwidth, simulation horizon, timestep, model fidelity, outputs, and validation evidence. A detailed model is not automatically a better model when its parameters are unavailable or its validity domain does not match the problem.
+## 2. Record the calculation settings
 
-## 2. Record the execution environment
+Use the [package setup instructions](api.md) if you are preparing a study in Julia. For a recorded example, use the data and script linked on its page. For a new network run, keep the following information with the result.
 
-Use isolated Julia projects and retain exact public repository revisions.
-
-```bash
-git clone https://github.com/AIMORA-dev/AIMORA.jl.git
-git clone https://github.com/AIMORA-dev/AIMORAResources.git
-julia --project=AIMORA.jl -e 'using Pkg; Pkg.instantiate()'
-```
-
-For a Resources-only documentation checkout, place `AIMORA.jl` beside `AIMORAResources` or set:
-
-```bash
-export AIMORA_DOCS_ENGINE_PATH=/absolute/path/to/AIMORA.jl
-```
-
-Record at least:
 
 | Item | Required record |
 |---|---|
 | Repository set | Exact commit SHA for every public repository used |
 | Engine revision | Exact `AIMORA.jl` SHA |
-| Solver revision | Exact authorized solver SHA when used |
+| Solver version | Version supplied with the licensed distribution, if used |
 | Resources revision | Exact case/catalog/documentation SHA |
 | Julia environment | Julia version plus `Project.toml` and `Manifest.toml` |
 | Host | OS, architecture, CPU, optional GPU, and thread count |
 | Run policy | Timestep, horizon, tolerances, event calendar, random seed |
 
-Never describe a run as reproducible when it depends on an unrecorded local checkout or floating branch.
+Save the revision used for the calculation. A branch name can point to different versions over time.
 
-## 3. Select a study by maturity
+## 3. Check that the calculation is available
 
-Inspect the generated [Complete Study Catalog](generated/study-catalog.md). The maturity field is normative:
+Open the [study index](generated/study-catalog.md) and find the required calculation. Read the status column as follows.
 
 - `implemented` means the study has a callable execution route for its declared supported domain;
 - `prototype` means the interface is experimental and may change;
 - `planned` means only a typed roadmap contract exists;
 - `legacy_reference` is retained for comparison or historical qualification, not as the production timestep loop.
 
-A planned descriptor must return a transparent `not_implemented` result. It must never fabricate values or silently substitute another study.
+If the study is planned, use the method description to review its inputs. Select an implemented study to run a calculation.
 
-## 4. Select model fidelity
+## 4. Choose how much detail to include
 
 Use the [Model Library](model-reference.md) and generated [Model Declaration Index](generated/model-index.md).
 
@@ -152,22 +136,15 @@ The production solver policy depends on the selected study and model. For EMT wo
 
 The solver must not silently relax tolerances, drop an event, replace a model, or continue after a failed nonlinear solve without issuing a typed warning or failure.
 
-## 8. Run deterministically
+## 8. Run a network case
 
-Use the case Makefile when provided:
-
-```bash
-make -C AIMORACases/<case-directory> run
-```
-
-For package tests:
+In a configured network study environment with production EMT access, open the AIMORAResources folder. To run the series RLC case, use its Makefile. Run in a working copy because the case can update its output files.
 
 ```bash
-julia --project=AIMORA.jl -e 'using Pkg; Pkg.test()'
-julia --project=AIMORACases -e 'using Pkg; Pkg.test()'
+make -C AIMORACases/examples/emt/rlc_energization run
 ```
 
-A run record should capture stdout/stderr, process exit code, elapsed time, revision metadata, and the output directory. A successful exit code is only the first gate.
+Open the case’s `outputs` folder and locate the CSV, waveform and summary. If you only need the ideal circuit response, use the [standalone circuit exercise](generated/rlc-step.md).
 
 ## 9. Review results
 
