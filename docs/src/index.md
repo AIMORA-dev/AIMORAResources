@@ -2,6 +2,8 @@
 
 Use AIMORA to model electrical networks, configure electromagnetic transient studies and interpret voltages, currents and equipment states.
 
+- [Capacitor bank switching](generated/breaker-voltage.md) Find the most stressed pole and check whether the recording window is long enough.
+- [Lightning surge](generated/tower-surge.md) Calculate the voltage across a tower insulator from its two terminals.
 - [First circuit](generated/rlc-step.md) Set the component values, run a script and open the voltage plot.
 - [Examples](example-catalog.md) Open a worked study with input data, code and plotted results.
 - [Case library](generated/case-library.md) Filter all registered cases by topic, study group and solver requirement.

@@ -94,6 +94,31 @@ function example(id, title, lead, folder, csv, model, task, operation, expected,
 end
 
 mkpath(outdir)
+example(
+    "tower-surge",
+    "Find the voltage across a tower insulator",
+    "A lightning impulse strikes the first tower of a 230 kV line. Which two voltages determine the stress across its outside-phase insulation?",
+    "classic_emtp/case0012_lightning_tower_surge",
+    "classic_case0012_lightning_tower_surge_timeseries.csv",
+    "The model represents the tower, ground wire and phase conductors as distributed sections. At tower 1, use the ground-wire attachment (T1-GW) and the phase conductor (T1-PH). The archive contains 589 samples spaced 10.2 ns apart. The voltage unit pu denotes a fraction of the case voltage base.",
+    "Subtract the terminals at each sample",
+    """time_us = 1e6 .* channel("time_s")
+    stress = channel("T1-GW_v_pu") .- channel("T1-PH_v_pu")
+    i = argmax(abs.(stress))
+    recorded = channel("switch_voltage_switch_fixed_1_pu")
+    @assert maximum(abs.(recorded .- stress)) < 1e-8
+    (voltage_pu=round(stress[i], digits=5), time_us=round(time_us[i], digits=4))""",
+    (voltage_pu=-34.52588, time_us=0.9996),
+    "At 0.9996 µs the phase conductor is 34.526 pu above the ground-wire attachment. The negative sign follows from the subtraction order. The plot shows the recorded difference across the gap. Taking the largest voltage to ground on each conductor separately would combine values that may occur at different times.",
+    "Reverse the subtraction and check that the peak magnitude and time stay the same. Reverse the recorded channel sign in the assertion too. A flashover assessment would also require the voltage base, insulation characteristics and a time-dependent withstand model.",
+    1e6,
+    ["switch_voltage_switch_fixed_1_pu"],
+    ["Tower 1 gap"],
+    "Time (µs)",
+    "Ground wire minus phase (pu)",
+    -40:10:40,
+    "[Surges and insulation](../surge-insulation-platform.md)")
+
 
 example(
     "capacitor-peak",
@@ -203,9 +228,17 @@ example(
     "classic_case0007_capacitor_bank_recovery_voltage_timeseries.csv",
     "The three breaker poles receive an opening command at 1 ms. The bank retains charge while the supply continues to oscillate at 60 Hz. The output interval is 50 µs.",
     "Find the largest absolute pole voltage",
-    "time_ms = 1000 .* channel(\"time_s\")\npoles = [channel(\"switch_voltage_switch_fixed_\$(i)_pu\") for i in 1:3]\npeaks = [maximum(abs, p) for p in poles]\npeak, pole = findmax(peaks)\nsample = argmax(abs.(poles[pole]))\n(pole=pole, peak_pu=round(peak, digits=5), time_ms=round(time_ms[sample], digits=2))",
+    "time_ms = 1000 .* channel(\"time_s\")\npoles = [channel(\"switch_voltage_switch_fixed_\$(i)_pu\") for i in 1:3]\npeaks = [maximum(abs, p) for p in poles]\n@assert round.(peaks, digits=5) == [1.88091, 1.85059, 2.51504]\n@assert [round(time_ms[argmax(abs.(p))], digits=2) for p in poles] == [50.0, 30.55, 44.45]\npeak, pole = findmax(peaks)\nsample = argmax(abs.(poles[pole]))\n(pole=pole, peak_pu=round(peak, digits=5), time_ms=round(time_ms[sample], digits=2))",
     (pole=3, peak_pu=2.51504, time_ms=44.45),
-    "Pole 3 corresponds to phase C. Its largest recorded magnitude is 2.51504 pu at 44.45 ms. The voltage across each pole is the bus voltage minus the bank voltage. The opening command alone does not establish when the current stops.",
+    """Pole C sees the largest magnitude, 2.51504 pu at 44.45 ms. The bank retains charge as the supply voltage swings. The difference between the two terminal voltages determines the stress on each open pole.
+
+    | Pole | Largest magnitude (pu) | Time (ms) |
+    | --- | ---: | ---: |
+    | A | 1.88091 | 50.00 |
+    | B | 1.85059 | 30.55 |
+    | C | 2.51504 | 44.45 |
+
+    A recorder that stopped after one 60 Hz cycle would miss the largest sample on pole C. Pole A reaches its largest recorded value at the last sample, so extend the recording window before treating its peak as settled. The opening command alone cannot establish current extinction or a breaker rating.""",
     "Evaluate `poles[pole][sample]` to recover the signed voltage. Use `peaks` to inspect the maximum magnitude on each phase.",
     1000,
     ["switch_voltage_switch_fixed_1_pu","switch_voltage_switch_fixed_2_pu","switch_voltage_switch_fixed_3_pu"],

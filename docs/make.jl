@@ -25,13 +25,14 @@ const PAGES = [
     "Examples" => [
         "Browse examples" => "example-catalog.md",
         "Search the case library" => "generated/case-library.md",
+        "Find the recovery voltage across a breaker" => "generated/breaker-voltage.md",
+        "Find the voltage across a tower insulator" => "generated/tower-surge.md",
         "Simulate a series RLC circuit" => "generated/rlc-step.md",
         "Find the peak capacitor voltage" => "generated/capacitor-peak.md",
         "Measure the travel time of a voltage step" => "generated/wave-arrival.md",
         "Read bus voltages before and after switching" => "generated/tie-switch.md",
         "Calculate line-to-line voltage" => "generated/line-voltage.md",
         "Read a cable impedance scan" => "generated/cable-scan.md",
-        "Find the recovery voltage across a breaker" => "generated/breaker-voltage.md",
     ],
     "Get started" => [
         "Prepare a study" => "getting-started.md",

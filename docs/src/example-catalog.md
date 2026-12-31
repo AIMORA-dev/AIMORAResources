@@ -1,21 +1,26 @@
 # Examples
 
-Run the [adjustable circuit](generated/rlc-step.md) from its equations. The six other lessons read recorded AIMORA data and create plots from those samples. [Download all seven lessons](https://aimora-dev.github.io/AIMORAResources/generated/aimora-examples.zip) or [browse the full case library](generated/case-library.md).
+Explore three electromagnetic transient studies using archived AIMORA simulations. Each lesson includes the circuit or network description, sample data, a script and a plot.
 
-- [![Series RLC circuit](generated/rlc-circuit.svg)](generated/rlc-step.md) [Simulate a series RLC circuit](generated/rlc-step.md) Change the resistance and plot the voltage across the capacitor.
+- [![Three breaker pole voltages](generated/breaker-voltage.svg)](generated/breaker-voltage.md) [Capacitor bank switching](generated/breaker-voltage.md) Which pole sees the highest recovery voltage? A one-cycle recording misses the 2.515 pu peak on pole C.
 
-- [![Find the peak capacitor voltage](generated/capacitor-peak.svg)](generated/capacitor-peak.md) [Find the peak capacitor voltage](generated/capacitor-peak.md) Find the highest voltage across a capacitor after a switch connects a source to a series RLC circuit.
+- [![Tower 1 insulator voltage](generated/tower-surge.svg)](generated/tower-surge.md) [Lightning on a 230 kV line](generated/tower-surge.md) Find the voltage across the insulation when both ends of the insulator rise in potential.
 
-- [![Measure the travel time of a voltage step](generated/wave-arrival.svg)](generated/wave-arrival.md) [Measure the travel time of a voltage step](generated/wave-arrival.md) Determine when a travelling wave first reaches the receiving end of a transmission line.
+- [![Capacitor voltage](generated/capacitor-peak.svg)](generated/capacitor-peak.md) [Capacitor energization](generated/capacitor-peak.md) Why does a 1 pu step drive the capacitor to 1.924 pu? Locate the first crest and follow the decay.
 
-- [![Read bus voltages before and after switching](generated/tie-switch.svg)](generated/tie-switch.md) [Read bus voltages before and after switching](generated/tie-switch.md) Follow the change in voltage when a tie switch connects two resistive loads.
+## Explore the effect of resistance
 
-- [![Calculate line-to-line voltage](generated/line-voltage.svg)](generated/line-voltage.md) [Calculate line-to-line voltage](generated/line-voltage.md) Use two phase voltages to calculate the voltage between phases A and B.
+[Simulate a series RLC circuit](generated/rlc-step.md) using the analytical step response. Increase the resistance from 10 Ω to 20 Ω and observe the change in overshoot. This lesson calculates a new response for each set of inputs.
 
-- [![Read a cable impedance scan](generated/cable-scan.svg)](generated/cable-scan.md) [Read a cable impedance scan](generated/cable-scan.md) Find the characteristic impedance of the first propagation mode at the lowest and highest frequencies in a cable scan.
+## Learn to read results
 
-- [![Find the recovery voltage across a breaker](generated/breaker-voltage.svg)](generated/breaker-voltage.md) [Find the recovery voltage across a breaker](generated/breaker-voltage.md) Determine which breaker pole experiences the largest voltage after a capacitor bank is disconnected.
+| Task | What to check |
+| --- | --- |
+| [Read a cable impedance scan](generated/cable-scan.md) | Distinguish modal characteristic impedance from cable input impedance. |
+| [Measure wave travel time](generated/wave-arrival.md) | Check how the sampling interval limits the arrival time estimate. The archived trace is available while the [network script has an import error](public-case-run.md). |
+| [Close a bus tie](generated/tie-switch.md) | Use the equivalent load resistance to explain the new bus voltage. |
+| [Calculate line voltage](generated/line-voltage.md) | Subtract two phase voltages at the same instant. |
 
-## More network cases
+## Downloads and network models
 
-The [case index](generated/case-catalog.md) lists the available inputs and scripts for complete simulations. To run a network model, check its [solver requirements](solver-reference.md).
+[Download all eight lessons](https://aimora-dev.github.io/AIMORAResources/generated/aimora-examples.zip) with scripts, data and plots. Seven scripts process saved samples. To run a network simulation, [browse the case library](generated/case-library.md) and check the [execution requirements](generated/availability.md).
