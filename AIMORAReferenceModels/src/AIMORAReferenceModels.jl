@@ -169,7 +169,9 @@ export amplitude_invariant_clarke_matrix,
        independent_bess_soc_trajectory,
        independent_pv_ieee1547_output,
        independent_oltc_delay_trace,
-       diurnal_qsts_profiles
+       diurnal_qsts_profiles,
+       independent_kalman_bayesian_allocation,
+       independent_proportional_allocation
 
 export IndependentAverageBuckTrace,
        independent_average_buck_trace,
@@ -933,5 +935,8 @@ using .QSTSReference: independent_bess_soc_trajectory,
                       independent_pv_ieee1547_output,
                       independent_oltc_delay_trace,
                       diurnal_qsts_profiles
+include("load_allocation_reference.jl")
+using .LoadAllocationReference: independent_kalman_bayesian_allocation,
+                                independent_proportional_allocation
 
 end

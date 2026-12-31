@@ -893,3 +893,14 @@ end
     prof = diurnal_qsts_profiles(collect(0.0:900.0:(95 * 900.0)))
     @test length(prof.load_p) == 96 && maximum(prof.irradiance_w_m2) > 900.0 && prof.irradiance_w_m2[1] == 0.0
 end
+
+@testset "LoadAllocationReference dual Kalman/Woodbury Bayesian and proportional allocation" begin
+    H = [1.0 1.0 1.0; 0.0 1.0 1.0]
+    ref = independent_kalman_bayesian_allocation([100.0, 200.0, 150.0], [20.0, 30.0, 25.0], H, [480.0, 370.0], [2.0, 3.0])
+    @test length(ref.x_post) == 3 && isposdef(Hermitian(ref.cov_post))
+    @test abs(sum(ref.x_post) - 480.0) < 5.0
+    @test all(ref.sigma_post .< [20.0, 30.0, 25.0])
+
+    prop = independent_proportional_allocation([500.0, 300.0, 200.0], 410.0, 10.0)
+    @test prop ≈ [200.0, 120.0, 80.0] atol = 1.0e-12
+end
