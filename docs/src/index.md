@@ -35,4 +35,4 @@ Build a network model, set up a transient study and interpret the voltages and c
 - [Programming interface](api.md) Install the engineering package and inspect available studies.
 - [Troubleshooting](troubleshooting.md) Resolve setup, input, initialization and execution problems.
 
-[Platform overview](https://aimora-dev.github.io/) · [Glossary](glossary.md) · [Licensing](https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md) · [Contact us](mailto:ahm_elkholy@outlook.com)
+[Platform overview](https://aimora-dev.github.io/) · [Glossary](glossary.md) · [Licensing](https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md) · [Contact us](https://aimora-access.ahmed-elkholy.workers.dev/contact)
