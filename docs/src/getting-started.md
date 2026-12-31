@@ -2,6 +2,8 @@
 
 Start with the quantity you need to report. For a switching study, the voltage across an open breaker and the voltage from a bus to ground answer different questions. Decide where to measure before you select the model.
 
+For a guided exercise, [find the recovery voltage across a breaker](generated/breaker-voltage.md). The exercise uses recorded data and takes you from the three pole voltages to the largest peak.
+
 ## Before you begin
 
 Gather the single-line diagram, equipment ratings, operating point and sequence of events. You can inspect the [case library](example-catalog.md) and its recorded results without installing software. To prepare inputs programmatically, follow the [package setup](api.md). Network calculations require a compatible [solver](solver-reference.md).

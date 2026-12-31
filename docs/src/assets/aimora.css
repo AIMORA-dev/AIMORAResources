@@ -44,3 +44,13 @@ html[class*="dark"] #documenter,html[class*="mocha"] #documenter,html[class*="fr
 #documenter-page blockquote p{margin:0}
 #documenter-page .docs-heading-anchor{color:inherit}
 #documenter-page h2+table{margin-top:1rem}
+#documenter-page h1#Examples+ p + ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.75rem;margin:1.6rem 0 2rem;list-style:none}
+#documenter-page h1#Examples+ p + ul li{margin:0;border:1px solid var(--rule);border-radius:5px;overflow:hidden;padding:0 1.1rem 1rem;font-size:.95rem;line-height:1.55}
+#documenter-page h1#Examples+ p + ul li p{margin:0}
+#documenter-page h1#Examples+ p + ul li a:first-child{display:block;background:white;margin:0 -1.1rem .75rem;border-bottom:1px solid var(--rule)}
+#documenter-page h1#Examples+ p + ul li a:nth-child(2){font-size:1.09rem;font-weight:650;display:block;margin-bottom:.4rem}
+#documenter-page h1#Examples+ p + ul li img{display:block;width:100%;margin:0}
+#documenter-page h1#Examples+ p + ul li:hover{border-color:var(--accent)}
+#documenter-page a[href$=".jl"]:has(+span),#documenter-page a[href$=".jl"][href^="../"]{text-decoration:underline}
+#documenter-page p:has(>a[href$=".csv"])>a:first-child[href$=".jl"]{display:inline-block;background:#00696d;color:#fff;padding:.46rem .95rem;border-radius:4px;font-weight:600}
+#documenter-page p>img[src$=".svg"]{height:auto;max-width:100%}

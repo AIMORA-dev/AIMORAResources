@@ -22,6 +22,15 @@ using AIMORA
 
 const PAGES = [
     "Documentation" => "index.md",
+    "Examples" => [
+        "Browse examples" => "example-catalog.md",
+        "Find the peak capacitor voltage" => "generated/capacitor-peak.md",
+        "Measure the travel time of a voltage step" => "generated/wave-arrival.md",
+        "Read bus voltages before and after switching" => "generated/tie-switch.md",
+        "Calculate line-to-line voltage" => "generated/line-voltage.md",
+        "Read a cable impedance scan" => "generated/cable-scan.md",
+        "Find the recovery voltage across a breaker" => "generated/breaker-voltage.md",
+    ],
     "Get started" => [
         "Prepare a study" => "getting-started.md",
         "Choose a study" => "professional-manual.md",
@@ -100,9 +109,8 @@ const PAGES = [
         "Renewables and microgrids" => "renewable-microgrid-compliance.md",
         "Resilience and asset health" => "resilience-asset-health-digital-twin.md",
     ],
-    "Results and examples" => [
+    "Results and reporting" => [
         "Read and report results" => "results-and-reporting.md",
-        "Example library" => "example-catalog.md",
         "Evaluate results" => "results-and-validation.md",
         "Validation methods" => "validation.md",
         "Historical benchmarks" => "bpa-ipf-ts-audit-and-benchmarks.md",
