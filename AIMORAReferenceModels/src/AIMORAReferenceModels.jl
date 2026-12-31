@@ -1026,5 +1026,14 @@ using .HybridEMTPhasorReference: independent_monolithic_phasor_rk4_reference,
                                  independent_monolithic_emt_3ph_reference
 export independent_monolithic_phasor_rk4_reference,
        independent_monolithic_emt_3ph_reference
+include("reliability_probabilistic_reference.jl")
+using .ReliabilityProbabilisticReference: independent_radial_2section_reliability,
+                                          independent_parallel_2branch_cutset,
+                                          independent_3unit_copt_exact,
+                                          independent_2bus_gaussian_voltage_linear_approx
+export independent_radial_2section_reliability,
+       independent_parallel_2branch_cutset,
+       independent_3unit_copt_exact,
+       independent_2bus_gaussian_voltage_linear_approx
 
 end
