@@ -978,5 +978,12 @@ using .DCShortCircuitReference: independent_dc_rl_step_exact,
 export independent_dc_rl_step_exact,
        independent_dc_rlc_discharge_exact,
        independent_dc_breaker_clearing_exact
+include("fault_location_reference.jl")
+using .FaultLocationReference: independent_two_terminal_fault_phasors,
+                               independent_distributed_line_fault_phasors,
+                               independent_heterogeneous_tw_arrivals
+export independent_two_terminal_fault_phasors,
+       independent_distributed_line_fault_phasors,
+       independent_heterogeneous_tw_arrivals
 
 end
