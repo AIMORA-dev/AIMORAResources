@@ -144,7 +144,12 @@ export amplitude_invariant_clarke_matrix,
        independent_kron_classical_rms_reference,
        ieee9_wscc_benchmark_data,
        kundur_two_area_benchmark_data,
-       ieee39_new_england_benchmark_data
+       ieee39_new_england_benchmark_data,
+       PhasorFACTSHVDCReference,
+       IndependentEMTEnvelopeResult,
+       independent_lcc_hvdc_steady_state,
+       independent_svc_vs_statcom_limit_q,
+       independent_vsc_hvdc_emt_rk4_reference
 
 export IndependentAverageBuckTrace,
        independent_average_buck_trace,
@@ -879,5 +884,10 @@ using .RMSDynamicsReference: IndependentKronRMSResult,
                              ieee9_wscc_benchmark_data,
                              kundur_two_area_benchmark_data,
                              ieee39_new_england_benchmark_data
+include("phasor_facts_hvdc_reference.jl")
+using .PhasorFACTSHVDCReference: IndependentEMTEnvelopeResult,
+                                 independent_lcc_hvdc_steady_state,
+                                 independent_svc_vs_statcom_limit_q,
+                                 independent_vsc_hvdc_emt_rk4_reference
 
 end
