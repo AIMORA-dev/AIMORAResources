@@ -171,7 +171,7 @@ function add_site_frame(html, overview, home)
         <a href="https://aimora-dev.github.io/#studies">Applications</a>
         <a href="$overview" aria-current="location">Documentation</a>
         <a href="https://aimora-dev.github.io/#access">Access</a>
-        <a href="https://github.com/AIMORA-dev">GitHub ↗</a>
+        <a href="https://aimora-access.ahmelkholy.workers.dev/account">Account</a>
       </nav>
     </header>"""
     foot = """
@@ -180,7 +180,7 @@ function add_site_frame(html, overview, home)
       <a href="https://www.linkedin.com/company/aimora-dev/">LinkedIn</a>
       <a href="https://github.com/AIMORA-dev">GitHub</a>
       <a href="https://github.com/AIMORA-dev/.github/blob/main/CITATION.cff">Citation</a>
-      <a href="https://aimora-dev.github.io/#access">Contact us</a>
+      <a href="https://aimora-access.ahmelkholy.workers.dev/contact">Contact us</a>
     </div>"""
     root = """<div id="documenter">"""
     occursin(root, html) || error("Documenter container missing")
