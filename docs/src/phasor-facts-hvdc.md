@@ -1,4 +1,10 @@
-# Phasor FACTS and HVDC Dynamic Models
+# FACTS and HVDC controls
+
+Identify the controlled terminal, regulated quantity and operating limits before applying a disturbance.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 `AIMORA.RMSDynamics` provides eight network-coupled dynamic-phasor FACTS and HVDC realizations sharing physical converter ratings, limits, protection, discrete blocking, and tap/setpoint transitions on the sparse hybrid phasor DAE architecture.
 

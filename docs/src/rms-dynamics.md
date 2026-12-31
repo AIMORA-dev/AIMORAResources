@@ -1,4 +1,10 @@
-# RMS Transient Stability and Consistent Dynamic Initialization
+# RMS transient stability
+
+Begin with a steady operating point. Track rotor angles, speed and bus voltage through a disturbance and the recovery period.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 `AIMORA.RMSDynamics` provides consistent dynamic operating-point initialization (`REQ-DAE-INITIALIZATION-001`) and network-coupled positive-sequence RMS transient stability and dynamic security simulation (`REQ-RMS-DYNAMICS-001`), built directly on `AIMORA.BalancedPowerFlow` and `AIMORA.PhasorDAEModelAPI`.
 

@@ -1,4 +1,10 @@
-# DC and Linearized Power Flow (`REQ-PF-DC-001`)
+# Linearized AC and physical DC power flow
+
+Choose the formulation from the network itself. A linearized AC study solves for voltage angles. A resistive DC network study solves for terminal voltages.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 AIMORA provides two strictly separate static network formulations under `AIMORA.DCPowerFlowStudy`:
 

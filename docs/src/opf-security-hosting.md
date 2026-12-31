@@ -1,4 +1,10 @@
-# Optimal Power Flow, Contingency Security & DER Hosting Capacity (`AIMORA.OPFSecurityHostingStudy`)
+# Optimal power flow and hosting capacity
+
+Define the operating limits and contingencies. Identify the first constraint that restricts additional generation or load.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 `AIMORA.OPFSecurityHostingStudy` unifies three planning and operational phasor analysis workflows over a shared canonical `OPFNetworkCase`:
 

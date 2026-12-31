@@ -1,4 +1,10 @@
-# Renewable PV/BESS Plants, Microgrid Transitions, and DER Compliance Screening
+# Renewables and microgrids
+
+Specify the connection point, operating mode and disturbance sequence. Record the quantities used to assess the transition between modes.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 `AIMORA.RenewableMicrogridComplianceStudy` delivers four coupled renewable and DER engineering capabilities (`REQ-PV-SOURCE-001`, `REQ-BESS-PLANT-001`, `REQ-MICROGRID-001`, `REQ-DER-COMPLIANCE-001`):
 

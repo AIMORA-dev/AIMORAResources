@@ -1,4 +1,10 @@
-# AC and DC Arc-Flash Screening (`AIMORA.ArcFlashScreeningStudy`)
+# Arc flash screening
+
+This chapter describes model inputs and assumptions. Screening results alone cannot establish safe working conditions or protective equipment requirements.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 `AIMORA.ArcFlashScreeningStudy` provides analytical engineering screening for AC and DC arc-flash incident energy and arc-flash boundaries directly coupled to canonical `AIMORA.FaultDuty.FaultDutyResult` and `AIMORA.ProtectionCoordinationStudy.ProtectionClearingResult`.
 

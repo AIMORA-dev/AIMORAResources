@@ -1,4 +1,10 @@
-# Hybrid EMT-Phasor Co-Simulation
+# Hybrid EMT and phasor simulation
+
+Select the network boundary and the quantities exchanged at its terminals. Specify the time step on each side and the exchange interval.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 `AIMORA.HybridEMTPhasorStudy` provides multirate co-simulation coupling a positive-sequence Phasor-DAE external network with a detailed three-phase instantaneous EMT study zone across an explicit Kron-Thevenin electrical boundary.
 

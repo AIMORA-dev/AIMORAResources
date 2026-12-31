@@ -15,7 +15,7 @@ Use the [study index](generated/study-catalog.md) to check the status of each id
 
 Topic pages describe the methods and data. A study marked planned in the index has no production execution path for that revision.
 
-## Maturity is part of the numerical contract
+## How to read the study index
 
 | Status | User meaning | Required behavior |
 |---|---|---|
@@ -26,7 +26,7 @@ Topic pages describe the methods and data. A study marked planned in the index h
 
 A filename, function stub, menu entry, or catalog row does not prove implementation. The descriptor status and returned result status control the claim.
 
-# Implemented studies
+## Implemented studies
 
 The exact current count is generated from the public engine on the [Complete Study Catalog](generated/study-catalog.md). The implemented families are listed below; their internal capability breadth must be assessed from their model, case, and limitation documentation rather than inferred from the number of top-level study IDs.
 
@@ -187,7 +187,7 @@ Check base conversion, positivity, winding ordering, vector-group interpretation
 
 Parameter conversion is not a complete transformer design, thermal, insulation, inrush, wideband, protection, or manufacturer-certification study. It does not create missing test data.
 
-# Planned study domains
+## Planned study domains
 
 The current catalog also declares planned interfaces across the domains below. Their presence supports architecture and data planning; it is not a statement that numerical results are available.
 
@@ -272,7 +272,7 @@ Includes reliability indices, outage impact, asset aging, transformer loss of li
 
 Implementation requires failure/repair data provenance, network state model, uncertainty, load/environment histories, thermal/aging standards or equations, and reproducible scenario/Monte Carlo policy.
 
-# Study input and result interfaces
+## Study inputs and results
 
 ## Run request
 
@@ -295,7 +295,7 @@ An `ok` result with a noninformational warning should be promoted to a warning s
 
 Scientific model contracts can bind requested fidelity and numerical/physical domain quantities. A validity assessment identifies missing quantities, wrong types, nonfinite values, bounds violations, and fidelity mismatch. The caller can reject the request through a typed validity-domain error.
 
-# Adding a new study
+## Add a study
 
 A new descriptor should not be marked implemented until the repository contains:
 

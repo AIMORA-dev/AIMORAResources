@@ -1,6 +1,8 @@
-# Model Reference
+# Equipment models
 
-This reference describes accepted public model families and explicitly bounded planned families, their engineering meaning, principal inputs, generated state, study use, outputs, and important limitations. A named planned or case-specific family is not an executable availability claim. Exact constructors and deck syntax remain versioned API contracts; this page explains when and why each accepted family is used.
+Select a model by its terminals, required data and the electrical quantities you need to observe. For each dynamic component, specify the initial state and integration step.
+See the [study index](generated/study-catalog.md) for calculation status. Model descriptions include planned and case-specific families.
+
 
 ## Passive lumped branches
 

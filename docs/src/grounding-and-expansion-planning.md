@@ -1,4 +1,10 @@
-# Substation Grounding Design & Multi-Year Planning
+# Grounding and network expansion
+
+Select the study horizon and network configuration. Grounding and expansion studies require different site data and decision criteria.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 `AIMORA.GroundingPlanningStudy` delivers three core substation and system planning capabilities:
 

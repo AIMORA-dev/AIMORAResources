@@ -35,3 +35,12 @@ html[class*="dark"] #documenter,html[class*="mocha"] #documenter,html[class*="fr
 #documenter-page h1#AIMORA-documentation~ul li>a:first-child{display:block;font-size:1.04rem;font-weight:650}
 #documenter :focus-visible{outline:3px solid #dd9138;outline-offset:3px}
 @media print{#documenter .docs-sidebar,#documenter .docs-navbar,#documenter .docs-footer{display:none}#documenter .docs-main{margin:0}#documenter-page table{display:table;font-size:9pt}#documenter-page table :is(td,th){min-width:0;overflow-wrap:anywhere}}
+/* Maintain a common navigation surface across the built-in color schemes. */
+#documenter nav.docs-sidebar,#documenter nav.docs-sidebar .docs-menu,#documenter nav.docs-sidebar .docs-menu ul{background-color:#092335!important}
+#documenter nav.docs-sidebar .docs-menu .tocitem{color:#d8e6ee!important;background-color:transparent!important}
+#documenter nav.docs-sidebar .docs-menu li.is-active>.tocitem,#documenter nav.docs-sidebar .docs-menu .tocitem:hover{color:#97f5e1!important;background-color:#154154!important}
+#documenter nav.docs-sidebar .docs-menu .internal{border-color:#389e9d}
+#documenter nav.docs-sidebar .docs-package-name a{color:white!important}
+#documenter-page blockquote p{margin:0}
+#documenter-page .docs-heading-anchor{color:inherit}
+#documenter-page h2+table{margin-top:1rem}

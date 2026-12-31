@@ -1,4 +1,10 @@
-# Phasor IBR Models and Battery Fast Frequency Response (IEEE 39-Bus 303 MW BESS Study)
+# Battery frequency response
+
+Follow the change in frequency and battery power after a disturbance. Mark when a control limit or energy constraint affects the response.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 AIMORA provides reduced dynamic-phasor Grid-Following (GFL) and Grid-Forming (GFM) inverter-based resource (IBR) models in `AIMORA.RMSDynamics` (`REQ-PHASOR-IBR-001`) and end-to-end frequency-response / battery fast frequency response (BESS FFR) workflows in `AIMORA.FrequencyResponseStudy` (`REQ-FREQUENCY-RESPONSE-001`).
 

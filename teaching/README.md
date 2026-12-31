@@ -4,4 +4,4 @@ Teaching routes use the maintained education templates in `../report-templates/e
 
 ## Laboratory exercise
 
-Start with the [inverter case](../AIMORACases/examples/emt/inverter/). Identify the setpoint transition, find the peak output and report its time. Repeat with a smaller time step. Explain why the control overshoot and the error against the continuous solution are different quantities. Record your findings using the [laboratory profile](../report-templates/v1/education-laboratory.toml).
+Open the [breaker record](../docs/src/results-and-reporting.md). Identify the switching command and the first visible pole voltage on each phase. Explain which additional channel would establish current interruption. Record your findings using the [laboratory profile](../report-templates/v1/education-laboratory.toml).

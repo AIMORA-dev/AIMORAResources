@@ -1,6 +1,6 @@
 # AIMORACases
 
-Use these cases to investigate switching transients, transmission lines, equipment models and control behavior. Start with the [inverter](examples/emt/inverter/README.md) or compare the [ten worked cases](../GALLERY.md). Each case keeps its input, instructions and results together.
+Use the [case catalog](examples/catalog.toml) to select a network and locate its equipment data, event sequence and recording settings. The [study guide](../docs/src/getting-started.md) explains how to prepare a case.
 
 ## Organization
 
@@ -29,10 +29,10 @@ AIMORACases.available_cases()
 AIMORACases.case_path(:emt_rlc_energization)
 ```
 
-The engine repository intentionally contains no examples. Run `make check`, `make test`, and `make example` before publishing a case revision. The `example` target runs the catalog listing and every registered EMT example. Individual study examples also use their local `Makefile`, for example:
+The engine repository intentionally contains no examples. Run `make check`, `make test`, and `make example` before publishing a case revision. The `example` target runs the catalog listing and every registered EMT example. Use the local Makefile for individual studies. The following network case requires production EMT access.
 
 ```bash
-cd examples/emt/inverter
+cd examples/emt/rlc_energization
 make run
 ```
 

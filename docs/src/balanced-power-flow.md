@@ -1,6 +1,12 @@
-# Balanced Positive-Sequence AC Power Flow (`REQ-PF-BALANCED-001`)
+# Balanced AC power flow
 
-`AIMORA.BalancedPowerFlow` implements general meshed and radial balanced positive-sequence AC power flow (`StaticPhasor` / `BalancedPositiveSequenceAC`) with full per-unit and physical SI reporting, exact active and reactive power conservation, and tamper-evident operating-point results (`BalancedOperatingPointResult`).
+Use a positive-sequence model to find steady-state bus voltages, branch flows and losses. Specify the reference bus, load demand and generator limits for each island.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
+
+`AIMORA.BalancedPowerFlow` defines the inputs for radial and meshed networks. The model uses a common power base, a voltage base at each bus and a positive-sequence representation. The operating point is represented by `BalancedOperatingPointResult`.
 
 ## Supported Capabilities
 

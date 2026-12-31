@@ -1,4 +1,10 @@
-# General Phase-Domain and Sequence-Domain Unbalanced Fault Analysis
+# Unbalanced faults
+
+Specify faulted phases, grounding paths and fault impedance. Use phase quantities to identify the current through each conductor.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 `AIMORA.UnbalancedFaultStudy` solves general single, simultaneous, evolving, open-conductor, high-impedance, and user-defined faults in both balanced and mutually coupled asymmetric three-phase networks using exact sparse $3N$ Modified Nodal Analysis (MNA), returning the canonical reusable `AIMORA.FaultDuty.FaultDutyResult`.
 

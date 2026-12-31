@@ -1,4 +1,10 @@
-# DC Short-Circuit Analysis (`IEC 61660-1:1997` & Coupled Time-Domain RLC)
+# DC short-circuit calculations
+
+Identify the energy sources connected to the faulted bus. Choose whether the required result is a current estimate or its time history.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 `AIMORA.DCShortCircuitStudy` provides two explicitly separated, cross-checkable DC short-circuit formulations emitting the canonical reusable `AIMORA.FaultDuty.FaultDutyResult` plus typed `DCFaultWaveformDetail` trajectories:
 

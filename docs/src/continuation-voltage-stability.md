@@ -1,4 +1,10 @@
-# Continuation Power Flow and Static/Dynamic Voltage Stability
+# Voltage stability
+
+Define a loading direction and follow the operating point as demand increases. Record where a control limit changes the voltage response.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 `AIMORA.VoltageStabilityStudy` implements predictor-corrector Continuation Power Flow (CPF), bus Q-V reactive-margin sweeps, Gao–Morison–Kundur reduced-Jacobian V-Q modal weak-bus analysis, and combined static + dynamic voltage-stability assessment (`REQ-PF-CONTINUATION-001`, `REQ-VOLTAGE-STABILITY-001`).
 

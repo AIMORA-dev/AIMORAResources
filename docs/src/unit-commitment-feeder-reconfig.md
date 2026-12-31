@@ -1,4 +1,10 @@
-# Unit Commitment, Economic Dispatch & Feeder Reconfiguration
+# Unit commitment and feeder configuration
+
+Specify the planning horizon, demand and available equipment. Keep changes in generator commitment separate from changes in network topology.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 AIMORA provides deterministic multi-period operational optimization and distribution topology switching through `AIMORA.UnitCommitmentReconfigStudy`:
 

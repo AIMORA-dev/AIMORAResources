@@ -1,4 +1,10 @@
-# Static Protection Coordination & Thermal Withstand (`AIMORA.ProtectionCoordinationStudy`)
+# Protection coordination
+
+Use the same fault scenario for the primary and backup devices. Read operating times from the device characteristics and record the time margin.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 `AIMORA.ProtectionCoordinationStudy` provides static time-current characteristic (TCC) coordination, automated relay time-multiplier-setting (TMS) selection, CT knee-point saturation screening, and equipment short-circuit thermal withstand verification directly coupled to canonical `AIMORA.FaultDuty.FaultDutyResult` envelopes.
 

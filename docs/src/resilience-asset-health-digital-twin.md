@@ -1,4 +1,10 @@
-# Extreme-Event Resilience, Asset Health & Operational Digital Twin
+# Resilience and asset health
+
+Distinguish the observed equipment condition from a simulated outage scenario. Record the observation date and the assumptions behind the restoration sequence.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 `AIMORA.ResilienceAssetTwinStudy` provides three distinct operational-risk and lifecycle capabilities:
 

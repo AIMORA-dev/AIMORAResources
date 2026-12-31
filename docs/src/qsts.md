@@ -1,4 +1,10 @@
-# Quasi-Static Time-Series (QSTS) Simulation
+# Quasi-static time series
+
+Use time-stamped load and generation profiles to study how operating conditions change over a day. Align the profiles and controller schedules before selecting a time interval.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 `AIMORA.QSTSStudy` provides calendar-driven quasi-static time-series simulation over balanced AC networks with persistent discrete and continuous equipment states, weather and tariff profiles, warm-started sparse AC power flow, deterministic checkpoint/cold restart, uncertainty envelopes, and selective escalation into dynamic DAE/RMS or EMT domains.
 

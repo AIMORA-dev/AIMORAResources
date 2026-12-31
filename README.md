@@ -17,15 +17,9 @@ Explore how power systems respond to switching, faults and control changes. Each
 | Prepare a laboratory exercise | [Teaching material](teaching/) |
 | Trace data sources and permissions | [Provenance](provenance/) · [Licenses by path](licensing.toml) |
 
-## Reproduce a case
+## Prepare a case
 
-Place [AIMORA.jl](https://github.com/AIMORA-dev/AIMORA.jl) beside this repository. From the repository root, use a fresh destination for the example output.
-
-```sh
-julia --startup-file=no AIMORACases/examples/emt/inverter/run.jl inverter-output
-```
-
-This writes a CSV, two plots and a summary. For network cases, confirm the required capabilities in the [solver guide](docs/src/solver-reference.md). Recorded results are available even when a calculation requires a production license.
+Select the study in the [case catalog](AIMORACases/examples/catalog.toml). Open the README beside its input files for the units, initial conditions, execution requirements and output channels. For a switching study, follow the [network setup guide](docs/src/getting-started.md) and [results guide](docs/src/results-and-reporting.md).
 
 ## Contribute and cite
 

@@ -1,4 +1,10 @@
-# Sparse Hybrid Phasor DAE Kernel and Compositional Model API
+# Dynamic phasor equations
+
+Separate states that evolve over time from algebraic network quantities. Both sets must satisfy the model at initialization.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 AIMORA provides a sparse hybrid differential-algebraic equation (DAE) kernel and compositional dynamic model interface in `AIMORA.PhasorDAEModelAPI` for dynamic phasor and electromechanical transient simulations.
 

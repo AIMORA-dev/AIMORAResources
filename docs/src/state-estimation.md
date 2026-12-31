@@ -1,4 +1,10 @@
-# Static State and Topology Estimation
+# State and topology estimation
+
+Use bus and branch measurements to estimate the operating point. Each measurement needs a location, unit and uncertainty.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 `AIMORA.StateEstimationStudy` provides nonlinear AC Weighted Least Squares (WLS) static state and topology estimation fusing SCADA and synchronized PMU measurements, numerical observability analysis with observable-island decomposition, Chi-square and Largest Normalized Residual (LNR) bad-data detection and cleansing, suspect-breaker topology error processing, branch parameter uncertainty propagation, and mutually coupled three-phase unbalanced state estimation.
 

@@ -1,6 +1,6 @@
 # AIMORA Documentation
 
-This directory builds the [AIMORA engineering manual](https://aimora-dev.github.io/AIMORAResources/). Start with [the first simulation](src/getting-started.md), then use the [study guide](src/study-reference.md) to check model availability and limits.
+This directory builds the [AIMORA engineering manual](https://aimora-dev.github.io/AIMORAResources/). Start with [network study setup](src/getting-started.md), then use the [study guide](src/study-reference.md) to check model availability and limits.
 
 The documentation consumes an external `AIMORA.jl` checkout through `AIMORA_DOCS_ENGINE_PATH` or a sibling directory. It does not duplicate public packages as nested submodules.
 

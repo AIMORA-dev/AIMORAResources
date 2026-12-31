@@ -1,4 +1,10 @@
-# Small-Signal and Modal Analysis
+# Small-signal stability
+
+Identify oscillation frequencies, damping and participating states around an operating point. A change in the operating point can change the modes.
+
+> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+
+## Formulation and scope
 
 `AIMORA.SmallSignalStudy` performs descriptor-system small-signal stability and modal analysis on the exact same accepted `AIMORA.RMSDynamics` or `AIMORA.PhasorDAEModelAPI` equilibrium without re-formulating equipment equations.
 

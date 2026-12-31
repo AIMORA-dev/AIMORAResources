@@ -1,6 +1,8 @@
-# Solver Reference
+# Solver access and calculation settings
 
-## Public solver contract
+Install the [engineering package](api.md) to work with model definitions and project data. For network execution, use the access instructions supplied with your distribution. [Research and industry access](https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md) is arranged through AIMORA.
+
+## Check your installation
 
 `AIMORA.jl` owns the public backend interface. A backend reports metadata and a typed capability inventory, prepares a study, executes it, and supports state snapshot/restore when the capability requires restart or rollback.
 
@@ -17,7 +19,7 @@ AIMORA.solver_status()
 
 An authorized backend distribution provides its own explicit activation call. Activation is process-local; it does not modify project data or install hidden global licence state, and the public packages never download or activate a licensed backend automatically.
 
-## Advertised production capabilities
+## Calculation capabilities
 
 At the pinned solver revision the backend advertises typed capabilities for:
 
