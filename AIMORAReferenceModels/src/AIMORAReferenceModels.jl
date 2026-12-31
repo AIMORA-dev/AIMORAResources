@@ -1021,5 +1021,10 @@ using .OPFSecurityHostingReference: independent_3bus_congested_dc_opf,
 export independent_3bus_congested_dc_opf,
        independent_3bus_lodf_triangle,
        independent_2bus_radial_hosting_overvoltage
+include("hybrid_emt_phasor_reference.jl")
+using .HybridEMTPhasorReference: independent_monolithic_phasor_rk4_reference,
+                                 independent_monolithic_emt_3ph_reference
+export independent_monolithic_phasor_rk4_reference,
+       independent_monolithic_emt_3ph_reference
 
 end
