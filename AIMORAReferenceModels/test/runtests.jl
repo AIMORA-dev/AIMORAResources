@@ -904,3 +904,13 @@ end
     prop = independent_proportional_allocation([500.0, 300.0, 200.0], 410.0, 10.0)
     @test prop ≈ [200.0, 120.0, 80.0] atol = 1.0e-12
 end
+
+@testset "StateEstimationReference 2-bus AC, FD Gauss-Newton WLS, and 3-phase coupled flows" begin
+    m2 = independent_2bus_ac_measurements()
+    @test m2.p12_mw > 0.0 && m2.p21_mw < 0.0 && m2.p12_mw + m2.p21_mw > 0.0
+    fd = independent_fd_gauss_newton_wls(x -> [x[1], x[2], x[1] + x[2]], [0.0, 0.0], [1.0, 2.0, 3.1], [0.1, 0.1, 0.1])
+    @test abs(fd.x[1] - 1.0333333333) < 1.0e-6 && fd.chi2 > 0.0
+    Z3 = ComplexF64[0.02+0.08im 0.005+0.02im 0.005+0.02im; 0.005+0.02im 0.02+0.08im 0.005+0.02im; 0.005+0.02im 0.005+0.02im 0.02+0.08im]
+    fl = independent_3ph_coupled_branch_flows(ComplexF64[1.0, cis(-2π/3), cis(2π/3)], ComplexF64[0.98*cis(-0.05), 0.96*cis(-2π/3-0.06), 0.99*cis(2π/3-0.04)], Z3, zeros(ComplexF64, 3, 3))
+    @test all(>(0.0), real.(fl.Sf_mva))
+end
