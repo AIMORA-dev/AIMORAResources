@@ -54,3 +54,66 @@
   window.addEventListener("storage", event => { if (event.key === key || !event.key) apply(); });
   window.addEventListener("pageshow", apply);
 })();
+
+// The Center owns the login. Only the avatar is available to this header.
+(() => {
+  const origin = "https://aimora-access.ahmelkholy.workers.dev";
+  const storage = "aimora-photo";
+  let ticket = location.hash.match(/^#aimora-photo=([a-f0-9]{64})$/)?.[1];
+  if (ticket) history.replaceState(history.state, "", location.pathname + location.search);
+  let generation = 0, expires, objectURL, refreshTimer;
+  function clearPhoto(link) {
+    clearTimeout(expires);
+    link.querySelector("img")?.remove();
+    if (objectURL) URL.revokeObjectURL(objectURL);
+    objectURL = undefined;
+  }
+  async function refresh() {
+    const link = document.querySelector('.aimora-site nav a[href="' + origin + '/account"]');
+    if (!link || document.hidden) return;
+    const run = ++generation;
+    let key = "";
+    try { key = sessionStorage.getItem(storage) || ""; } catch {}
+    const body = ticket || key;
+    ticket = undefined;
+    try {
+      const response = await fetch(origin + "/site-photo", {
+        method: "POST", credentials: "include", cache: "no-store",
+        headers: { "Content-Type": "text/plain" }, body
+      });
+      if (run !== generation) return;
+      clearPhoto(link);
+      const ttl = Number(response.headers.get("X-Photo-Expires")) * 1000 - Date.now();
+      if (response.status !== 200 || !(ttl > 0)) {
+        try { sessionStorage.removeItem(storage); } catch {}
+        return;
+      }
+      const issued = response.headers.get("X-Photo-Key");
+      if (issued) try { sessionStorage.setItem(storage, issued); } catch {}
+      const image = new Image(32, 32);
+      image.alt = "";
+      image.referrerPolicy = "no-referrer";
+      image.className = "aimora-avatar";
+      image.onload = () => { if (run === generation) link.prepend(image); };
+      expires = setTimeout(() => {
+        if (run === generation) { generation++; clearPhoto(link); }
+      }, Math.min(ttl, 1200000));
+      const type = response.headers.get("Content-Type") || "";
+      if (type.startsWith("application/json")) {
+        const { github } = await response.json();
+        if (run === generation && /^\d+$/.test(github)) image.src = "https://avatars.githubusercontent.com/u/" + github + "?s=96";
+      } else if (["image/bmp", "image/svg+xml"].includes(type)) {
+        const blob = await response.blob();
+        if (run === generation) image.src = objectURL = URL.createObjectURL(blob);
+      }
+    } catch { if (run === generation) clearPhoto(link); }
+  }
+  function schedule() {
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(refresh, 60);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", schedule);
+  else schedule();
+  window.addEventListener("pageshow", e => { if (e.persisted) schedule(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) schedule(); });
+})();
