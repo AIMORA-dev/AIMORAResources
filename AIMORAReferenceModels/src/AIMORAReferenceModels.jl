@@ -996,5 +996,12 @@ export independent_inverse_relay_time,
        independent_ct_knee_ratio,
        independent_iec_60949_cable_withstand,
        independent_ieee_c57_109_xfmr_withstand
+include("arc_flash_reference.jl")
+using .ArcFlashReference: independent_lee_ac_arc_flash,
+                          independent_dc_max_power_arc_flash,
+                          independent_dc_stokes_oppenlander_bisect
+export independent_lee_ac_arc_flash,
+       independent_dc_max_power_arc_flash,
+       independent_dc_stokes_oppenlander_bisect
 
 end
