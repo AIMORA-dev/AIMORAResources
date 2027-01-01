@@ -41,7 +41,7 @@ using AIMORA
 
 ### Enter the test data
 
-The two windings are rated 132 and 33 kV. The measured impedance is 10.5% and the magnetizing current is 0.8%. Both use a 100 MVA rating. The first pair loss is 420 kW.
+The two windings are rated 132 and 33 kV. The measured impedance is 10.5% and the magnetizing current is 0.8%. Both use a 100 MVA rating. The load loss is 420 kW.
 
 ```julia
 using AIMORA.TransformerParameters
@@ -63,6 +63,8 @@ display(base.admittance_matrix_s)
 ### Read the matrices
 
 Rows and columns follow winding order, high voltage first. Diagonal elements describe each winding and off-diagonal elements describe coupling. Impedance is in ohms and admittance is in siemens. The real part of the first diagonal impedance should be about **0.182875 Ω** for this [stored test case](https://github.com/AIMORA-dev/AIMORAResources/blob/854f306/AIMORACases/examples/transformer_parameters/two_winding_short_circuit/outputs/impedance_matrix_ohm.csv). It is one matrix entry, distinct from the total short-circuit resistance referred to the high side.
+
+The [conversion routine](https://github.com/AIMORA-dev/AIMORA.jl/blob/8333f86/src/models/transformer_parameters.jl#L577-L587) stores impedance as the negative inverse of the returned admittance. When checking these particular matrices, multiply admittance by impedance and expect the negative identity matrix.
 
 ### Change one measurement
 

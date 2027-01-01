@@ -23,7 +23,7 @@ for model in (base, changed)
     Z, Y = model.impedance_matrix_ohm, model.admittance_matrix_s
     @test size(Z) == size(Y) == (2, 2)
     @test all(isfinite, Z) && all(isfinite, Y)
-    @test Z * Y ≈ [1.0 0.0; 0.0 1.0] atol=1e-8 rtol=0
+    @test Y * Z ≈ [-1.0 0.0; 0.0 -1.0] atol=5e-11 rtol=0
 end
 @test_throws ArgumentError winding_model(-1.0)
 """
