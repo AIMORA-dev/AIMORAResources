@@ -21,42 +21,36 @@ using AIMORA
 
 
 const PAGES = [
-    "Documentation" => "index.md",
-    "Start" => [
-        "Get started" => "getting-started.md",
-        "Prepare a study" => "prepare-study.md",
+    "Home" => "index.md",
+    "Get started" => [
+        "First steps" => "getting-started.md",
+        "What you can run" => "generated/availability.md",
         "Choose a study" => "professional-manual.md",
-        "Engineering workflow" => "professional-workflow.md",
-        "Study availability" => "study-reference.md",
-        "Public and licensed calculations" => "generated/availability.md",
-        "Installation and solver access" => "solver-reference.md",
+        "Prepare a study" => "prepare-study.md",
+        "Run and record a study" => "professional-workflow.md",
+        "Read your results" => "results-and-reporting.md",
+        "Solver and license" => "solver-reference.md",
         "Troubleshooting" => "troubleshooting.md",
     ],
     "Examples" => [
-        "Browse examples" => "example-catalog.md",
+        "All examples" => "example-catalog.md",
+        "Start here: series RLC circuit" => "generated/rlc-step.md",
+        "Capacitor bank switching" => "generated/breaker-voltage.md",
+        "Reclosing a charged line" => "generated/line-reclosing.md",
+        "Choosing a closing angle" => "generated/closing-angle.md",
+        "Back-to-back capacitor banks" => "generated/bank-inrush.md",
+        "Lightning along a line" => "generated/tower-surge.md",
+        "Converter during a grid fault" => "generated/converter-fault.md",
+        "Capacitor energization" => "generated/capacitor-peak.md",
         "Search the case library" => "generated/case-library.md",
-        "Find the recovery voltage across a breaker" => "generated/breaker-voltage.md",
-        "Find the voltage across a tower insulator" => "generated/tower-surge.md",
-        "Simulate a series RLC circuit" => "generated/rlc-step.md",
-        "Find the peak capacitor voltage" => "generated/capacitor-peak.md",
-        "Measure the travel time of a voltage step" => "generated/wave-arrival.md",
-        "Read bus voltages before and after switching" => "generated/tie-switch.md",
-        "Calculate line-to-line voltage" => "generated/line-voltage.md",
-        "Read a cable impedance scan" => "generated/cable-scan.md",
+        # Short exercises keep their addresses but stay out of the menu.
+        hide("Wave travel time" => "generated/wave-arrival.md"),
+        hide("Bus tie switching" => "generated/tie-switch.md"),
+        hide("Line-to-line voltage" => "generated/line-voltage.md"),
+        hide("Cable impedance scan" => "generated/cable-scan.md"),
     ],
     "Studies" => [
-        "Networks and equipment" => [
-            "Network data" => "studies.md",
-            "Cases and catalogs" => "cases-and-catalogs.md",
-            "Model reference" => "model-reference.md",
-            "Input cards" => "deck-card-reference.md",
-            "Line and cable parameters" => "wideband-line-parameters.md",
-            "Line fitting and passivity" => "coupled-line-fitting-passivity.md",
-            "Frequency-dependent lines" => "coupled-frequency-dependent-line-runtime.md",
-            "Transformers and reactors" => "transformer-reactor-hierarchy.md",
-            "Rotating machines" => "modern-emt-machine-families.md",
-        ],
-        "Electromagnetic transients" => [
+        "Transients" => [
             "Initial conditions" => "consistent-emt-initialization.md",
             "Nonlinear circuits" => "nonlinear-emt.md",
             "Measurements" => "emt-measurement-chains.md",
@@ -75,32 +69,12 @@ const PAGES = [
             "Bridge topologies" => "generic-bridge-topologies.md",
             "Controls and filters" => "extended-vsc-controls-and-filters.md",
         ],
-    ],
-    "Reference" => [
-        "Results and reporting" => [
-            "Read and report results" => "results-and-reporting.md",
-            "Engineering records" => "benchmark-guide.md",
-            "Public execution record" => "public-case-run.md",
-            "Evaluate results" => "results-and-validation.md",
-            "Validation methods" => "validation.md",
-            "Historical benchmarks" => "bpa-ipf-ts-audit-and-benchmarks.md",
-        ],
-        "Programming" => [
-            "API reference" => "api.md",
-            "Study functions" => "study-functions.md",
-            "Solver functions" => "solver-functions.md",
-            "Platform architecture" => "architecture-reference.md",
-            "Design notes" => "architecture.md",
-            "Native extensions" => "native-extensions.md",
-            "Development" => "development.md",
-        ],
-        "Indexes" => [
-            "Glossary" => "glossary.md",
-            "Studies" => "generated/study-catalog.md",
-            "Models" => "generated/model-index.md",
-            "Input cards" => "generated/deck-card-index.md",
-            "Cases" => "generated/case-catalog.md",
-            "Source coverage" => "source-coverage.md",
+        "Lines, transformers and machines" => [
+            "Line and cable parameters" => "wideband-line-parameters.md",
+            "Line fitting and passivity" => "coupled-line-fitting-passivity.md",
+            "Frequency-dependent lines" => "coupled-frequency-dependent-line-runtime.md",
+            "Transformers and reactors" => "transformer-reactor-hierarchy.md",
+            "Rotating machines" => "modern-emt-machine-families.md",
         ],
     ],
     "Planned and methods" => [
@@ -145,7 +119,33 @@ const PAGES = [
             "Resilience and asset health" => "resilience-asset-health-digital-twin.md",
         ],
     ],
-
+    "Reference" => [
+        "Glossary" => "glossary.md",
+        "Equipment models" => "model-reference.md",
+        "Input cards" => "deck-card-reference.md",
+        "Network data" => "studies.md",
+        "Cases and catalogs" => "cases-and-catalogs.md",
+        "Study status" => "study-reference.md",
+        "List of studies" => "generated/study-catalog.md",
+        "List of cases" => "generated/case-catalog.md",
+        "List of models" => "generated/model-index.md",
+        "List of input cards" => "generated/deck-card-index.md",
+    ],
+    "For developers" => [
+        "Functions" => "api.md",
+        "Study functions" => "study-functions.md",
+        "Solver functions" => "solver-functions.md",
+        "Native extensions" => "native-extensions.md",
+        "Platform architecture" => "architecture-reference.md",
+        "Design notes" => "architecture.md",
+        "Development" => "development.md",
+        "Evaluate results" => "results-and-validation.md",
+        "Validation methods" => "validation.md",
+        "Engineering records" => "benchmark-guide.md",
+        "Public execution record" => "public-case-run.md",
+        "Historical benchmarks" => "bpa-ipf-ts-audit-and-benchmarks.md",
+        "Source coverage" => "source-coverage.md",
+    ],
 ]
 
 makedocs(
@@ -170,15 +170,21 @@ makedocs(
 )
 
 # The documentation lives under /AIMORAResources/ on the same Pages site.
-function add_site_frame(html, overview, home)
+# A hidden menu entry is a tuple with its page in the third position.
+const LESSONS = Set(splitext(entry isa Pair ? last(entry) : entry[3])[1]
+    for entry in Dict(PAGES)["Examples"])
+
+function add_site_frame(html, address, page, home)
+    section = page == "getting-started" ? "start" : page in LESSONS ? "examples" : "manual"
+    current(name) = section == name ? " aria-current=\"location\"" : ""
     masthead = """
     <header class="aimora-site">
       <a class="skip-manual" href="#documenter-page">Skip to content</a>
       <nav aria-label="Main">
         <a class="brand" href="https://aimora-dev.github.io/">AIMORA</a>
-        <a href="https://aimora-dev.github.io/#studies">Applications</a>
-        <a href="$overview" aria-current="location">Documentation</a>
-        <a href="https://aimora-dev.github.io/staff/">Staff</a>
+        <a href="$(address("getting-started"))"$(current("start"))>Get started</a>
+        <a href="$(address("example-catalog"))"$(current("examples"))>Examples</a>
+        <a href="$(address(""))"$(current("manual"))>Documentation</a>
         <a href="https://aimora-dev.github.io/#access">Access</a>
         <a href="https://aimora-access.ahmelkholy.workers.dev/account">Account</a>
       </nav>
@@ -189,6 +195,7 @@ function add_site_frame(html, overview, home)
       <a href="https://www.linkedin.com/company/aimora-dev/">LinkedIn</a>
       <a href="https://github.com/AIMORA-dev">GitHub</a>
       <a href="https://github.com/AIMORA-dev/.github/blob/main/CITATION.cff">Citation</a>
+      <a href="https://github.com/AIMORA-dev/.github/blob/main/AI-USE.md">AI use</a>
       <a href="https://aimora-access.ahmelkholy.workers.dev/contact">Contact us</a>
     </div>"""
     root = """<div id="documenter">"""
@@ -201,40 +208,30 @@ function add_site_frame(html, overview, home)
         html = replace(html, introduction => (text -> """
         <div class="manual-hero">
           $text
-          <a class="study-link" href="https://aimora-dev.github.io/switching/">Explore a switching study →</a>
+          <a class="study-link" href="$(address("getting-started"))">Get started →</a>
         </div>"""), count=1)
     end
     return html
 end
 
 function add_manual_navigation(build)
-    routes = ["Overview" => "", "Get started" => "getting-started",
-              "Examples" => "example-catalog", "Cases" => "generated/case-library", "Functions" => "api",
-              "Models" => "model-reference", "Studies" => "study-reference"]
     marker = """<article class="content" id="documenter-page">"""
     for (directory, _, files) in walkdir(build), file in files
         endswith(file, ".html") || continue
         path = joinpath(directory, file)
         html = read(path, String)
         occursin(marker, html) || continue
-        links = String[]
-        overview = ""
-        for (label, route) in routes
-            target = isempty(route) ? joinpath(build, "index.html") :
-                get(ENV, "CI", "false") == "true" ? joinpath(build, route, "index.html") : joinpath(build, route * ".html")
-            isfile(target) || error("Missing manual page $target")
-            url = replace(relpath(target, directory), '\\' => '/')
-            if get(ENV, "CI", "false") == "true"
-                url = replace(url, r"index\.html$" => "")
-                isempty(url) && (url = "./")
-            end
-            isempty(route) && (overview = url)
-            active = normpath(path) == normpath(target) ? " aria-current=\"page\"" : ""
-            push!(links, "<a href=\"$url\"$active>$label</a>")
+        home = joinpath(build, "index.html")
+        depth = relpath(build, directory)
+        pretty = get(ENV, "CI", "false") == "true"
+        page = replace(relpath(path, build), '\\' => '/', "/index.html" => "", ".html" => "")
+        address(route) = replace(joinpath(depth, pretty ? (isempty(route) ? "" : route * "/") :
+            (isempty(route) ? "index" : route) * ".html"), '\\' => '/')
+        for route in ("getting-started", "example-catalog")
+            isfile(joinpath(build, pretty ? joinpath(route, "index.html") : route * ".html")) ||
+                error("Missing manual page $route")
         end
-        bar = """<nav class="manual-sections" aria-label="Documentation sections">$(join(links, " "))</nav>"""
-        html = replace(html, marker => bar * marker, count=1)
-        html = add_site_frame(html, overview, normpath(path) == normpath(joinpath(build, "index.html")))
+        html = add_site_frame(html, address, page, normpath(path) == normpath(home))
         version = get(ENV, "GITHUB_SHA", "local")
         html = replace(html, "assets/aimora.css\"" => "assets/aimora.css?v=$version\"")
         html = replace(html, "assets/manual.js\"" => "assets/manual.js?v=$version\"")

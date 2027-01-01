@@ -1,6 +1,6 @@
 # AIMORACases
 
-Use the [case catalog](examples/catalog.toml) to select a network and locate its equipment data, event sequence and recording settings. The [study guide](../docs/src/getting-started.md) explains how to prepare a case.
+Use the [case catalog](examples/catalog.toml) to select a network and locate its equipment data, event sequence and recording settings. The [study guide](../docs/src/prepare-study.md) explains how to prepare a case.
 
 ## Organization
 

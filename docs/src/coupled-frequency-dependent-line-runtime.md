@@ -1,4 +1,8 @@
-# Coupled Frequency-Dependent Line Runtime
+# Frequency-dependent lines
+
+Use a fitted line or cable in a transient study. First calculate its [parameters](wideband-line-parameters.md), then [fit them](coupled-line-fitting-passivity.md).
+
+## Technical overview
 
 AIMORA executes one exact accepted L205 complete reciprocal `2n`-port scattering realization at a time as a fixed-step phase-domain EMT element. L200 remains the physical `Z(f)`/`Y(f)` source and L205 remains the continuous rational-fit and global-passivity owner; the runtime verifies both signatures and never replaces the accepted realization by a constant-parameter, scalar-mode, independent-phase, or visually similar line.
 

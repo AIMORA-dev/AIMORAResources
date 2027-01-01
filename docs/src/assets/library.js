@@ -32,11 +32,22 @@
     function reveal() {
       const item = document.getElementById(location.hash.slice(1));
       if (item && item.classList.contains("case-item")) {
+        if (item.hidden) {
+          query.value = "";
+          selects.forEach(field => field.selectedIndex = 0);
+          filter();
+        }
         item.open = true;
         item.scrollIntoView();
       }
     }
     tools.hidden = false;
+    const collection = root.querySelector("#case-collection");
+    collection.value = "Selected cases";
+    // A typed search covers the archive too.
+    query.addEventListener("input", () => {
+      if (query.value && collection.value === "Selected cases") collection.value = "";
+    });
     filter();
     reveal();
     window.addEventListener("hashchange", reveal);

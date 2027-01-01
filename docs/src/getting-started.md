@@ -2,6 +2,8 @@
 
 How high does the voltage across a capacitor rise when you apply a 1 V step? Calculate the response of a series RLC circuit and plot the first three milliseconds. You can complete this exercise without an account or a license.
 
+To see a full study first, open the [capacitor bank switching study](https://aimora-dev.github.io/switching/) and play the recording. There is nothing to install.
+
 ## Install AIMORA
 
 Install [Julia 1.10 or later](https://julialang.org/downloads/). Start Julia in a writable folder and paste the following commands at the Julia prompt. The first run downloads the public package.
@@ -46,4 +48,9 @@ Running production network studies requires an approved license. The Windows run
 - [Apply for noncommercial research access](https://aimora-access.ahmelkholy.workers.dev/research) with your university email.
 - [Contact AIMORA about industrial use](https://aimora-access.ahmelkholy.workers.dev/contact).
 
-[Next · Prepare a network study](prepare-study.md) · [Study availability](generated/availability.md)
+## Where to go next
+
+- [What you can run](generated/availability.md) lists the free, licensed and planned calculations.
+- [Examples](example-catalog.md) answer real engineering questions step by step.
+- [Prepare a study](prepare-study.md) explains which data to collect for your own network.
+- [Troubleshooting](troubleshooting.md) helps when something does not work.

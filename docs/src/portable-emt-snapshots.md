@@ -1,4 +1,8 @@
-# Portable EMT Snapshots
+# Save and resume a run
+
+Save the complete state of a run and continue from that point later.
+
+## Technical overview
 
 AIMORA portable EMT snapshots are canonical, versioned byte envelopes for one globally accepted fixed-step synchronization point. They preserve the scientific state needed for exact continuation without serializing a Julia object graph or a private sparse factorization implementation.
 

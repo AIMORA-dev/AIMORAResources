@@ -1,4 +1,4 @@
-time_s,L_v_pu,R_v_pu,C_v_pu,XX0001_v_pu,branch_voltage_branch_fixed_2_pu,switch_voltage_switch_fixed_1_pu,switch_current_switch_fixed_1_pu,branch_current_branch_fixed_1_pu,branch_current_branch_fixed_2_pu
+time_s,L_v_pu,R_v_pu,C_v_pu,XX0001_v_pu,branch_power_branch_fixed_2_pu,switch_power_switch_fixed_1_pu,switch_energy_switch_fixed_1_pu,branch_current_branch_fixed_1_pu,branch_energy_branch_fixed_2_pu
 0,0,0,0,0,0,0,0,0,0
 3e-05,0,0,0,12,0,0,0,0,0
 6e-05,0,0,0,12,0,0,0,0,0

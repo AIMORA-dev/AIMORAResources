@@ -35,17 +35,12 @@ html[class*="dark"] #documenter,html[class*="mocha"] #documenter,html[class*="fr
 #documenter-page h1#Examples+ p + ul li:hover{border-color:var(--accent)}
 #documenter-page p:has(>a[href$=".csv"])>a:first-child[href$=".jl"]{display:inline-block;background:#006c6d;color:#fff;padding:.46rem .95rem;border-radius:4px;font-weight:600}
 #documenter-page p>img[src$=".svg"]{height:auto;max-width:100%}
-#documenter .manual-sections{display:flex;flex-wrap:wrap;gap:.15rem 1.35rem;align-items:center;padding:.3rem 0 0;border-bottom:1px solid var(--rule)}
-#documenter .manual-sections a{font-size:.92rem;color:var(--ink);font-weight:550;padding:.62rem 0;border-bottom:3px solid transparent}
-#documenter .manual-sections a[aria-current],#documenter .manual-sections a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 #documenter-page .lesson-setup{border:1px solid var(--rule);padding:.6rem 1rem;margin:1rem 0}
 #documenter-page .lesson-setup summary{color:var(--accent);cursor:pointer;font-weight:600}
 #documenter-page h1#Examples+p+ul li img{aspect-ratio:800/382;object-fit:contain}
 #documenter-page h1#Examples+p+ul li a:first-child:focus-visible{outline-offset:-3px}
 #documenter-page p>a[download]:first-child{display:inline-block;background:#006c6d;color:#fff;padding:.46rem .95rem;border-radius:4px;font-weight:600;text-decoration:none}
 #documenter-page p>a[download]:first-child:hover{background:#005054}
-@media(max-width:640px){#documenter .manual-sections{gap:0 1rem}#documenter .manual-sections a{font-size:.84rem;padding:.4rem 0}}
-@media print{#documenter .manual-sections{display:none}}
 #case-browser [hidden]{display:none!important}
 #case-browser .case-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.9rem 1rem;background:var(--tint);padding:1.15rem;border-top:3px solid #169a92}
 #case-browser label{display:grid;gap:.35rem;font-size:.86rem;font-weight:600;min-width:0}
@@ -69,9 +64,7 @@ html:root #documenter div.docs-main,html:root #documenter .docs-main>article#doc
 html:root #documenter .docs-main{padding:0 var(--gutter)}
 html:root #documenter .docs-main>article#documenter-page{margin-left:0;padding:1.75rem 0 2.5rem}
 html:root #documenter .docs-main header.docs-navbar{margin:0;min-height:3.55rem;border-color:var(--rule)}
-html:root #documenter .docs-main .manual-sections{padding-top:.25rem;gap:0 clamp(1rem,2vw,2.25rem)}
-html:root #documenter .manual-sections a{padding:.78rem 0}
-html:root #documenter .manual-sections button{
+html:root #documenter .docs-navbar .chapter-toggle{
   margin-left:auto;border:0;background:transparent;color:var(--accent);font:inherit;
   font-size:.86rem;font-weight:600;cursor:pointer;padding:.65rem 0;display:none
 }
@@ -101,7 +94,7 @@ html:root #documenter .page-outline{display:none}
 #documenter-page h1#Examples+p+ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
 @media screen and (min-width:1056px){
   html:root #documenter .docs-main{margin-left:18rem}
-  html:root #documenter .manual-sections .chapter-toggle{display:inline-block}
+  html:root #documenter .docs-navbar .chapter-toggle{display:inline-block}
   html:root #documenter.wide-reading .docs-sidebar{display:none}
   html:root #documenter.wide-reading .docs-main{margin-left:0}
 }
@@ -110,12 +103,12 @@ html:root #documenter .page-outline{display:none}
     display:grid;grid-template-columns:minmax(0,1fr) clamp(12rem,15vw,18rem);
     column-gap:var(--gutter);align-items:start
   }
-  html:root #documenter.has-outline .docs-main>:is(.docs-navbar,.manual-sections,.docs-footer){grid-column:1/-1}
+  html:root #documenter.has-outline .docs-main>:is(.docs-navbar,.docs-footer){grid-column:1/-1}
   html:root #documenter.has-outline:not(.wide-reading) .page-outline{
-    display:flex;flex-direction:column;position:sticky;top:2rem;margin-top:2rem;grid-column:2;grid-row:3;
+    display:flex;flex-direction:column;position:sticky;top:2rem;margin-top:2rem;grid-column:2;grid-row:2;
     max-height:calc(100vh - 4rem);overflow:auto;border-left:1px solid var(--rule);padding:0
   }
-  html:root #documenter.has-outline #documenter-page{grid-column:1;grid-row:3}
+  html:root #documenter.has-outline #documenter-page{grid-column:1;grid-row:2}
   html:root #documenter.has-outline:not(.wide-reading) .docs-sidebar ul.internal{display:none}
   html:root #documenter .page-outline strong{font-size:.94rem;color:var(--ink);padding:.25rem 1rem .5rem}
   html:root #documenter .page-outline a{font-size:.87rem;line-height:1.4;color:var(--muted);padding:.42rem .9rem;border-left:3px solid transparent;overflow-wrap:anywhere}
@@ -129,8 +122,6 @@ html:root #documenter .page-outline{display:none}
   #documenter-page .manual-hero+ul,#documenter-page h1#Examples+p+ul{grid-template-columns:1fr}
   #documenter-page table{display:block;overflow-x:auto}
   #documenter-page table :is(td,th){min-width:8rem;padding:.65rem}
-  html:root #documenter .docs-main .manual-sections{gap:0 1.15rem;flex-wrap:nowrap;overflow-x:auto}
-  html:root #documenter .manual-sections a{flex:none;padding:.65rem 0}
   html:root #documenter .docs-main>article#documenter-page{padding-top:1.2rem}
 }
 @media print{html:root #documenter .docs-main{margin:0;padding:0}#documenter-page p>img{max-height:55vh;object-fit:contain}}
@@ -196,8 +187,6 @@ html:root #documenter-page .table-scroll tr:hover{background:var(--wash)}
   #documenter-page .manual-hero{background-image:linear-gradient(#071d2eb0,#071d2ef5),url("https://aimora-dev.github.io/waveform.png")}
   #documenter-page .manual-hero a.study-link{font-size:.9rem}
   html:root #documenter .manual-links a:first-child{width:100%}
-  html:root #documenter .docs-main .manual-sections{flex-wrap:wrap;gap:0 1rem;overflow:visible}
-  html:root #documenter .manual-sections a{padding:.35rem 0}
 }
 @media print{
   .aimora-site,html:root #documenter .manual-links,#documenter-page .manual-hero a.study-link{display:none}
@@ -220,7 +209,7 @@ html:root[data-aimora-theme="dark"] #documenter-page p>a[download]:first-child{
     content:"";width:1rem;height:.8rem;border-block:2px solid currentColor;
     background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat
   }
-  html:root #documenter #documenter-sidebar-button::after{content:"Chapters"}
+  html:root #documenter #documenter-sidebar-button::after{content:"Menu"}
   html:root #documenter .docs-right a[title="View the repository on GitHub"]{display:none}
 }
 
@@ -280,3 +269,16 @@ html:root #documenter-page .table-scroll table :is(td,th){text-align:left!import
 html:root #documenter-page .table-scroll table .numeric{text-align:right!important;font-variant-numeric:tabular-nums}
 #documenter-page .table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #documenter-page .table-hint{font-size:.875rem;color:var(--muted);margin:0}
+
+/* Reading: keep lines short enough to follow. Tables, code and figures use the full width. */
+#documenter-page>:is(p,ul,ol,blockquote):not(:has(img)){max-width:46rem}
+#documenter-page .manual-hero~ul{max-width:none}
+#documenter-page>:is(p,ul,ol){font-size:1.045rem;line-height:1.72}
+#documenter-page>h1+p{font-size:1.16rem;color:var(--muted)}
+#documenter-page .manual-hero~h2#Find-something-quickly+ul,
+#documenter-page .manual-hero~h2[id^="What-do-you-want"]+ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+html:root #documenter .docs-navbar .chapter-toggle{white-space:nowrap;margin:0 1.25rem 0 auto}
+html:root #documenter nav.docs-sidebar ul.docs-menu ul ul .tocitem{padding-left:1.1rem}
+html:root #documenter .docs-main header.docs-navbar .docs-right{margin-left:0}
+html:root #documenter .docs-main header.docs-navbar .chapter-toggle{margin-right:1.5rem}
+@media screen and (max-width:1055px){html:root #documenter .docs-main header.docs-navbar .docs-right{margin-left:auto}}

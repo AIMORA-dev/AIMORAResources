@@ -1,4 +1,8 @@
-# Performance execution
+# Execution modes
+
+Choose how a study uses your processor, or run many cases at once. The equations and the required accuracy stay the same.
+
+## Technical overview
 
 AIMORA keeps scientific fidelity fixed while changing execution placement. A performance comparison is valid only when project, equations, initialization, representation, model tier, timestep or tolerance, event and task order, complete outputs, and error bounds are identical.
 

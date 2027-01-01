@@ -1,12 +1,12 @@
 schema = "aimora-source-coverage-v1"
 status = "audited"
 snapshot_date = "2026-08-24"
-source_count = 527
+source_count = 531
 
 [counts_by_kind]
 "atpdraw_case" = 93
 "atpdraw_exa_project" = 52
-"canonical_case_input" = 80
+"canonical_case_input" = 84
 "claimed_external_case" = 63
 "claimed_translation_packet" = 14
 "classic_case" = 16
@@ -19,7 +19,7 @@ source_count = 527
 "aimora_reference" = 15
 
 [counts_by_disposition]
-"example" = 111
+"example" = 115
 "gallery" = 142
 "negative_test" = 3
 "not_a_deck" = 14
@@ -2473,7 +2473,7 @@ owner = "AIMORACases"
 kind = "classic_case_origin"
 path = "examples/classic_emtp/SOURCE.md"
 disposition = "gallery"
-example_ids = ["classic_case0001_series_rlc_step", "classic_case0002_parallel_rlc_discharge", "classic_case0003_atpdraw_rlc", "classic_case0004_500kv_line_constants", "classic_case0005_345kv_double_circuit", "classic_case0006_230kv_high_frequency_line", "classic_case0007_capacitor_bank_recovery_voltage", "classic_case0008_back_to_back_capacitor_banks", "classic_case0009_capacitor_restrike", "classic_case0010_parallel_ehv_resonance", "classic_case0011_transmission_line_reclosing", "classic_case0012_lightning_tower_surge", "classic_case0013_potential_transformer_ferroresonance", "classic_case0014_subsynchronous_resonance", "classic_case0015_universal_induction_machine", "classic_case0050_tacs_thyristor_control"]
+example_ids = ["classic_case0001_series_rlc_step", "classic_case0002_parallel_rlc_discharge", "classic_case0003_atpdraw_rlc", "classic_case0004_500kv_line_constants", "classic_case0005_345kv_double_circuit", "classic_case0006_230kv_high_frequency_line", "classic_case0007_capacitor_bank_recovery_voltage", "classic_case0008_back_to_back_capacitor_banks", "classic_case0009_capacitor_restrike", "classic_case0010_parallel_ehv_resonance", "classic_case0011_transmission_line_reclosing", "classic_case0012_lightning_tower_surge", "classic_case0013_potential_transformer_ferroresonance", "classic_case0014_subsynchronous_resonance", "classic_case0015_universal_induction_machine", "classic_case0050_tacs_thyristor_control", "emt_capacitor_bank_inrush", "emt_lightning_along_towers"]
 reason = "The shared source record identifies the exact upstream repository, commit, rights statement, byte-identical inputs, and six documented normalizations."
 
 [[source]]
@@ -4771,3 +4771,39 @@ path = "examples/emt/battery_precharge_reversal/run.jl"
 disposition = "example"
 example_ids = ["emt_battery_precharge_reversal"]
 reason = "The AIMORA-authored runner exercises battery precharge and grid-connected reversal and writes the two waveform CSVs."
+
+[[source]]
+id = "case-input:emt:capacitor-bank-inrush"
+owner = "AIMORACases"
+kind = "canonical_case_input"
+path = "examples/emt/capacitor_bank_inrush/capacitor_bank_inrush.deck"
+disposition = "example"
+example_ids = ["emt_capacitor_bank_inrush"]
+reason = "The public deck corrects two node names in MIT-licensed classic case 0008 and adds the reactor sweep."
+
+[[source]]
+id = "case-input:emt:lightning-along-towers"
+owner = "AIMORACases"
+kind = "canonical_case_input"
+path = "examples/emt/lightning_along_towers/lightning_along_towers.deck"
+disposition = "example"
+example_ids = ["emt_lightning_along_towers"]
+reason = "The public deck corrects the tower footing node names in MIT-licensed classic case 0012."
+
+[[source]]
+id = "case-input:emt:capacitor-closing-angle"
+owner = "AIMORACases"
+kind = "canonical_case_input"
+path = "examples/emt/capacitor_closing_angle/capacitor_closing_angle.deck"
+disposition = "example"
+example_ids = ["emt_capacitor_closing_angle"]
+reason = "The AIMORA-authored synthetic deck and runner define the closing-angle sweep."
+
+[[source]]
+id = "case-input:emt:line-reclosing-overvoltage"
+owner = "AIMORACases"
+kind = "canonical_case_input"
+path = "examples/emt/line_reclosing_overvoltage/line_reclosing_overvoltage.deck"
+disposition = "example"
+example_ids = ["emt_line_reclosing_overvoltage"]
+reason = "The AIMORA-authored synthetic deck and runner define the trapped-charge reclosing comparison."

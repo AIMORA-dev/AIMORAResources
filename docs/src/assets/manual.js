@@ -4,14 +4,14 @@
     const root = document.querySelector("#documenter");
     const page = document.querySelector("#documenter-page");
     const sidebar = root?.querySelector(".docs-sidebar");
-    const bar = root?.querySelector(".manual-sections");
+    const bar = root?.querySelector(".docs-navbar");
     if (!page || !bar || !sidebar || root.classList.contains("manual-ready")) return;
     root.classList.add("manual-ready");
     sidebar.id ||= "manual-chapters";
-    sidebar.setAttribute("aria-label", "Chapters");
-    document.getElementById("documenter-sidebar-button")?.setAttribute("aria-label", "Toggle chapters");
+    sidebar.setAttribute("aria-label", "Documentation");
+    document.getElementById("documenter-sidebar-button")?.setAttribute("aria-label", "Open menu");
     const chapterHome = sidebar.querySelector(".docs-package-name a");
-    if (chapterHome) chapterHome.textContent = "Engineering manual";
+    if (chapterHome) chapterHome.textContent = "AIMORA documentation";
     const toggle = document.createElement("button");
     toggle.className = "chapter-toggle";
     toggle.type = "button";
@@ -19,11 +19,11 @@
     function showChapters(visible) {
       root.classList.toggle("wide-reading", !visible);
       toggle.setAttribute("aria-expanded", String(visible));
-      toggle.textContent = visible ? "Hide chapters" : "Show chapters";
+      toggle.textContent = visible ? "Hide menu" : "Show menu";
     }
     showChapters(true);
     toggle.addEventListener("click", () => showChapters(root.classList.contains("wide-reading")));
-    bar.append(toggle);
+    bar.insertBefore(toggle, bar.querySelector(".docs-right"));
 
     // Keep search and section links accessible in the original sidebar on small screens.
     for (const table of page.querySelectorAll("table")) {

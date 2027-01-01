@@ -21,6 +21,8 @@ after which the topology changes from \(G_{\mathrm{on}}\) to
 and resistance-state parameters. AIMORA rebuilds or updates the sparse system
 after the state mutation and then records switch voltage/current.
 
+> **Damping added.** Both inputs now include damping resistors. Without them, the voltage changes sign at every time step after a switch opens, which is a numerical effect. In the type-76 run, one large voltage step remains as the inductor current is cut off.
+
 ## Run
 
 ```bash

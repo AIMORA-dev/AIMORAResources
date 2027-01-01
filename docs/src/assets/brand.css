@@ -14,7 +14,8 @@
 @media(max-width:720px){
   .aimora-site nav{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:14px 4px;padding:14px 0;font-size:clamp(12px,3.55vw,14px)}
   .aimora-site .brand{grid-column:1/3;font-size:20px;width:auto}
-  .aimora-site .theme-choice{grid-column:3/5;grid-row:1;justify-self:end}
+  .aimora-site .theme-choice{grid-column:4;grid-row:1;justify-self:end}
+  .aimora-site nav a[href$="/account"]{grid-column:3;grid-row:1;justify-self:end}
 }
 .aimora-site nav a[href$="/account"]{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .aimora-site nav .aimora-avatar{display:block;width:32px;height:32px;margin:0;border:2px solid var(--mint);border-radius:50%;object-fit:cover;box-sizing:border-box}
@@ -25,7 +26,3 @@
 
 .aimora-site nav .aimora-avatar{overflow:hidden;flex:none;background:radial-gradient(circle at 50% 35%,#85f0da 18%,transparent 19%),radial-gradient(circle at 50% 95%,#85f0da 32%,#184d5d 33%)}
 .aimora-site nav .aimora-avatar img{display:block;width:100%;height:100%;margin:0;object-fit:cover}
-@media(max-width:720px){
-  .aimora-site nav{display:flex;flex-wrap:wrap;gap:12px 16px;justify-content:flex-start}
-  .aimora-site nav .brand{flex-basis:100%}
-}

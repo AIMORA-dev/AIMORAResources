@@ -8,8 +8,8 @@
 - `deck_requested_duration_s`: 6.0e-6
 - `plotted_duration_s`: 5.9976e-6
 - `recorded_samples`: 589
-- `nodes`: 18
+- `nodes`: 15
 - `output_channels`: 11
-- `maximum_absolute_voltage_pu`: 49.73373048003222
+- `maximum_absolute_voltage_pu`: 49.02635398700208
 - `maximum_absolute_output_pu`: 49.02635398700208
 - `interpretation`: The fast current impulse launches travelling waves along the tower and line sections; the plotted insulator voltages show the first microseconds of the surge.

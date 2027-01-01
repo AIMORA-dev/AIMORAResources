@@ -81,7 +81,7 @@ jobs:
           make -C docs build
           python3 docs/pack_examples.py
       - name: Check first use without a solver
-        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
         run: python3 docs/check_start.py
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'

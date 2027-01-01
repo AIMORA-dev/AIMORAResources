@@ -1,4 +1,26 @@
-# Extended Converter Systems
+# Converter systems
+
+Choose a converter type and how much switching detail to keep. AIMORA tells you if a combination is not supported.
+
+## How much detail do I need?
+
+| You need | Use |
+| --- | --- |
+| Power flow, control response and slow changes | `AverageValue` |
+| Switching ripple and harmonics | `SwitchingStateEquivalent` |
+| Switching losses, device stress and temperature | `SwitchingDetailed` |
+
+More detail needs more device data and a longer run.
+
+## How to start
+
+1. Choose the converter family from the [table below](#Released-boundary).
+2. Ask AIMORA which detail levels that family supports: `converter_executable_fidelities`.
+3. Run the [converter example](https://github.com/AIMORA-dev/AIMORAResources/tree/main/AIMORACases/examples/emt/extended_converter_systems) with a licensed solver, then change one value at a time.
+
+To see a converter respond to a grid fault, read [Converter during a grid fault](generated/converter-fault.md).
+
+## Technical overview
 
 AIMORA provides a reusable fixed-step instantaneous-EMT converter-system library with explicit family, fidelity, topology, modulation, application, event, state, provenance, validity and typed result contracts.
 Every admitted family/fidelity intersection executes through the same public preparation API and the activated production backend; an unsupported selection returns typed readiness instead of silently changing family, topology or fidelity.

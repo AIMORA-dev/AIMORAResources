@@ -41,7 +41,7 @@ The [line arrival exercise](generated/wave-arrival.md) reads an existing CSV, so
 ## What the waveforms represent
 
 - The [adjustable circuit](generated/rlc-step.md) evaluates the analytical step response with the values shown on the page. It uses no stored voltage samples.
-- The other seven [guided examples](example-catalog.md) read saved case outputs. The scripts calculate quantities such as peaks and travel times from those records. The plots display recorded samples with lines joining them.
+- The other eleven [guided examples](example-catalog.md) read saved case outputs. The scripts calculate quantities such as peaks and travel times from those records. The plots display recorded samples with lines joining them.
 - The [transformer record](https://github.com/AIMORA-dev/.github/blob/1b9b77c/examples/transformers.md) documents a fresh public calculation and records the differences from the stored matrices.
 - The website cover is decorative artwork. Its shape does not represent a measured voltage or a simulation result.
 

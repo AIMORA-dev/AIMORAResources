@@ -1234,3 +1234,47 @@ requires_solver = true
 reference_compatible = false
 result_kind = "waveform"
 source_ids = ["case-input:emt:battery-precharge-reversal"]
+
+[[case]]
+id = "emt_line_reclosing_overvoltage"
+study = "emt"
+path = "examples/emt/line_reclosing_overvoltage/line_reclosing_overvoltage.deck"
+entrypoint = "examples/emt/line_reclosing_overvoltage/run.jl"
+description = "Far-end overvoltage when an open line is closed uncharged, with trapped charge, and through a closing resistor."
+requires_solver = true
+reference_compatible = false
+result_kind = "waveform"
+source_ids = ["case-input:emt:line-reclosing-overvoltage"]
+
+[[case]]
+id = "emt_capacitor_closing_angle"
+study = "emt"
+path = "examples/emt/capacitor_closing_angle/capacitor_closing_angle.deck"
+entrypoint = "examples/emt/capacitor_closing_angle/run.jl"
+description = "Twenty-one energizations that relate capacitor overvoltage to the breaker closing angle."
+requires_solver = true
+reference_compatible = false
+result_kind = "waveform"
+source_ids = ["case-input:emt:capacitor-closing-angle"]
+
+[[case]]
+id = "emt_capacitor_bank_inrush"
+study = "emt"
+path = "examples/emt/capacitor_bank_inrush/capacitor_bank_inrush.deck"
+entrypoint = "examples/emt/capacitor_bank_inrush/run.jl"
+description = "Inrush between two delta capacitor banks for four current-limiting reactor sizes."
+requires_solver = true
+reference_compatible = false
+result_kind = "waveform"
+source_ids = ["case-input:emt:capacitor-bank-inrush", "emtp-bpa-cpp-ca4339d"]
+
+[[case]]
+id = "emt_lightning_along_towers"
+study = "emt"
+path = "examples/emt/lightning_along_towers/lightning_along_towers.deck"
+entrypoint = "examples/emt/lightning_along_towers/run.jl"
+description = "Insulation voltage at five towers after lightning strikes the first tower of a 230 kV line."
+requires_solver = true
+reference_compatible = false
+result_kind = "waveform"
+source_ids = ["case-input:emt:lightning-along-towers", "emtp-bpa-cpp-ca4339d"]

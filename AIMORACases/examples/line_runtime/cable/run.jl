@@ -11,7 +11,11 @@ function main()
             "coupled_line_fit.toml",
         )],
         alternative_fit_path_sets=[[
-            joinpath(@__DIR__, "inputs", "soil_110_ohm_m_fit.toml"),
+            coupled_line_runtime_fit_path(
+                "cable",
+                "outputs",
+                "coupled_line_alternative_1_fit.toml",
+            ),
         ]],
         from_node_orders=[[1, 2, 3]],
         to_node_orders=[[4, 5, 6]],

@@ -9,6 +9,8 @@ and writes a complete time-series CSV plus an SVG waveform for every case. A
 separate controlled experiment compares universal-machine types 1–12 under the
 same excitation.
 
+> **Known limit for types 6 and 7.** The type 7 stator current matches a separate calculation within 1%. The terminal voltage `BUSC2` is not correct yet: in type 7 it jumps up and down at every step for the whole run, by up to 1.93 V and by 0.60 V at 60 ms, because the start-up state is not fully consistent. Type 6 shows a smaller error of about 0.02 V. Use the currents only. Both types use generic test data.
+
 ## Machine families
 
 | Type | Physical interpretation |

@@ -2,12 +2,13 @@
 
 [All examples](../../README.md) · [Classic cases](../README.md) · [Source record](../SOURCE.md) · [Recorded outputs](outputs/)
 
+> **Corrected input.** The upstream cards 42 and 45 named the nodes `CAP1 S` and `CAP2 8`. They now name phase B, so both delta banks are complete.
+
 ## Purpose
 
 This variation of the back-to-back bank system opens phase A and then restrikes
-at 11.1 ms. A later 0.9172 s bank event is also present, which is why the
-accepted deck horizon was extended beyond the unreachable 40 ms upstream
-horizon.
+at 11.1 ms. The deck also contains a second bank event at
+0.9172 s, after the plotted window.
 
 ## Model and equations
 
@@ -30,8 +31,9 @@ admittance mutation at its scheduled time while preserving branch history.
 make run
 ```
 
-The runner computes 1.0 s of the 1.2 s accepted deck, including both the
-11.1 ms restrike and the 0.9172 s event, while recording at most 2,001 samples.
+The runner computes the first 40 ms of the 1.2 s accepted deck and records every
+20 µs, so the 11.1 ms restrike is fully visible. The run starts from zero, so it
+also shows the first energization.
 Use the CSV—not only the downsampled SVG—when inspecting exact extrema and
 event timing. `summary.md` states the plotted horizon and sample count.
 

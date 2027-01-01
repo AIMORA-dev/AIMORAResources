@@ -1,4 +1,8 @@
-# Optional DASSL-Class Variable-Step EMT
+# Variable time steps
+
+AIMORA normally uses a fixed time step. For some models, you can let the solver choose the step: small during fast changes and larger when the response is smooth.
+
+## Technical overview
 
 AIMORA provides an optional DASSL-class variable-step, variable-order implicit DAE mode for a deliberately narrow set of admitted instantaneous-EMT owners. Existing projects and APIs continue to select fixed-step EMT unless the caller explicitly constructs `EMTIntegrationSelection(DASSLClassEMTSettings(...))`. Fixed-step execution remains the reference for switching detail, convergence comparisons, and real-time/HIL workflows.
 

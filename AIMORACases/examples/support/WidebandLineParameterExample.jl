@@ -154,6 +154,30 @@ function prepare_coupled_line_fit(
     return (; response, result)
 end
 
+# The nominal fit records each alternative before any uncertainty block is added.
+# Drop the empty block from a separate fit so that both identities agree.
+function _fit_without_uncertainty(fit)
+    fitting = AIMORA.CoupledLineFitting
+    signature = fitting.coupled_line_fit_signature(
+        fit.source_response,
+        fit.settings,
+        fit.modal_preparation,
+        fit.model,
+        fit.certificate_before_enforcement,
+        fit.certificate_after_enforcement,
+        fit.enforcement,
+        fit.fit_error_before_enforcement,
+        fit.fit_error_after_enforcement,
+        fit.attempts,
+        nothing,
+    )
+    fields = map(propertynames(fit)) do name
+        name === :uncertainty ? nothing :
+        name === :deterministic_signature_sha256 ? signature : getproperty(fit, name)
+    end
+    return fitting.CoupledLineFitResult(fields...)
+end
+
 function write_coupled_line_fit_artifacts(
     output_dir,
     segment;
@@ -171,6 +195,14 @@ function write_coupled_line_fit_artifacts(
         joinpath(output_dir, "$(prefix)_fit.toml"),
         result,
     )
+    # The runtime cases accept an alternative only when it was fitted by the same
+    # engine version as the nominal line, so both files are written together.
+    alternative_fit_paths = map(enumerate(uncertainty_segments)) do (index, alternative)
+        fitting.write_coupled_line_fit(
+            joinpath(output_dir, "$(prefix)_alternative_$(index)_fit.toml"),
+            _fit_without_uncertainty(prepare_coupled_line_fit(alternative).result),
+        )
+    end
     report_path = fitting.write_coupled_line_fit_report(
         joinpath(output_dir, "$(prefix)_fit_report.txt"),
         result,
@@ -240,7 +272,7 @@ function write_coupled_line_fit_artifacts(
     result.maximum_relative_fit_error <= 0.05 || error("fit accuracy limit failed")
     result.enforcement.admittance_maximum_relative_perturbation <= 0.02 ||
         error("physical-admittance perturbation limit failed")
-    return (; fit_path, report_path, response_csv, response_svg, error_csv, error_svg,
+    return (; fit_path, alternative_fit_paths, report_path, response_csv, response_svg, error_csv, error_svg,
         passivity_csv, passivity_svg, result)
 end
 

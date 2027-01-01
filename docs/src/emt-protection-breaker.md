@@ -1,4 +1,26 @@
-# EMT Protection and Breaker Logic
+# Protection and breakers
+
+Follow a fault from the measured current, through the relay decision, to the breaker opening. AIMORA runs relay schemes that you configure. It does not choose the settings for you.
+
+## What you can study
+
+| Scheme | Question it answers |
+| --- | --- |
+| Overcurrent and earth fault | Does the main breaker trip first, and does the backup act if it fails? |
+| Distance | Does the relay see a fault inside its zone and ignore one outside? |
+| Differential | Does a transformer or bus relay trip only for an internal fault? |
+| Frequency | Does the relay respond to low frequency or a fast frequency change? |
+| DC link | Does the DC relay separate an internal fault from a normal overcurrent? |
+
+## How to start
+
+1. Open the [protection example](https://github.com/AIMORA-dev/AIMORAResources/tree/main/AIMORACases/examples/emt/generic_protection_products). It needs a licensed solver and Linux.
+2. Read the plot from left to right: fault, relay decision, trip command, contact opening, load voltage.
+3. Change one setting, then compare the trip time.
+
+You choose every setting. The example values are not recommended settings for a real relay.
+
+## Technical overview
 
 AIMORA's fixed-step protection platform connects accepted physical-to-digital measurement products to causal relay elements, deterministic scheme logic and communication, exact protection tasks, and real three-pole EMT breaker contacts. It is an execution capability for explicitly configured generic schemes, not a relay-setting optimizer or a standard-conformance claim.
 

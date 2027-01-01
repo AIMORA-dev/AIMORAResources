@@ -1,4 +1,8 @@
-# Extended Semiconductor Fidelity
+# Semiconductors
+
+Add effects such as recovered charge, tail current, switching energy and heating to a basic semiconductor switch.
+
+## Technical overview
 
 AIMORA extends the existing `PowerSemiconductorSwitch` owner with explicitly selected generic fidelity components. The unextended diode, thyristor, IGBT, and MOSFET constructors retain their existing ten-channel trace and piecewise-linear behavior.
 
