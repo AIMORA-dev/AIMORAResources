@@ -14,7 +14,10 @@ with tempfile.TemporaryDirectory() as temp:
            'JULIA_LOAD_PATH': '@:@stdlib'}
     subprocess.run(['julia', '--startup-file=no', '-e', snippets[0]],
                    cwd=root, env=env, check=True)
-    cmd = '\n'.join(snippets[1:]) + """
+    lesson = docs/'build/transformer-parameters.jl'
+    assert lesson.read_text() == '\n'.join(snippets[2:4]), "Transformer download differs from manual"
+    (root/lesson.name).write_bytes(lesson.read_bytes())
+    cmd = '\n'.join([snippets[1], 'include("transformer-parameters.jl")', snippets[4]]) + """
 using Test
 @test !AIMORA.solver_available()
 @test isapprox(r1, 0.18287524555; atol=1e-8, rtol=0)
@@ -26,6 +29,7 @@ for model in (base, changed)
     @test Y * Z ≈ [-1.0 0.0; 0.0 -1.0] atol=5e-11 rtol=0
 end
 @test_throws ArgumentError winding_model(-1.0)
+@test_throws ArgumentError winding_model(12000.0)
 """
     subprocess.run(['julia', '--startup-file=no', '-e', cmd], cwd=root,
                    env=env, check=True)

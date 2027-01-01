@@ -30,7 +30,7 @@ Change `R = 10.0` to `R = 20.0` in the script and run it again. The higher resis
 
 How does a change in measured load loss affect a transformer model? Use a two-winding short-circuit test to calculate the impedance and admittance matrices. This conversion requires no production solver.
 
-Start in a writable folder. These commands create a project environment and install the public package. Keep the generated manifest to reproduce the installed version.
+Start Julia 1.10 or later in a writable folder. Run these commands once to install AIMORA. Keep both `Project.toml` and `Manifest.toml` in the `aimora-study` folder. [Reopen that environment](api.md#Reopen-a-project) to use the same package version later.
 
 ```julia
 using Pkg
@@ -39,12 +39,21 @@ Pkg.add(url="https://github.com/AIMORA-dev/AIMORA.jl")
 using AIMORA
 ```
 
+[Download the transformer script](transformer-parameters.jl) and save it in the directory shown by `pwd()`. Run `include("transformer-parameters.jl")` at the same Julia prompt. Edit the two loss values at the top of the file and run it again to explore your measurements.
+
+Alternatively, enter the next two blocks in order. The first calculates the original matrices. The second shows how the first diagonal resistance changes.
+
 ### Enter the test data
 
 The two windings are rated 132 and 33 kV. The measured impedance is 10.5% and the magnetizing current is 0.8%. Both use a 100 MVA rating. The load loss is 420 kW.
 
 ```julia
+original_loss_kw = 420.0
+changed_loss_kw = 500.0
+
+using AIMORA
 using AIMORA.TransformerParameters
+println((julia_version=VERSION, aimora_version=pkgversion(AIMORA)))
 
 function winding_model(loss_kw)
     test = TransformerShortCircuitCase(
@@ -55,7 +64,7 @@ function winding_model(loss_kw)
     return model
 end
 
-base = winding_model(420.0)
+base = winding_model(original_loss_kw)
 display(base.impedance_matrix_ohm)
 display(base.admittance_matrix_s)
 ```
@@ -71,13 +80,18 @@ The [conversion routine](https://github.com/AIMORA-dev/AIMORA.jl/blob/8333f86/sr
 Keep the impedance magnitude fixed. Change the loss to 500 kW and inspect the change in the real part of the first diagonal element.
 
 ```julia
-changed = winding_model(500.0)
+changed = winding_model(changed_loss_kw)
 r1 = real(base.impedance_matrix_ohm[1, 1])
 r2 = real(changed.impedance_matrix_ohm[1, 1])
 println((original_ohm=r1, changed_ohm=r2, difference_ohm=r2-r1))
 ```
 
-At the same rated current, higher load loss implies a larger resistive component. Try another positive loss consistent with the impedance test. To see input validation, enter `winding_model(-1.0)` separately. A negative loss raises an `ArgumentError`. Correct the sign or check the units before retrying.
+At the same rated current, higher load loss implies a larger resistive component. To check how the function handles invalid data, try these calls separately after running the example.
+
+| Input | Why AIMORA rejects it | How to correct it |
+| --- | --- | --- |
+| `winding_model(-1.0)` | Load loss cannot be negative. | Check the measurement sign and enter the loss in kW. |
+| `winding_model(12000.0)` | On a 100 MVA base this loss implies 12% resistance, greater than the specified 10.5% impedance magnitude. | Verify kW versus W, the MVA base and the measured impedance. |
 
 This exercise converts test data. To investigate inrush you would also need a magnetic model, initial flux, switching conditions and a transient calculation.
 
