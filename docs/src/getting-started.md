@@ -1,38 +1,19 @@
 # Get started
 
-Choose the result you want. All three exercises are free and require no account.
+Choose the result you want. Both options are free and require no account.
 
 | Task | What you need | What you get |
 | --- | --- | --- |
 | [Inspect a breaker opening](https://aimora-dev.github.io/switching/) | Browser | Selectable plots of recorded pole voltages |
-| [Plot a capacitor response](generated/rlc-step.md) | Julia 1.10 or later | Analytical waveform with adjustable resistance |
 | [Convert transformer test data](#Calculate-transformer-parameters) | Julia and the public AIMORA package | New winding matrices calculated from your inputs |
 
 For production simulations, [ask about pilot access](#Apply-for-a-license). Sign-in and approval are required.
-
-## Run the circuit example
-
-Install [Julia 1.10 or later](https://julialang.org/downloads/). [Download the Julia script](generated/rlc-step.jl) into a writable folder. Start Julia there or save the file in the directory shown by `pwd()`. Run this command at the Julia prompt. No packages are needed.
-
-```julia
-include("rlc-step.jl")
-```
-
-The script evaluates the analytical step response with a 10 Ω resistor, a 5 mH inductor and a 5 μF capacitor. It prints the peak voltage and its time and saves **rlc-step.svg** beside the script.
-
-## Read the waveform
-
-Open **rlc-step.svg** in your browser. The voltage rises past 1 V because current in the inductor continues to charge the capacitor. Look for a first peak near **1.6 V at 0.5 ms**.
-
-![Capacitor voltage rises above the applied step and oscillates toward 1 V.](generated/rlc-step.svg)
-
-Change `R = 10.0` to `R = 20.0` in the script and run it again. The higher resistance reduces the peak. The [worked example](generated/rlc-step.md) explains the equations and both traces.
 
 ## Calculate transformer parameters
 
 How does a change in measured load loss affect a transformer model? Use a two-winding short-circuit test to calculate the impedance and admittance matrices. This conversion requires no production solver.
 
-Start Julia 1.10 or later in a writable folder. Run these commands once to install AIMORA. Keep both `Project.toml` and `Manifest.toml` in the `aimora-study` folder. [Reopen that environment](api.md#Reopen-a-project) to use the same package version later. The version printed by the script can be shared by several commits. Keep the manifest for the resolved source tree.
+Start [Julia 1.10 or later](https://julialang.org/downloads/) in a writable folder. Run these commands once to install AIMORA. Keep both `Project.toml` and `Manifest.toml` in the `aimora-study` folder. [Reopen that environment](api.md#Reopen-a-project) to use the same package version later. The version printed by the script can be shared by several commits. Keep the manifest for the resolved source tree.
 
 ```julia
 using Pkg
@@ -101,15 +82,14 @@ println((original_ohm=real(z1), changed_ohm=real(z2),
 println((original_magnitude_ohm=abs(z1), changed_magnitude_ohm=abs(z2)))
 ```
 
-### Check the answer by hand
+### Read the AIMORA output
 
-The high-side impedance base is 132² / 100 = 174.24 Ω. Multiply this by the per-unit loss at rated current to obtain the resistive component. Convert kW to MW before dividing by MVA. For a different test, substitute your high-side voltage, test rating, impedance percentage and total loss.
+The [public test](https://github.com/AIMORA-dev/AIMORAResources/actions/runs/53214993786) produced these results with AIMORA 0.1.0 and Julia 1.10.14.
 
-| Quantity | Hand calculation | Expected value |
-| --- | --- | ---: |
-| Resistance at 420 kW | 174.24 × 0.420 / 100 | 0.731808 Ω |
-| Resistance at 500 kW | 174.24 × 0.500 / 100 | 0.871200 Ω |
-| Impedance magnitude in both cases | 174.24 × 10.5 / 100 | 18.2952 Ω |
+| Input loss | Effective series resistance | Impedance magnitude |
+| --- | ---: | ---: |
+| 420 kW | 0.731808 Ω | 18.2952 Ω |
+| 500 kW | 0.871200 Ω | 18.2952 Ω |
 
 The resistance increases while the magnitude stays fixed, so the leakage reactance decreases. These are per-phase wye-equivalent values. They do not measure an individual winding’s DC resistance. This linear example omits vector-group phase shift. Agreement checks the conversion arithmetic only.
 

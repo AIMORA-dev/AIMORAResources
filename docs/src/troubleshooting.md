@@ -12,13 +12,7 @@
 
 ### The browser shows code instead of downloading a file
 
-Save the Julia script using the file name on the example page. Check that the name ends in `.jl`. Open a terminal in the folder where you saved it. For the [series RLC example](generated/rlc-step.md), run
-
-```bash
-julia rlc-step.jl
-```
-
-Open `rlc-step.svg` from the same folder to see the plot. The script prints the peak voltage and time in the terminal.
+Save the file as `transformer-parameters.jl` in the folder shown by `pwd()`. Follow the [AIMORA installation steps](getting-started.md#Calculate-transformer-parameters). At the Julia prompt, enter `include("transformer-parameters.jl")` to print the winding matrices and series impedance.
 
 ### The data download fails
 
@@ -26,7 +20,7 @@ For an example based on recorded results, select **Download data** and save the 
 
 ### The plot has not changed
 
-Run the script after editing a parameter, then refresh the SVG in the browser. The script replaces the plot in its own folder. The figure on the documentation page always shows the original settings.
+A recorded study displays the saved samples. Changing the plot settings does not change the network. To obtain a different response, rerun the model in a supported AIMORA environment and open the new output.
 
 ## Package setup
 
@@ -41,7 +35,7 @@ Pkg.instantiate()
 using AIMORA
 ```
 
-If the folder does not contain a project file, return to the [installation instructions](api.md). The [analytical RLC script](generated/rlc-step.md) requires only Julia. The [transformer calculation](getting-started.md#Calculate-transformer-parameters) requires the AIMORA package.
+If the folder does not contain a project file, return to the [installation instructions](api.md). The [transformer calculation](getting-started.md#Calculate-transformer-parameters) requires the AIMORA package.
 
 ### A network calculation reports no active solver
 

@@ -6,7 +6,7 @@ See the [study index](generated/study-catalog.md) for calculation status. Model 
 
 ## Passive lumped branches
 
-A resistor dissipates energy. An inductor stores energy in its magnetic field and a capacitor stores energy in its electric field. For a first circuit, [change the resistance in a series RLC branch](generated/rlc-step.md) and observe the voltage across the capacitor.
+A resistor dissipates energy. An inductor stores energy in its magnetic field and a capacitor stores energy in its electric field. For a first circuit, inspect the [recorded capacitor voltage](generated/capacitor-peak.md) after energization.
 
 | Model | Principal data | Numerical/state meaning | Typical use | Key limitations |
 | --- | --- | --- | --- | --- |

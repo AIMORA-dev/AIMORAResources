@@ -34,7 +34,7 @@ const PAGES = [
     ],
     "Examples" => [
         "All examples" => "example-catalog.md",
-        "Start here: series RLC circuit" => "generated/rlc-step.md",
+        hide("Circuit study links" => "generated/rlc-step.md"),
         "Capacitor bank switching" => "generated/breaker-voltage.md",
         "Reclosing a charged line" => "generated/line-reclosing.md",
         "Choosing a closing angle" => "generated/closing-angle.md",

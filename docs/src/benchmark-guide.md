@@ -23,7 +23,6 @@ Choose the engineering quantity you want to examine. Each record links to the mo
 | [Three-phase fault](https://github.com/AIMORA-dev/AIMORAResources/blob/f004f93/AIMORACases/examples/phasor/short_circuit_iec/run.jl) | Industrial network inputs and fault types | The example defines a fault-duty study. A verified time-domain fault-current waveform is still needed. The separate [transmission fault record](https://github.com/AIMORA-dev/AIMORAResources/tree/f004f93/AIMORACases/examples/emt/transmission_fault_switching) ends before the scheduled breaker opening and has unresolved voltage scaling. |
 | [Grid-following converter](https://github.com/AIMORA-dev/AIMORA.jl/blob/0f07e36/VERIFICATION.md) | Active and reactive power on a balanced grid | The average-value model omits switching ripple. The record includes time-step sensitivity, assumptions and case revisions. |
 | [Multimachine network](https://github.com/AIMORA-dev/AIMORAResources/tree/f004f93/AIMORACases/examples/phasor/small_signal_kundur) | Two-area network with four machines | The example describes a modal study. A reproducible operating point, trajectory and damping estimate would be needed to establish an independent benchmark. |
-| [Large network workloads](https://github.com/AIMORA-dev/AIMORAResources/tree/f004f93/AIMORACases/examples/emt/performance_execution_modes) | Matrix sizes, execution modes and residuals | A 100,000-node sparse test describes a linear system. End-to-end EMT timing, memory and scaling require complete network runs on specified hardware. |
 
 ## Reproduce a record
 

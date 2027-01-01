@@ -1,15 +1,13 @@
 module WorkedExamples
 const outdir = joinpath(@__DIR__, "src", "generated")
 const cases = joinpath(@__DIR__, "..", "AIMORACases", "examples")
-const revision = "4766707ab48922eddb8986ffc84abcfd66bdfab6"
+const revision = "854f306bde6d72d395dcb3f3df046da3f53cadfc"
 const plot_helper = read(joinpath(@__DIR__, "lesson_plot.jl"), String)
 
-function example(id, title, lead, folder, csv, model, task, operation, expected, interpretation, explore, xscale, columns, labels, xlabel, ylabel, ticks, related; rows_used="rows", figure="", archived=true)
+function example(id, title, lead, folder, csv, model, task, operation, expected, interpretation, explore, xscale, columns, labels, xlabel, ylabel, ticks, related; rows_used="rows", figure="")
     path = "$folder/outputs/$csv"
-    # New cases are not in the archived revision. Their data is served beside the lesson.
-    root = "https://github.com/AIMORA-dev/AIMORAResources/tree/$(archived ? revision : "main")/AIMORACases/examples"
-    source = archived ? "https://raw.githubusercontent.com/AIMORA-dev/AIMORAResources/$revision/AIMORACases/examples/$path" :
-        "https://aimora-dev.github.io/AIMORAResources/generated/$csv"
+    root = "https://github.com/AIMORA-dev/AIMORAResources/tree/$revision/AIMORACases/examples"
+    source = "https://raw.githubusercontent.com/AIMORA-dev/AIMORAResources/$revision/AIMORACases/examples/$path"
     localfile = joinpath(cases, path)
     cp(localfile, joinpath(outdir, csv), force=true)
     # The downloadable script and the page share the same executable lines.
@@ -43,9 +41,9 @@ function example(id, title, lead, folder, csv, model, task, operation, expected,
 
         $lead
 
-        **Data source** · Recorded AIMORA results. This script reads the saved samples and does not rerun the network. [Execution details](../public-case-run.md)
+        **Data source** · Recorded AIMORA results. The linked revision identifies the archived files. The original engine and solver builds are unconfirmed. This script reads the saved samples and does not rerun the network. [Execution details](../public-case-run.md)
 
-        [Download Julia script]($id.jl) · [Download data]($csv) · [Open network case]($root/$folder)
+        [Download data viewer]($id.jl) · [Download data]($csv) · [Open network case]($root/$folder)
 
         ## Model
 
@@ -145,7 +143,6 @@ example(
     "Ground wire minus phase (kV per kA)",
     -40:10:10,
     "[Surges and insulation](../surge-insulation-platform.md)";
-    archived=false,
     figure="![Lightning strikes tower 1. The gap is between the ground wire and the outside phase conductor.](tower-circuit.svg)\n\n")
 
 example(
@@ -185,8 +182,7 @@ example(
     "Time (ms)",
     "Far-end voltage (pu)",
     -3:1:3,
-    "[Breaker operation](../emt-protection-breaker.md)";
-    archived=false)
+    "[Breaker operation](../emt-protection-breaker.md)")
 
 example(
     "closing-angle",
@@ -218,8 +214,7 @@ example(
     "Closing angle after a voltage zero (degrees)",
     "Peak voltage (pu)",
     1:0.25:2,
-    "[Breaker operation](../emt-protection-breaker.md)";
-    archived=false)
+    "[Breaker operation](../emt-protection-breaker.md)")
 
 example(
     "bank-inrush",
@@ -228,37 +223,20 @@ example(
     "emt/capacitor_bank_inrush",
     "capacitor_bank_inrush_timeseries.csv",
     "Two delta banks have 46 µF in each leg and a reactor in each phase. The second bank closes at 17.2 ms. Four runs use reactors of 25, 100, 250 and 500 µH. The source peak is 1 V, so the results are amperes for each volt of peak phase voltage. The network is linear, so you can multiply by your own voltage.",
-    "Scale the inrush to a 12.47 kV system",
-    """phase_peak_kV = 12.47 * sqrt(2) / sqrt(3)
-    reactors = (25, 100, 250, 500)
+    "Read the peak current per volt",
+    """reactors = (25, 100, 250, 500)
     inrush(L) = maximum(abs, channel("reactor_\$(L)_uh_phase_b_a_per_v"))
-    (reactor_uH=reactors, peak_kA=round.(phase_peak_kV .* inrush.(reactors), digits=1))""",
-    (reactor_uH=(25, 100, 250, 500), peak_kA=(12.5, 7.1, 5.0, 3.8)),
-    """With 25 µH reactors the second bank draws a peak of **12.5 kA**. Reactors of 500 µH reduce it to **3.8 kA**. The first increase helps most: going from 25 to 100 µH removes 5.4 kA, while going from 250 to 500 µH removes only 1.2 kA.
-
-    The plot shows phase B, which has the highest peak. A larger reactor also slows the oscillation.
-
-    ## Check the answer
-
-    The first bank discharges into the second through two reactors. The usual estimate is `V * sqrt(C / L)`, where `C` is the two equivalent star capacitances in series (69 µF) and `L` is both reactors.
-
-    | Reactor (µH) | Estimate (kA) | AIMORA (kA) |
-    | ---: | ---: | ---: |
-    | 25 | 12.0 | 12.5 |
-    | 100 | 6.0 | 7.1 |
-    | 250 | 3.8 | 5.0 |
-    | 500 | 2.7 | 3.8 |
-
-    The estimate leaves out current from the source, so it reads too low when the reactors are large. A separate circuit calculation that includes the source agrees with AIMORA within 0.3%.""",
-    "Change `12.47` to your own line voltage in kV. Then compare the peak with the inrush rating of your breaker. The bank size also matters: these results apply only to 46 µF in each delta leg.",
+    (reactor_uH=reactors, peak_A_per_V=round.(inrush.(reactors), digits=3))""",
+    (reactor_uH=(25, 100, 250, 500), peak_A_per_V=(1.227, 0.695, 0.493, 0.376)),
+    """Phase B reaches **1.227 A/V** with 25 µH reactors and **0.376 A/V** with 500 µH reactors. The larger reactor limits the current exchanged between the two banks and slows the oscillation.""",
+    "Inspect the first crest after closing for each reactor. These results apply to the specified banks with 46 µF per delta leg.",
     1000,
     ["reactor_25_uh_phase_b_a_per_v","reactor_100_uh_phase_b_a_per_v","reactor_500_uh_phase_b_a_per_v"],
     ["25 µH","100 µH","500 µH"],
     "Time (ms)",
     "Current (A per V)",
     -1.5:0.5:1.5,
-    "[Breaker operation](../emt-protection-breaker.md)";
-    archived=false)
+    "[Breaker operation](../emt-protection-breaker.md)")
 
 example(
     "converter-fault",
@@ -427,111 +405,12 @@ example(
     -3:1:3,
     "[Switching events](../emt-protection-breaker.md)")
 
-# A self-contained analytical exercise. It does not use a network backend.
-parameters = """R = 10.0         # resistance (ohms)
-L = 5e-3         # inductance (H)
-C = 5e-6         # capacitance (F)
-t = 0:1e-6:3e-3  # time (s)"""
-solution = """alpha = R / (2L)
-omega0 = 1 / sqrt(L*C)
-@assert 0 < alpha < omega0 "Choose a positive resistance below critical damping."
-omega = sqrt(omega0^2 - alpha^2)
-v = 1 .- exp.(-alpha .* t) .* (cos.(omega .* t) .+
-    (alpha / omega) .* sin.(omega .* t))
-peak, i = findmax(v)
-answer = (peak_V=round(peak, digits=4), time_ms=round(1000*t[i], digits=3))"""
-script = joinpath(outdir, "rlc-step.jl")
-write(script, parameters, "\n", solution, "\n", plot_helper, """
-chart(joinpath(@__DIR__, "rlc-step.svg"), 1000 .* t, [v], ["Capacitor"], "Time (ms)",
-      "Voltage (V)", 0:0.5:2, "Capacitor voltage after a 1 V step")
-println(answer)
-answer
+# Preserve previously shared links without distributing a separate formula example.
+write(joinpath(outdir,"rlc-step.md"), """
+# Circuit studies
+
+[Read the capacitor voltage recorded by AIMORA](capacitor-peak.md) or
+[calculate transformer parameters](../getting-started.md#Calculate-transformer-parameters)
+with the public package.
 """)
-result = Base.include(Module(gensym(:Step), true, true), script)
-@assert 1.59 < result.peak_V < 1.62 && 0.50 <= result.time_ms < 0.51
-variant = replace(read(script, String), "R = 10.0" => "R = 20.0", "rlc-step.svg" => "rlc-damped.svg")
-damped = Base.include_string(Module(gensym(:Damped), true, true), variant, script)
-@assert 1 < damped.peak_V < result.peak_V
-write(joinpath(outdir,"rlc-circuit.svg"), """
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="210" viewBox="0 0 800 210">
-<title>Series resistor, inductor and capacitor connected to a step source</title>
-<rect width="800" height="210" fill="white"/>
-<g fill="none" stroke="#113449" stroke-width="3">
-<path d="M140 85V54H236l8 -12 16 24 16 -24 16 24 16 -24 16 24 8 -12H420
-a14 14 0 0 1 28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 28 0 H628V104
-M598 104h60 M598 119h60 M628 119V170H140V135"/>
-<circle cx="140" cy="110" r="25"/><path d="M126 120h14V100h14"/>
-<path stroke="#006e74" d="M628 54h94m-94 116h94m-7 -91h14m-7 -7v14m-7 58h14"/>
-</g>
-<g font-family="Arial,sans-serif" font-size="20" text-anchor="middle" fill="#113449">
-<text x="284" y="27">10 Ω</text><text x="476" y="27">5 mH</text>
-<text x="561" y="119">5 µF</text><text x="62" y="116">1 V step</text>
-<text x="722" y="118" fill="#006e74">v<tspan baseline-shift="sub" font-size="14">C</tspan></text>
-</g></svg>
-""")
-open(joinpath(outdir,"rlc-step.md"),"w") do io
-    println(io, """
-    # Simulate a series RLC circuit
-
-    Calculate the capacitor voltage after a 1 V step. Change the resistance to see how it affects the first peak and the decay of the oscillations.
-
-    [Download Julia script](rlc-step.jl) · [Open the waveform](rlc-step.svg)
-
-    ## Circuit
-
-    ![A resistor and inductor in series with a capacitor. The output is the voltage across the capacitor.](rlc-circuit.svg)
-
-    At time zero, the source changes from 0 to 1 V. The initial current and capacitor voltage are zero. This exercise uses the analytical solution for an ideal series circuit. It runs with Julia 1.10 or later and requires no additional packages.
-
-    ## Set the component values
-
-    Save the script in a writable folder and run `julia rlc-step.jl`, or enter the two code blocks in order at the Julia prompt.
-
-    ```julia
-    $parameters
-    ```
-
-    ## Calculate the voltage
-
-    The resistance determines the decay rate `alpha`. The inductance and capacitance determine the undamped angular frequency `omega0`. Use the damped angular frequency `omega` to calculate the voltage at each time sample.
-
-    ```julia
-    $solution
-    ```
-
-    **Output**
-
-    ```text
-    $result
-    ```
-
-    ![Capacitor voltage rises above the applied step and oscillates toward one volt.](rlc-step.svg)
-
-    The capacitor reaches **$(result.peak_V) V** at **$(result.time_ms) ms**. Current through the inductor continues to charge the capacitor after its voltage reaches 1 V. The resistor dissipates energy as the oscillations decay.
-
-    ## Change the resistance
-
-    Set `R = 20.0` and run the script again. Open the updated `rlc-step.svg` in your browser. The first peak is lower and the oscillations decay faster. Save a copy of the original plot before rerunning if you want to keep both.
-
-    ```@raw html
-    <details class="lesson-setup"><summary>Show the result for 20 Ω</summary>
-    ```
-
-    The first peak is **$(damped.peak_V) V** at **$(damped.time_ms) ms**. Increasing the resistance increases the rate at which the circuit dissipates energy.
-
-    ![Capacitor voltage with a 20 ohm series resistor](rlc-damped.svg)
-
-    ```@raw html
-    </details>
-    ```
-
-    ## Limits
-
-    This solution applies to an underdamped circuit. Keep the resistance positive and below `2 * sqrt(L/C)`, about 63.25 Ω for these values. The reported peak is the highest sampled value.
-
-    ## See also
-
-    [Read an archived capacitor waveform](capacitor-peak.md) · [Equipment models](../model-reference.md) · [All examples](../example-catalog.md)
-    """)
-end
 end

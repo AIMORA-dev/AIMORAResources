@@ -1,6 +1,10 @@
 # Examples
 
-[Plot a series RLC response](generated/rlc-step.md) with Julia alone, or [calculate transformer parameters](getting-started.md#Calculate-transformer-parameters) with the public AIMORA package. Both let you change an input and calculate a new result without an account.
+[Calculate transformer parameters](getting-started.md#Calculate-transformer-parameters) with AIMORA. Change a measured loss and read the new winding matrices. No account is required.
+
+**Recorded result** means you are reading saved AIMORA output. Moving a cursor or plotting another channel uses the same run. Independent checks help interpret the data.
+
+[Series RLC energization](generated/capacitor-peak.md) shows how the capacitor voltage rises above the applied step.
 
 The six studies below use recorded data. Open a study to see the inputs, the waveform and the calculation behind the answer.
 
@@ -10,28 +14,15 @@ The six studies below use recorded data. Open a study to see the inputs, the wav
 
 - [![Peak voltage against closing angle](generated/closing-angle.svg)](generated/closing-angle.md) [Choosing a closing angle](generated/closing-angle.md) When should a capacitor breaker close? In 21 runs, the worst instant is 72°, not the voltage peak. **Recorded result**
 
-- [![Inrush current for three reactors](generated/bank-inrush.svg)](generated/bank-inrush.md) [Back-to-back capacitor banks](generated/bank-inrush.md) How large should the reactor be? At 12.47 kV, inrush falls from 12.5 kA to 3.8 kA. **Recorded result**
+- [![Inrush current for three reactors](generated/bank-inrush.svg)](generated/bank-inrush.md) [Back-to-back capacitor banks](generated/bank-inrush.md) Increasing the reactor from 25 to 500 µH reduces the peak from 1.227 to 0.376 A/V. **Recorded result**
 
 - [![Insulation voltage at three towers](generated/tower-surge.svg)](generated/tower-surge.md) [Lightning along a 230 kV line](generated/tower-surge.md) Is the next tower at risk? The struck tower sees 34.5 kV per kA. The next sees 10.1. **Recorded result**
 
 - [![Converter phase currents](generated/converter-fault.svg)](generated/converter-fault.md) [Converter during a grid fault](generated/converter-fault.md) What happens when the grid voltage collapses? Current peaks at 1.4 times normal before recovery. **Recorded result**
 
-## Start here
+## Reading an AIMORA study
 
-[Simulate a series RLC circuit](generated/rlc-step.md). Change the resistance, run the script again and see how the overshoot changes. **Runs free**
-
-Then compare it with a network simulation of a [capacitor being energized](generated/capacitor-peak.md), where a 1 pu step drives the capacitor to 1.924 pu. **Recorded result**
-
-## What the labels mean
-
-| Label | Meaning |
-| :--- | :--- |
-| Runs free | The script calculates the answer on your computer. No account or license is needed. |
-| Recorded result | The free script reads saved AIMORA results. See [study availability](generated/availability.md) before attempting to reproduce the underlying simulation. |
-
-## How these results are checked
-
-Each of the six studies above compares its result with a hand calculation or an independent circuit model. The lesson page shows the comparison and states what the model leaves out.
+The [capacitor energization study](generated/capacitor-peak.md) records the response of an AIMORA network. Inspect the first peak and the time step used to capture it. The data viewers read existing samples. A new network run requires a supported licensed installation.
 
 ## Short exercises
 
@@ -46,4 +37,4 @@ These small exercises practise reading saved data. They contain few samples and 
 
 ## Downloads and more cases
 
-[Explore capacitor bank switching in your browser](https://aimora-dev.github.io/switching/), or [download all twelve scripts](https://aimora-dev.github.io/AIMORAResources/generated/aimora-examples.zip) with their data and plots. For other equipment, [search the case library](generated/case-library.md).
+[Explore capacitor bank switching in your browser](https://aimora-dev.github.io/switching/), or [download the transformer calculation and eleven recorded studies](https://aimora-dev.github.io/AIMORAResources/generated/aimora-examples.zip) with their data and plots. For other equipment, [search the case library](generated/case-library.md).

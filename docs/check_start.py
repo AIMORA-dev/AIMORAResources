@@ -13,20 +13,15 @@ for page in ('getting-started', 'troubleshooting', 'solver-reference', 'example-
             raise ValueError(f'{page}.md links to missing section {route}#{fragment}')
 
 snippets = re.findall(r'```julia\n(.*?)```', (docs/'src/getting-started.md').read_text(), re.S)
-assert len(snippets) == 5
+assert len(snippets) == 4
 with tempfile.TemporaryDirectory() as temp:
     root = Path(temp)
-    script = docs/'build/generated/rlc-step.jl'
-    (root/script.name).write_bytes(script.read_bytes())
-    # Run the analytical lesson before package installation in its own process.
     env = {**os.environ, 'JULIA_DEPOT_PATH': str(root/'depot') + ':',
            'JULIA_LOAD_PATH': '@:@stdlib'}
-    subprocess.run(['julia', '--startup-file=no', '-e', snippets[0]],
-                   cwd=root, env=env, check=True)
     lesson = docs/'build/transformer-parameters.jl'
-    assert lesson.read_text() == '\n'.join(snippets[2:4]), "Transformer download differs from manual"
+    assert lesson.read_text() == '\n'.join(snippets[1:3]), "Transformer download differs from manual"
     (root/lesson.name).write_bytes(lesson.read_bytes())
-    cmd = '\n'.join([snippets[1], 'include("transformer-parameters.jl")', snippets[4]]) + """
+    cmd = '\n'.join([snippets[0], 'include("transformer-parameters.jl")', snippets[3]]) + """
 using Test
 @test !AIMORA.solver_available()
 # Keep the matrix-entry regression separate from the series-impedance check.
@@ -51,5 +46,4 @@ end
 """
     subprocess.run(['julia', '--startup-file=no', '-e', cmd], cwd=root,
                    env=env, check=True)
-    assert (root/'rlc-step.svg').read_bytes() == script.with_suffix('.svg').read_bytes()
-    print("Public RLC SVG and transformer conversion passed without a solver")
+    print("AIMORA transformer conversion passed without a solver")

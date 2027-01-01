@@ -277,10 +277,14 @@ function _bool_text(value)
 end
 
 function _write_case_catalog(path::AbstractString, repository_root::AbstractString)
+    audit = read(joinpath(@__DIR__, "src", "public-case-run.md"), String)
+    stopped = Set(m.captures[1] for m in eachmatch(
+        r"(?m)^\| \[`([a-z0-9_]+)`\]\([^\n]+?\) \| Needs review \|", audit))
     catalog_path = joinpath(repository_root, "AIMORACases", "examples", "catalog.toml")
     isfile(catalog_path) || error("Case catalog not found at $(catalog_path)")
     parsed = TOML.parsefile(catalog_path)
     cases = collect(get(parsed, "case", Any[]))
+    filter!(case -> case["id"] != "emt_performance_execution_modes", cases)
     sort!(cases; by = case -> (string(get(case, "study", "")), string(get(case, "id", ""))))
     study_counts = Dict{String,Int}()
     for case in cases
@@ -288,13 +292,13 @@ function _write_case_catalog(path::AbstractString, repository_root::AbstractStri
         study_counts[study] = get(study_counts, study, 0) + 1
     end
     open(path, "w") do io
-        println(io, "# Complete Runnable Case Catalog")
+        println(io, "# Complete Case Catalog")
         println(io)
-        println(io, "This page is generated from the canonical `aimora-examples-v2` catalog. It documents every registered public case without inventing numerical results. Case-specific reports and committed artifacts remain the authority for actual values.")
+        println(io, "This page is generated from the canonical `aimora-examples-v2` catalog. It documents registered AIMORA cases. The independent performance fixture is listed only in the [execution audit](../public-case-run.md) and is excluded here. This catalog describes case inputs without inventing numerical results. Case-specific reports and committed artifacts remain the authority for actual values.")
         println(io)
         println(io, "- Registered cases: **$(length(cases))**")
         println(io, "- Study groups: **$(length(study_counts))**")
-        println(io, "- Solver-required cases: **$(count(case -> get(case, "requires_solver", false) === true, cases))**")
+        println(io, "- Cases marked as solver-required in the catalog: **$(count(case -> get(case, "requires_solver", false) === true, cases))**")
         println(io, "- Historical-reference-compatible cases: **$(count(case -> get(case, "reference_compatible", false) === true, cases))**")
         println(io)
         println(io, "## Catalog by study")
@@ -335,10 +339,18 @@ function _write_case_catalog(path::AbstractString, repository_root::AbstractStri
             println(io, "| Primary input | `$(input)` |")
             println(io, "| Entrypoint | `$(entrypoint)` |")
             println(io, "| Result contract | `$(result_kind)` |")
-            println(io, "| Production solver required | $(_bool_text(get(case, "requires_solver", false))) |")
+            if id in stopped
+                println(io, "| Execution | [Public run did not complete](../public-case-run.md#Why-six-cases-stopped). Licensed execution remains unverified. |")
+            else
+                println(io, "| Production solver required | $(_bool_text(get(case, "requires_solver", false))) |")
+            end
             println(io, "| Historical reference compatible | $(_bool_text(get(case, "reference_compatible", false))) |")
             println(io, "| Evidence/source identifiers | $(_escape_cell(join(string.(source_ids), ", "))) |")
             println(io)
+            if id in stopped
+                println(io, "[Inspect archived data](../public-case-run.md#Why-six-cases-stopped)")
+                continue
+            end
             println(io, "```bash")
             println(io, command)
             println(io, "```")
