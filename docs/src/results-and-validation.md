@@ -400,4 +400,4 @@ Before using a result in a decision or publication, confirm:
 - [ ] Unsupported phenomena and uncertainty are stated.
 - [ ] The reproduction command and revisions are retained.
 
-The generated [Complete Runnable Case Catalog](generated/case-catalog.md) identifies the result kind and execution route for every registered public example. Case outputs remain the authority for numerical values; this manual never substitutes invented numbers for missing evidence.
+The generated [Complete Case Catalog](generated/case-catalog.md) identifies the result kind and execution route for every registered public example. Case outputs remain the authority for numerical values; this manual never substitutes invented numbers for missing evidence.

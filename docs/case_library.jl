@@ -59,7 +59,8 @@ const selected = Dict(
 const without_plot = Set(["transformer_parameters_two_winding_short_circuit",
     "transformer_parameters_saturable_two_winding", "emt_parsed_deck_trace", "emt_multi_case_sequence"])
 @assert all(id -> haskey(ids,id), union(keys(selected),without_plot))
-const published = entries
+# The performance fixture solves its own matrix and plots preset timings.
+const published = filter(c -> c["id"] != "emt_performance_execution_modes", entries)
 escape(s) = replace(string(s), "&"=>"&amp;", "<"=>"&lt;", ">"=>"&gt;", "\""=>"&quot;")
 link(url,label) = "<a href=\"$(escape(url))\">$(escape(label))</a>"
 function topic(c)
@@ -96,11 +97,13 @@ function render(io)
     licensed = count(c -> execution(c) == "Licensed", published)
     println(io, """# Case library
 
+    The public audit includes one additional independent performance check. Only scripts that use AIMORA appear here.
+
     Start with **$(length(selected)) selected cases**. Each one answers a clear engineering question. Choose **Technical archive** to browse the other $(total-length(selected)) cases, which are records of individual models and software checks.
 
     You can view every input and saved result here. Running a case may need a license: **$passed** cases completed in the [public run](../public-case-run.md), **$licensed** need a licensed solver and **$failed** have a [script that is unavailable](../public-case-run.md#Why-six-cases-stopped) in the public package.
 
-    For additional input scripts outside the registry, see the [phasor collection](https://github.com/AIMORA-dev/AIMORAResources/tree/main/AIMORACases/examples/phasor). For step-by-step lessons, open [Guided examples](../example-catalog.md). For study status, see [What you can run](availability.md).
+    For 28 additional AIMORA input scripts outside the registry, whose execution was not covered by the public check, see the [phasor collection](https://github.com/AIMORA-dev/AIMORAResources/tree/main/AIMORACases/examples/phasor). For step-by-step lessons, open [Guided examples](../example-catalog.md). For study status, see [What you can run](availability.md).
 
     ```@raw html
     <section id="case-browser" aria-label="Engineering case library">
@@ -166,7 +169,7 @@ function availability(io)
 
     | | What you get |
     | :--- | :--- |
-    | **Free** | Build models, prepare data, read every saved result and run the [free example](rlc-step.md). |
+    | **Free** | Build models, prepare data, read every saved result and [calculate transformer parameters](../getting-started.md#Calculate-transformer-parameters). |
     | **With a license** | Simulate networks: switching, lightning, faults, machines and converters. [How to get a license](../getting-started.md#Apply-for-a-license). |
     | **Planned** | Power flow, short circuit, protection coordination and other studies. You can read the methods now. |
 
@@ -198,7 +201,7 @@ function availability(io)
     end
     println(io,"""
 
-    The [analytical RLC exercise](rlc-step.md) runs independently of the network case above. The [case library](case-library.md) lists all registered examples.
+    The [case library](case-library.md) lists registered cases that use AIMORA.
 
     ## Equipment calculations
 

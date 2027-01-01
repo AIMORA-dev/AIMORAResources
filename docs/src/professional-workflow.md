@@ -99,7 +99,7 @@ Before execution, reject:
 
 ## 6. Build or select a case
 
-The canonical public cases live in `AIMORACases/examples`. Locate a suitable case in the generated [Complete Runnable Case Catalog](generated/case-catalog.md).
+The canonical public cases live in `AIMORACases/examples`. Locate a suitable case in the generated [Complete Case Catalog](generated/case-catalog.md).
 
 A professional case directory should contain:
 
@@ -144,7 +144,7 @@ In a configured network study environment with production EMT access, open the A
 make -C AIMORACases/examples/emt/rlc_energization run
 ```
 
-Open the case’s `outputs` folder and locate the CSV, waveform and summary. If you only need the ideal circuit response, use the [standalone circuit exercise](generated/rlc-step.md).
+Open the case’s `outputs` folder and locate the CSV, waveform and summary. [Inspect the recorded AIMORA response](generated/capacitor-peak.md) without running the network.
 
 ## 9. Review results
 

@@ -1,18 +1,18 @@
 # Troubleshooting
 
-Find the first step that failed. Start with the script or input file, then check the package environment and the calculation settings.
+| What you see | Likely cause | What to do |
+| --- | --- | --- |
+| The browser displays Julia code | It opened the script as text. | [Save the file with its .jl extension](#The-browser-shows-code-instead-of-downloading-a-file). |
+| Julia cannot find AIMORA | The project environment is missing or inactive. | [Open the installed project](#Julia-cannot-find-AIMORA). |
+| The transformer calculation rejects a measurement | The loss, units or excitation may be inconsistent. | [Check the test values](getting-started.md#Correct-invalid-inputs). |
+| The plot still shows the original curve | The documentation image is a fixed example. | [Open the new SVG from your folder](#The-plot-has-not-changed). |
+| `solver_status()` shows `:open_core` | This is normal in a public session. Check the source field for the reason. | [Check which process is running](#A-network-calculation-reports-no-active-solver). |
 
 ## Worked examples
 
 ### The browser shows code instead of downloading a file
 
-Save the Julia script using the file name on the example page. Check that the name ends in `.jl`. Open a terminal in the folder where you saved it. For the [series RLC example](generated/rlc-step.md), run
-
-```bash
-julia rlc-step.jl
-```
-
-Open `rlc-step.svg` from the same folder to see the plot. The script prints the peak voltage and time in the terminal.
+Save the file as `transformer-parameters.jl` in the folder shown by `pwd()`. Follow the [AIMORA installation steps](getting-started.md#Calculate-transformer-parameters). At the Julia prompt, enter `include("transformer-parameters.jl")` to print the winding matrices and series impedance.
 
 ### The data download fails
 
@@ -20,7 +20,7 @@ For an example based on recorded results, select **Download data** and save the 
 
 ### The plot has not changed
 
-Run the script after editing a parameter, then refresh the SVG in the browser. The script replaces the plot in its own folder. The figure on the documentation page always shows the original settings.
+A recorded study displays the saved samples. Changing the plot settings does not change the network. To obtain a different response, rerun the model in a supported AIMORA environment and open the new output.
 
 ## Package setup
 
@@ -35,11 +35,18 @@ Pkg.instantiate()
 using AIMORA
 ```
 
-If the folder does not contain a project file, return to the [installation instructions](api.md). The standalone scripts in [Examples](example-catalog.md) run without installing AIMORA.
+If the folder does not contain a project file, return to the [installation instructions](api.md). The [transformer calculation](getting-started.md#Calculate-transformer-parameters) requires the AIMORA package.
 
 ### A network calculation reports no active solver
 
-Run `AIMORA.solver_status()` after loading the package. The mode `:open_core` means that no production solver is active in this session. Follow the activation instructions supplied with your distribution or [request access](https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md).
+Run `state = AIMORA.solver_status()` in the Julia session where you saw the message. If `state.mode` is `:open_core`, inspect `state.source` before changing the installation.
+
+| Source | Meaning | Next step |
+| --- | --- | --- |
+| `:not_installed` | This session has no loaded solver. A licensed runtime may still be installed on the computer. | With an authorized installation, [launch your study from Julia](solver-reference.md#Launch-a-licensed-study-from-Julia). Otherwise [review pilot access](getting-started.md#Apply-for-a-license). |
+| `:access_denied` | The loaded solver failed its access check. Several errors can cause this status. | Run `AIMORA.require_solver()` in the same session and follow the specific diagnostic. |
+
+A study launched with `AIMORA.run_licensed("study.jl")` runs in a separate process. The original Julia session can stay in public mode after a successful study.
 
 ### A study is unavailable
 

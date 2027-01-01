@@ -415,7 +415,7 @@ outputs and analysis windows
 end of case
 ```
 
-Start from a registered case instead of creating an undocumented format from scratch. The generated [Complete Runnable Case Catalog](generated/case-catalog.md) gives the input and entrypoint for every public example.
+Start from a registered case instead of creating an undocumented format from scratch. The generated [Complete Case Catalog](generated/case-catalog.md) gives the input and entrypoint for every public example.
 
 # Adding or changing a card family
 

@@ -16,7 +16,6 @@ Threaded and local-process modes accept independent prepared jobs only. Each job
 
 Native CUDA is limited to the registered Float64 dense fixed-admittance many-right-hand-side kernel. On the accepted Linux tower and RTX 3060 profile, the first measured equal-accuracy crossover is 256 right-hand sides for a 96-node matrix; smaller batches are refused or may select CPU only through an explicit pre-execution fallback. This is not a universal or cross-machine speedup claim.
 
-The canonical public example is `AIMORACases/examples/emt/performance_execution_modes`. It records the analytic P0 reference, P1 execution definitions, the 100,000-node sparse P2 storage tier, the 4,096-right-hand-side CUDA tier, residuals, errors, and the reviewed crossover curve.
 
 ## Limits
 

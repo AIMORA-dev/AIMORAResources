@@ -9,9 +9,9 @@ AIMORA Resources brings together the engineering manual, network cases, equipmen
 
 - [Capacitor bank switching](https://aimora-dev.github.io/switching/) — Select a breaker pole and replay 50 ms of archived voltages in your browser.
 - [Lightning on a 230 kV line](https://aimora-dev.github.io/AIMORAResources/generated/tower-surge/) — Calculate the voltage across a tower insulator from two recorded channels.
-- [Series RLC circuit](https://aimora-dev.github.io/AIMORAResources/generated/rlc-step/) — Change the resistance and calculate a new analytical response.
+- [Transformer parameters](https://aimora-dev.github.io/AIMORAResources/getting-started/#Calculate-transformer-parameters) — Use AIMORA to convert short-circuit test data into winding matrices.
 
-[Download the twelve lessons](https://aimora-dev.github.io/AIMORAResources/generated/aimora-examples.zip) with scripts, data and plots. Eleven lessons analyze saved results. The RLC lesson evaluates the circuit equations. See the [public run report](https://aimora-dev.github.io/AIMORAResources/public-case-run/) before running a network case.
+[Download the examples](https://aimora-dev.github.io/AIMORAResources/generated/aimora-examples.zip) for the AIMORA transformer calculation and eleven archived studies. The CSV files contain saved outputs. Check the [public run report](https://aimora-dev.github.io/AIMORAResources/public-case-run/) before running a network case.
 
 ## Find engineering material
 
