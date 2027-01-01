@@ -413,7 +413,7 @@ example(
     | B | 1.85059 | 30.55 |
     | C | 2.51504 | 44.45 |
 
-    A recorder that stopped after one 60 Hz cycle would miss the largest sample on pole C. Pole A reaches its largest recorded value at the last sample, so extend the recording window before treating its peak as settled. The opening command alone cannot establish current extinction or a breaker rating.
+    Pole C already reaches 2.51503 pu at 11.10 ms. Both this reading and the largest sample round to 2.515 pu. The 50 µs sampling grid falls at different points near successive 60 Hz crests. On pole A, the crests at 16.65 and 33.35 ms also round to the final sample magnitude of 1.881 pu. The opening command alone cannot establish current extinction or a breaker rating.
 
     ## Check the answer
 
