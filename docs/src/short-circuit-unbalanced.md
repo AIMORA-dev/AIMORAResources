@@ -6,7 +6,7 @@ Specify faulted phases, grounding paths and fault impedance. Use phase quantitie
 
 `AIMORA.UnbalancedFaultStudy` solves general single, simultaneous, evolving, open-conductor, high-impedance, and user-defined faults in both balanced and mutually coupled asymmetric three-phase networks using exact sparse $3N$ Modified Nodal Analysis (MNA), returning the canonical reusable `AIMORA.FaultDuty.FaultDutyResult`.
 
-## Supported Network Elements and Fault Primitives
+## Network Elements and Fault Primitives
 
 1. **Network Elements:**
    - Asymmetric mutually coupled $3\times 3$ lines/cables (`PhaseBranchSpec`) with optional $3\times 3$ shunt admittance matrices (and convenience conversion from sequence impedances $(Z_0, Z_1, Z_2)$ via `sequence_to_phase_matrix`).
@@ -23,4 +23,4 @@ Specify faulted phases, grounding paths and fault impedance. Use phase quantitie
 
 - Fundamental-frequency phasor steady-state per stage; does not model sub-cycle electromagnetic switching transients, saturation, or IEC/ANSI statutory voltage multipliers.
 
-See `AIMORAResources/AIMORACases/examples/phasor/short_circuit_unbalanced/run.jl` for a runnable 3-stage evolving fault example.
+See `AIMORAResources/AIMORACases/examples/phasor/short_circuit_unbalanced/run.jl` for a 3-stage evolving fault example.

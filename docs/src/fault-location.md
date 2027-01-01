@@ -16,4 +16,4 @@ The method described for `AIMORA.FaultLocationStudy` covers all four canonical f
 4. **Multi-Lateral Distribution-Feeder Localization (`run_distribution_fault_location`):**
    - Live switch topology traversal (`FeederSectionSpec.in_service`), tapped-load current compensation, enumeration of all equidistant lateral candidates with explicit `ambiguous::Bool` flagging, and candidate disambiguation via Fault-Passage Indicators (`:fpi`) and smart-meter voltage-sag WLS sensors (`:voltage_sag`).
 
-See `AIMORAResources/AIMORACases/examples/phasor/fault_location/run.jl` for a runnable example.
+See `AIMORAResources/AIMORACases/examples/phasor/fault_location/run.jl` for a model example.

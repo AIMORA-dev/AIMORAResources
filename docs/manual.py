@@ -48,7 +48,7 @@ def notice(page, states):
         ids = PLANNED[page].split()
         expected = "planned"
         label = "Planned"
-        detail = "The related standalone studies listed here cannot run in this version, even with a license. The examples describe the method."
+        detail = "Standalone execution is planned. Model code and examples may be available separately. A license does not enable this catalog entry."
     else:
         ids = PARAMETERS[page].split() if page in PARAMETERS else ["emt"]
         expected = "implemented"
@@ -60,7 +60,7 @@ def notice(page, states):
             detail = "Transformer parameter conversion is public. Simulating the transformer in a network requires a licensed EMT solver."
         else:
             label = "Available"
-            detail = "The catalog includes line and cable constants. Check the calculation requirements for each case. Network simulation requires a licensed EMT solver."
+            detail = "Line and cable constants are implemented in the catalog. Check the requirements of each case before running it. Network simulations need a license."
     for key in ids:
         if states.get(key) != expected:
             raise ValueError(f"{page} disagrees with catalog for {key}. Review execution requirements.")
@@ -102,12 +102,19 @@ def finish():
             body = (f'<aside class="study-status"><strong>{label}</strong> {detail} '
                     f'<a href="{link}">Study catalog</a></aside>') + body
             pending.remove(page)
+        # This manual is published at a single URL without a version selector.
+        before = re.sub(r'<script src="(?:\.\./)*(?:siteinfo|versions)\.js"></script>', '', before)
         if 'generated' in path.parts:
             before = re.sub(r'<a [^>]+title="Edit source on GitHub"[^>]*>.*?</a>', '', before, flags=re.S)
         if len(description) > 160:
             description = description[:157].rsplit(' ', 1)[0] + '…'
         before = before.replace('Documentation for AIMORA.', html.escape(description))
-        path.write_text(before + marker + title + sep + body)
+        rendered = before + marker + title + sep + body
+        if 'Documentation for AIMORA.' in rendered or 'REQ-' in text(body):
+            raise ValueError(f"Unfinished reader copy in {path}")
+        if page in studies | planned and rendered.count('class="study-status"') != 1:
+            raise ValueError(f"Expected one status for {page}")
+        path.write_text(rendered)
     if pending:
         raise ValueError(f"Missing study pages {pending}")
 

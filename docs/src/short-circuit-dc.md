@@ -18,4 +18,4 @@ The method described for `AIMORA.DCShortCircuitStudy` covers two explicitly sepa
 - Lumped-parameter RLC DC grid representation; does not model distributed traveling-wave cable reflections or sub-microsecond power-electronic IGBT switching.
 - Reports `conformance_claim = :analytical_implementation`; external statutory certification is not claimed.
 
-See `AIMORAResources/AIMORACases/examples/phasor/short_circuit_dc/run.jl` for a runnable 750 V BESS/traction substation example.
+See `AIMORAResources/AIMORACases/examples/phasor/short_circuit_dc/run.jl` for a 750 V BESS/traction substation example.

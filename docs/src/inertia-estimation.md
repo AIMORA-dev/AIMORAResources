@@ -15,7 +15,7 @@ $$2 H_{\mathrm{sync}} \frac{d(\Delta f_{\mathrm{pu}})}{dt} + D_{\mathrm{sync}} \
 - **Active-power sign convention:** $\Delta P_{\mathrm{disturbance}} < 0$ represents a generation trip or load increase (active-power deficit driving $df/dt < 0$); $\Delta P_{\mathrm{BESS}} > 0$ represents fast active-power injection supporting frequency recovery.
 - **Physical versus apparent inertia:** When battery fast frequency response (FFR) provides derivative virtual inertia $\Delta P_{\mathrm{vi}} = -K_d \, df/dt$, including measured or reconstructed $\Delta P_{\mathrm{BESS}}(t)$ in the regional balance recovers physical synchronous inertia $H_{\mathrm{sync}}$ (kinetic energy $E_{\mathrm{sync}} = H_{\mathrm{sync}} S_{\mathrm{base}}$ in MW·s). Omitting $\Delta P_{\mathrm{BESS}}(t)$ (`bess_attribution = :omitted`) yields apparent effective inertia $H_{\mathrm{app}} \approx H_{\mathrm{sync}} + \frac{K_d f_0}{2 S_{\mathrm{base}}}$, and the result explicitly sets `inertia_kind = :apparent_effective` with a diagnostic warning.
 
-## Supported Estimation Methods
+## Estimation Methods
 
 1. **Disturbance integral-swing (`:disturbance_swing`):** Integrates the regional swing equation via trapezoidal quadrature over the post-event inertial window to avoid noisy numerical differentiation, solving for $(H, D)$ with HAC-consistent standard errors and 95% confidence intervals.
 2. **Quadratic frequency fitting (`:quadratic_fit`):** Fits $\Delta f(t) = c_0 + c_1 (t - t_0) + c_2 (t - t_0)^2$ over the initial post-disturbance window and evaluates $H = \Delta P_{\mathrm{step,pu}} f_0 / (2 c_1)$ with analytical Delta-method uncertainty.

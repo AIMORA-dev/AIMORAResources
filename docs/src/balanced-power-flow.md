@@ -28,6 +28,6 @@ On system three-phase base $S_{\mathrm{base}}$ (`base_mva`) and bus line-to-line
 
 The formulation describes balanced three-phase fundamental-frequency sinusoidal steady state. Phase unbalance, explicit neutral conductors, harmonics, and dynamic electromechanical transients belong to unbalanced power flow, harmonic studies, and RMS dynamics.
 
-## Public Example
+## Model example
 
-See `AIMORACases/examples/phasor/balanced_power_flow/run_example.jl` for runnable IEEE 14-bus (Newton-Raphson & Fast Decoupled XB) and SI radial feeder examples.
+See `AIMORACases/examples/phasor/balanced_power_flow/run_example.jl` for IEEE 14-bus (Newton-Raphson & Fast Decoupled XB) and SI radial feeder examples.

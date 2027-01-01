@@ -45,6 +45,6 @@ All quantities are formulated in physical SI units (`V`, `A`, `Ω`, `S`, `W`), w
 
 Every converged solution satisfies nodal KCL, nodal power balance, and global energy conservation $\sum P_{\mathrm{gen}} - \sum P_{\mathrm{load}} - \sum P_{\mathrm{shunt}} - \sum P_{\mathrm{loss}} = 0$. Operating points beyond the maximum transferable DC power (voltage-collapse nose point) are detected and reported as `:not_converged` with typed diagnostics.
 
-## 3. Public Example
+## 3. Model example
 
-See `AIMORACases/examples/phasor/dc_power_flow/run_example.jl` for runnable IEEE 14-bus AC linearized and 5-bus multi-voltage physical DC microgrid examples.
+See `AIMORACases/examples/phasor/dc_power_flow/run_example.jl` for IEEE 14-bus AC linearized and 5-bus multi-voltage physical DC microgrid examples.
