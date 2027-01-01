@@ -200,6 +200,16 @@ function availability(io)
 
     The [analytical RLC exercise](rlc-step.md) runs independently of the network case above. The [case library](case-library.md) lists all registered examples.
 
+    ## Equipment calculations
+
+    | Calculation | Access | Output |
+    | --- | --- | --- |
+    | `line_constants` | Licensed runtime | Overhead line impedance and capacitance |
+    | `cable_constants` | Licensed runtime | Cable model and frequency scan |
+    | `transformer_parameters` | Public package | Winding parameters and generated branches |
+
+    These requirements apply to the registered standalone cases. Running a transient network with the resulting equipment requires the licensed runtime.
+
     ## Main studies
 
     | Study | Status | Read more |
