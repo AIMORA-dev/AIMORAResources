@@ -30,7 +30,7 @@ Change `R = 10.0` to `R = 20.0` in the script and run it again. The higher resis
 
 How does a change in measured load loss affect a transformer model? Use a two-winding short-circuit test to calculate the impedance and admittance matrices. This conversion requires no production solver.
 
-Start Julia 1.10 or later in a writable folder. Run these commands once to install AIMORA. Keep both `Project.toml` and `Manifest.toml` in the `aimora-study` folder. [Reopen that environment](api.md#Reopen-a-project) to use the same package version later.
+Start Julia 1.10 or later in a writable folder. Run these commands once to install AIMORA. Keep both `Project.toml` and `Manifest.toml` in the `aimora-study` folder. [Reopen that environment](api.md#Reopen-a-project) to use the same package version later. The version printed by the script can be shared by several commits. Keep the manifest for the resolved source tree.
 
 ```julia
 using Pkg
@@ -39,7 +39,7 @@ Pkg.add(url="https://github.com/AIMORA-dev/AIMORA.jl")
 using AIMORA
 ```
 
-[Download the transformer script](transformer-parameters.jl) and save it in the directory shown by `pwd()`. Run `include("transformer-parameters.jl")` at the same Julia prompt. Edit the two loss values at the top of the file and run it again to explore your measurements.
+[Download the transformer script](transformer-parameters.jl) and save it in the directory shown by `pwd()`. Run `include("transformer-parameters.jl")` at the same Julia prompt. To explore this example, change only the second loss. To model a different transformer, replace all test values at the top of the script, including both ratings. Use loss values measured at the same rated current and on the stated test base.
 
 Alternatively, enter the next two blocks in order. The first calculates the original matrices. The second shows how the first diagonal resistance changes.
 
@@ -48,6 +48,11 @@ Alternatively, enter the next two blocks in order. The first calculates the orig
 The two windings are rated 132 and 33 kV. The measured impedance is 10.5% and the magnetizing current is 0.8%. Both use a 100 MVA rating. The load loss is 420 kW.
 
 ```julia
+winding_kv = [132.0, 33.0]  # high side, low side
+impedance_percent = 10.5
+test_rating_mva = 100.0
+magnetizing_percent = 0.8
+magnetizing_rating_mva = 100.0
 original_loss_kw = 420.0
 changed_loss_kw = 500.0
 
@@ -57,8 +62,9 @@ println((julia_version=VERSION, aimora_version=pkgversion(AIMORA)))
 
 function winding_model(loss_kw)
     test = TransformerShortCircuitCase(
-        1, [132.0, 33.0], [Float64(loss_kw)], [10.5], [100.0],
-        0.8, 100.0, [(:H1, :H0), (:X1, :X0)])
+        1, winding_kv, [Float64(loss_kw)], [impedance_percent],
+        [test_rating_mva], magnetizing_percent, magnetizing_rating_mva,
+        [(:H1, :H0), (:X1, :X0)])
     model = transformer_short_circuit_parameters(test)
     model.physical_checks_passed || error("Check the transformer test data")
     return model
@@ -86,7 +92,7 @@ r2 = real(changed.impedance_matrix_ohm[1, 1])
 println((original_ohm=r1, changed_ohm=r2, difference_ohm=r2-r1))
 ```
 
-At the same rated current, higher load loss implies a larger resistive component. To check how the function handles invalid data, try these calls separately after running the example.
+At the same rated current, higher load loss implies a larger resistive component. To check how the function handles invalid data, try these calls separately with the original ratings and impedance.
 
 | Input | Why AIMORA rejects it | How to correct it |
 | --- | --- | --- |
