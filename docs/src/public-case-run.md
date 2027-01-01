@@ -4,6 +4,8 @@
 
 [Engine](https://github.com/AIMORA-dev/AIMORA.jl/tree/0f07e36b57f20a8eb5ae110a2c427380ad755c7d) · [Case catalog](https://github.com/AIMORA-dev/AIMORAResources/tree/f004f9376be2ce1535ce08f109f6118e5bb05a5e/AIMORACases/examples/catalog.toml)
 
+These results apply to the engine and catalog revisions linked above. A completed script demonstrates execution on that pair of revisions. Check the [engineering records](benchmark-guide.md) for numerical evidence.
+
 The runner started each of the 14 cases marked as public in a separate process
 with an empty output folder. Completion means exit code zero and at least one saved file.
 The check covers execution only. The licensed network solver was absent.
@@ -35,6 +37,8 @@ The six scripts failed at the import on line 8, before a result was written. In 
 | `Companion` | Machine and TACS interface |
 | `Nonlinear` | Nonlinear characteristic curves |
 | `Sources` | Source waveform gallery |
+
+The tabulated sources script also imports `Sources` after `EMTStudy`. A successful first import alone would not demonstrate that the script can finish. Until a new public run records its outputs, use the saved results for these six cases.
 
 The [line arrival exercise](generated/wave-arrival.md) reads an existing CSV, so you can still complete that exercise. Executing the underlying network model is a separate task.
 

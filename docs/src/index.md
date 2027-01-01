@@ -1,8 +1,8 @@
 # AIMORA documentation
 
-Learn to simulate switching, lightning and faults in power networks, and check the results.
+Inspect a recorded switching event, calculate winding parameters or prepare a network study. Production network simulations require an approved license.
 
-- [Get started](getting-started.md) New to AIMORA? See a result, run a free example and install the package.
+- [Get started](getting-started.md) Plot an analytical response or convert transformer test data with AIMORA.
 - [Examples](example-catalog.md) Follow real engineering questions from the circuit to the answer.
 - [What you can run](generated/availability.md) See what is free, what needs a license and what is planned.
 

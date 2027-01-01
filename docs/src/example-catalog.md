@@ -1,6 +1,8 @@
 # Examples
 
-Each example starts with an engineering question and ends with an answer you can check. Start with the series RLC circuit. It runs free on your computer with Julia alone.
+[Plot a series RLC response](generated/rlc-step.md) with Julia alone, or [calculate transformer parameters](getting-started.md#Calculate-transformer-parameters) with the public AIMORA package. Both let you change an input and calculate a new result without an account.
+
+The six studies below use recorded data. Open a study to see the inputs, the waveform and the calculation behind the answer.
 
 - [![Three breaker pole voltages](generated/breaker-voltage.svg)](generated/breaker-voltage.md) [Capacitor bank switching](generated/breaker-voltage.md) Which breaker pole sees the highest voltage? Pole C reaches 2.515 pu, and a one-cycle recording would miss it. **Recorded result**
 
@@ -25,7 +27,7 @@ Then compare it with a network simulation of a [capacitor being energized](gener
 | Label | Meaning |
 | :--- | :--- |
 | Runs free | The script calculates the answer on your computer. No account or license is needed. |
-| Recorded result | The free script reads saved AIMORA results. Running the network again needs a [licensed solver](generated/availability.md). |
+| Recorded result | The free script reads saved AIMORA results. See [study availability](generated/availability.md) before attempting to reproduce the underlying simulation. |
 
 ## How these results are checked
 
