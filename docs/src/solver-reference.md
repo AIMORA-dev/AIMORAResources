@@ -23,11 +23,23 @@ Loading a backend selects a calculation engine for the current process. The sele
 
 The production runtime is in pilot testing. It is distributed separately from the public workspace. Follow the [access guide](https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md) to apply and arrange delivery. Use the same account in Center and Studio.
 
-1. Open the activation assistant in the authorized Windows installation. Enter the device code in Center and review your approved agreement.
-2. Accept the agreement and download the license. The assistant checks its signature, device and dates before installing it under `LocalAppData/AIMORA`.
-3. Start your study. If activation fails, check your account, device and system clock. A free Studio account alone does not grant production access.
+### First study with browser activation
 
-A new interactive OpenWorkspace study can start the assistant when activation is missing. Automated jobs require prior activation. For an approved extension, download the new file and run `aimora-open renew`.
+1. Choose **Activate AIMORA** in Studio or start a study from an interactive Windows terminal. The Windows assistant opens Center.
+2. Sign in with the approved account. Check that the eight characters in Center match the code on the computer. Cancel if they differ.
+3. Review the device, duration and agreement. Accept the terms to start your license. Keep the assistant open until it confirms installation.
+
+The assistant verifies the signed license before replacing any installed file. A script started through OpenWorkspace continues after successful activation. Studio and scripts reuse the same activation in your Windows profile.
+
+### Renew or change computers
+
+Accept the renewal in Center and choose **License → Install renewal** in Studio or run `aimora-open renew`. A remembered sign-in does not extend the license. Batch jobs need prior activation.
+
+For a replacement computer, run `Activate.cmd -DeviceCode` on the new PC. Submit its code in **My licenses** and wait for owner approval. If the device has no usable TPM, request a software exception through Messages. Use `Activate.cmd -Software` after approval.
+
+### Manual installation
+
+For installations without browser activation, use the device code to accept the agreement in Center. Download the file and run `Activate.cmd -LicensePath "C:\Downloads\aimora.lic"` with its actual path. Use `AIMORA.cmd license-example.jl` in the installation folder to check access. If Windows reports a clock error, synchronize the system time before retrying.
 
 ## Calculation capabilities
 
