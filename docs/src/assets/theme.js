@@ -116,8 +116,13 @@
       }, Math.min(ttl, 1200000));
       const type = response.headers.get("Content-Type") || "";
       if (type.startsWith("application/json")) {
-        const { github } = await response.json();
+        const { github, linkedin } = await response.json();
         if (run === generation && /^\d+$/.test(github)) image.src = "https://avatars.githubusercontent.com/u/" + github + "?s=96";
+        else if (run === generation && typeof linkedin === "string" && linkedin.length <= 2048) {
+          const photo = new URL(linkedin);
+          if (photo.origin === "https://media.licdn.com" && !photo.username && !photo.password &&
+              photo.pathname.startsWith("/dms/image/")) image.src = photo.href;
+        }
       } else if (["image/bmp", "image/svg+xml"].includes(type)) {
         const blob = await response.blob();
         if (run === generation) image.src = objectURL = URL.createObjectURL(blob);
