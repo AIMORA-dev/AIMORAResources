@@ -1,4 +1,8 @@
-# Wideband Line Parameters
+# Line and cable parameters
+
+Calculate the series impedance and shunt admittance of a line or cable over a range of frequencies. You need the conductor positions, materials and soil data.
+
+## Technical overview
 
 AIMORA prepares coupled phase-domain series impedance ``Z(f)`` in ohm per metre and shunt admittance ``Y(f)`` in siemens per metre on an explicit, strictly increasing frequency grid. The result is parameter data for later line-model selection; it is not a rational fit, propagation model, convolution history, or time-domain line realization.
 

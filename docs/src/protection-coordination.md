@@ -2,13 +2,11 @@
 
 Use the same fault scenario for the primary and backup devices. Read operating times from the device characteristics and record the time margin.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
-`AIMORA.ProtectionCoordinationStudy` provides static time-current characteristic (TCC) coordination, automated relay time-multiplier-setting (TMS) selection, CT knee-point saturation screening, and equipment short-circuit thermal withstand verification directly coupled to canonical `AIMORA.FaultDuty.FaultDutyResult` envelopes.
+The method described for `AIMORA.ProtectionCoordinationStudy` covers static time-current characteristic (TCC) coordination, automated relay time-multiplier-setting (TMS) selection, CT knee-point saturation screening, and equipment short-circuit thermal withstand verification directly coupled to canonical `AIMORA.FaultDuty.FaultDutyResult` envelopes.
 
-## Supported Devices & Standards
+## Devices & Standards
 
 - **Inverse-Time & Definite-Time Overcurrent Relays (ANSI 51/50):** IEC 60255-151:2009 (`:iec_standard_inverse`, `:iec_very_inverse`, `:iec_extremely_inverse`, `:iec_long_time_inverse`), IEEE C37.112-2018 (`:ieee_moderately_inverse`, `:ieee_very_inverse`, `:ieee_extremely_inverse`), and `:definite_time`, with optional instantaneous (50) element, pickup/timing tolerance bands, overtravel, breaker interrupting time, and IEEE C37.110 CT knee-point saturation screening ($V_{\text{req}} = I_{\text{sec}}(R_{\text{ct}} + Z_b)(1 + X/R) > V_{\text{knee}}$).
 - **Expulsion & Current-Limiting Fuses:** Monotonic log-log piecewise-linear minimum-melting-time (MMT) and total-clearing-time (TCT) curves with configurable pre-heating safety factor.

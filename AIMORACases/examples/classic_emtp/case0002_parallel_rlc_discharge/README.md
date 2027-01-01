@@ -43,4 +43,9 @@ Before closing, the capacitor retains its initial condition. Afterwards, the
 voltage and inductor current exchange energy while resistance damps the
 oscillation. This change at 0.5 ms is the main waveform feature to inspect.
 
+The recorded voltage follows the exact solution with a delay of 1.5 time steps
+after the switch closes. The largest difference is 0.092 pu at a 10 µs step,
+0.018 pu at 2 µs and 0.009 pu at 1 µs. Use a smaller step if the exact closing
+instant matters.
+
 Provenance and rights: [../SOURCE.md](../SOURCE.md).

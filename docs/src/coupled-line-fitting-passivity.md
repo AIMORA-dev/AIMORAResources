@@ -1,4 +1,21 @@
-# Coupled Line Fitting and Passivity
+# Line fitting and passivity
+
+Turn frequency data for a line or cable into a model that a transient study can use. The passivity check makes sure the model cannot create energy.
+
+## When you need this
+
+Line impedance changes with frequency. Use a fitted model when a fast transient makes that change important, such as switching or lightning. For a steady 50 or 60 Hz study, a simpler line model is enough.
+
+## How to start
+
+1. Calculate the line data over a frequency range. See [line parameters](wideband-line-parameters.md).
+2. Run the [cable fit](https://github.com/AIMORA-dev/AIMORAResources/tree/main/AIMORACases/examples/line_fitting/cable) or the [overhead line fit](https://github.com/AIMORA-dev/AIMORAResources/tree/main/AIMORACases/examples/line_fitting/overhead) with a licensed solver.
+3. Check two results: the largest fit error, and whether the passivity check passed.
+4. Use the accepted fit in a [time simulation](coupled-frequency-dependent-line-runtime.md).
+
+The examples accept a fit only when its error is 5% or less. If no fit passes, AIMORA stops and tells you why.
+
+## Technical overview
 
 AIMORA prepares one accepted uniform overhead-line or cable segment at a time as a complete reciprocal two-terminal rational response. The preparation consumes the exact L200 phase-domain series-impedance and shunt-admittance matrices, segment length, phase order, positive port reference impedance, and source signature. A changed source signature invalidates the fit.
 

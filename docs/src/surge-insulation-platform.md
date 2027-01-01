@@ -1,4 +1,26 @@
-# Surge and Insulation Platform
+# Surges and insulation
+
+Study lightning and switching surges with models for arcs, arresters, towers, grounding and flashover.
+
+## What you can study
+
+| Model | Use it to find |
+| --- | --- |
+| Breaker arc | Whether the arc goes out or strikes again |
+| Surge arrester | Peak voltage, absorbed energy and temperature rise |
+| Lightning on a tower | Tower-top voltage and flashover across the insulator |
+| Fast surge in gas-insulated equipment | Terminal voltage with corona losses |
+| Repeated random surges | The estimated chance of insulation failure, with its uncertainty |
+
+## How to start
+
+1. Read [Lightning along a 230 kV line](generated/tower-surge.md) for a worked answer with a plot.
+2. Run the [surge example](https://github.com/AIMORA-dev/AIMORAResources/tree/main/AIMORACases/examples/emt/surge_insulation_platform) with a licensed solver.
+3. Replace the example arrester, tower and ground data with your own.
+
+The example data are generic. Do not use them for insulation design or grounding safety.
+
+## Technical overview
 
 AIMORA's surge and insulation layer supplies separately selected instantaneous-EMT models for interruption and fault arcs, metal-oxide arresters, lightning currents and multistrokes, tower/channel traveling waves, linear and ionizing grounding, disruptive-effect and leader flashover, dynamic corona, GIS/GIL terminal sections, and deterministic statistical insulation studies. It extends the accepted nonlinear, event, line, transformer, breaker, snapshot, and result owners; it does not create a second timestep loop or imply a complete insulation-design tool.
 

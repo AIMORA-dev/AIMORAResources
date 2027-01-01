@@ -6,6 +6,9 @@ This larger three-phase example combines distributed-line behavior, a fault
 connection, and breaker timing. It demonstrates how a study can request many
 waveform channels from one Julia deck execution.
 
+To see the breaker open, use [classic case 0011](../../classic_emtp/case0011_transmission_line_reclosing/).
+It runs the same network for 80 ms.
+
 ## Model, units, and assumptions
 
 The fixed-card deck declares a 60 Hz, three-phase transmission system, mutually coupled source equivalents, line sections, a saturable transformer description, a phase-A receiving-end fault branch, and scheduled breakers. Time is seconds and the requested traces are normalized per unit by the Julia reporting layer; physical deck parameters retain their fixed-card engineering units. The declared run uses a 33.3 µs step and ends at 10 ms. Therefore the faulted initial interval is executed, but the 20 ms breaker opening and 96 ms fault clearing remain outside this particular horizon.

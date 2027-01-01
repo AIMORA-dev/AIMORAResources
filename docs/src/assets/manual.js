@@ -4,14 +4,14 @@
     const root = document.querySelector("#documenter");
     const page = document.querySelector("#documenter-page");
     const sidebar = root?.querySelector(".docs-sidebar");
-    const bar = root?.querySelector(".manual-sections");
+    const bar = root?.querySelector(".docs-navbar");
     if (!page || !bar || !sidebar || root.classList.contains("manual-ready")) return;
     root.classList.add("manual-ready");
     sidebar.id ||= "manual-chapters";
-    sidebar.setAttribute("aria-label", "Chapters");
-    document.getElementById("documenter-sidebar-button")?.setAttribute("aria-label", "Toggle chapters");
+    sidebar.setAttribute("aria-label", "Documentation");
+    document.getElementById("documenter-sidebar-button")?.setAttribute("aria-label", "Open menu");
     const chapterHome = sidebar.querySelector(".docs-package-name a");
-    if (chapterHome) chapterHome.textContent = "Engineering manual";
+    if (chapterHome) chapterHome.textContent = "AIMORA documentation";
     const toggle = document.createElement("button");
     toggle.className = "chapter-toggle";
     toggle.type = "button";
@@ -19,11 +19,11 @@
     function showChapters(visible) {
       root.classList.toggle("wide-reading", !visible);
       toggle.setAttribute("aria-expanded", String(visible));
-      toggle.textContent = visible ? "Hide chapters" : "Show chapters";
+      toggle.textContent = visible ? "Hide menu" : "Show menu";
     }
     showChapters(true);
     toggle.addEventListener("click", () => showChapters(root.classList.contains("wide-reading")));
-    bar.append(toggle);
+    bar.insertBefore(toggle, bar.querySelector(".docs-right"));
 
     // Keep search and section links accessible in the original sidebar on small screens.
     for (const table of page.querySelectorAll("table")) {
@@ -31,6 +31,26 @@
       frame.className = "table-scroll";
       table.before(frame);
       frame.append(table);
+      const rows = [...table.rows];
+      for (const header of rows[0]?.cells || []) {
+        const cells = rows.slice(1).map(row => row.cells[header.cellIndex]);
+        if (cells.length && cells.every(cell => cell && /^[+−-]?[0-9][0-9,.]*(?:e[+-]?\d+)?%?$/i.test(cell.textContent.trim()))) {
+          for (const cell of [header, ...cells]) cell.classList.add("numeric");
+        }
+      }
+      const hint = document.createElement("p");
+      hint.className = "table-hint";
+      hint.textContent = "Scroll sideways to see all columns →";
+      frame.before(hint);
+      function fit() {
+        const wide = frame.scrollWidth > frame.clientWidth + 1;
+        hint.hidden = !wide;
+        frame.tabIndex = wide ? 0 : -1;
+        if (wide) frame.setAttribute("aria-label", hint.textContent);
+        else frame.removeAttribute("aria-label");
+      }
+      fit();
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(frame);
     }
     const headings = [...page.querySelectorAll(":scope > h2[id]")];
     if (headings.length < 3 || page.querySelector("#AIMORA-documentation, #Examples, #case-browser")) return;

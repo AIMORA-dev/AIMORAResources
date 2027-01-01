@@ -56,7 +56,14 @@ function main()
     println("Hybrid EMT-Phasor status: $(res.status) (converged=$(res.converged))")
     println("  Macro steps: $(length(res.port_trace.times_macro_s) - 1), Micro steps: $(length(res.port_trace.times_micro_s) - 1)")
     println("  G1 peak rotor angle: $(round(maximum(g1.delta_rad); digits=5)) rad, final omega: $(round(g1.omega_pu[end]; digits=5)) pu")
-    println("  Max interface power residual: $(round(res.max_interface_power_residual_pu; sigdigits=4)) pu, mean WR iters: $(round(res.mean_wr_iterations; digits=2))")
+    times_s = res.port_trace.times_macro_s
+    mismatch = res.port_trace.interface_power_residual_pu
+    before_fault = maximum(mismatch[times_s .< 0.039])
+    println("  Interface power mismatch before the fault: $(round(before_fault; sigdigits=3)) pu, at the end: $(round(mismatch[end]; sigdigits=3)) pu")
+    during_fault = maximum(mismatch[0.039 .< times_s .< 0.099])
+    overall, step = findmax(mismatch)
+    println("  Largest mismatch during the fault: $(round(during_fault; sigdigits=3)) pu, in the whole run: $(round(overall; sigdigits=3)) pu at $(round(1000times_s[step]; digits=1)) ms")
+    println("  Mean WR iters: $(round(res.mean_wr_iterations; digits=2))")
     println("  Final checkpoint SHA-256: $(res.final_checkpoint.signature_sha256[1:16])...")
     return res
 end

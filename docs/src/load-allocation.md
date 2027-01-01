@@ -2,8 +2,6 @@
 
 Distribute a measured feeder demand among individual loads. Record the measurement location and the assumptions used to allocate each share.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
 `AIMORA.LoadAllocationStudy` allocates measured substation, feeder, zone, per-phase, billing-energy (AMI), and state-estimation loads to individual buses and phases with exact posterior uncertainty quantification, physical bounds enforcement, bad-meter detection, coupled AC power-flow loss reconciliation, and reproducible SHA-256 input/output signatures.

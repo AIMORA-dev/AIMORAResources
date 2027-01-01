@@ -2,13 +2,11 @@
 
 Identify the controlled terminal, regulated quantity and operating limits before applying a disturbance.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
-`AIMORA.RMSDynamics` provides eight network-coupled dynamic-phasor FACTS and HVDC realizations sharing physical converter ratings, limits, protection, discrete blocking, and tap/setpoint transitions on the sparse hybrid phasor DAE architecture.
+The method described for `AIMORA.RMSDynamics` covers eight network-coupled dynamic-phasor FACTS and HVDC realizations sharing physical converter ratings, limits, protection, discrete blocking, and tap/setpoint transitions on the sparse hybrid phasor DAE architecture.
 
-## Supported Equipment Families
+## Equipment Families
 
 | Family | Ports | Control & Physics | Limits & Protection |
 | --- | --- | --- | --- |
@@ -34,6 +32,6 @@ All eight families expose deterministic discrete transitions via `RMSEventSpec`:
 - Dynamic-phasor realizations represent balanced positive-sequence fundamental-frequency envelopes and average converter behavior; sub-cycle PWM switching harmonics, individual MMC submodule capacitor voltage sorting, and asymmetrical single-phase commutation failures require EMT-domain studies.
 - Cross-fidelity verification against a three-phase instantaneous-value 60 Hz average-model EMT RK4 reference confirms fundamental active-power and DC-link voltage envelope parity on shared physical parameters.
 
-## Runnable Example
+## Model example
 
 See `AIMORACases/examples/phasor/facts_hvdc_transmission/run_example.jl` for a multi-device transmission corridor study comparing SVC vs STATCOM voltage support, TCSC power-flow regulation, and LCC/VSC/MMC HVDC power transfers and blocking transitions.

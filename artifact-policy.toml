@@ -1108,3 +1108,63 @@ action = "retain"
 [[exception]]
 condition = "licence, small independent public oracle, or explicit public reproducibility promise requires repository retention"
 action = "retain"
+
+[[classification]]
+id = "line-reclosing-overvoltage-timeseries-csv"
+path = "AIMORACases/examples/emt/line_reclosing_overvoltage/outputs/line_reclosing_overvoltage_timeseries.csv"
+state = "retained"
+reason = "Small deterministic samples read by the line reclosing lesson or its figure, checked against an independent calculation."
+
+[[classification]]
+id = "line-reclosing-overvoltage-waveforms-svg"
+path = "AIMORACases/examples/emt/line_reclosing_overvoltage/outputs/line_reclosing_overvoltage_waveforms.svg"
+state = "retained"
+reason = "Selected figure for the line reclosing lesson."
+
+[[classification]]
+id = "capacitor-closing-angle-sweep-csv"
+path = "AIMORACases/examples/emt/capacitor_closing_angle/outputs/capacitor_closing_angle_sweep.csv"
+state = "retained"
+reason = "Small deterministic samples read by the closing angle lesson or its figure, checked against an independent calculation."
+
+[[classification]]
+id = "capacitor-closing-angle-sweep-svg"
+path = "AIMORACases/examples/emt/capacitor_closing_angle/outputs/capacitor_closing_angle_sweep.svg"
+state = "retained"
+reason = "Selected figure for the closing angle lesson."
+
+[[classification]]
+id = "capacitor-closing-angle-waveforms-csv"
+path = "AIMORACases/examples/emt/capacitor_closing_angle/outputs/capacitor_closing_angle_waveforms.csv"
+state = "retained"
+reason = "Small deterministic samples read by the closing angle lesson or its figure, checked against an independent calculation."
+
+[[classification]]
+id = "capacitor-bank-inrush-sweep-csv"
+path = "AIMORACases/examples/emt/capacitor_bank_inrush/outputs/capacitor_bank_inrush_sweep.csv"
+state = "retained"
+reason = "Small deterministic samples read by the capacitor bank inrush lesson or its figure, checked against an independent calculation."
+
+[[classification]]
+id = "capacitor-bank-inrush-timeseries-csv"
+path = "AIMORACases/examples/emt/capacitor_bank_inrush/outputs/capacitor_bank_inrush_timeseries.csv"
+state = "retained"
+reason = "Small deterministic samples read by the capacitor bank inrush lesson or its figure, checked against an independent calculation."
+
+[[classification]]
+id = "capacitor-bank-inrush-waveforms-svg"
+path = "AIMORACases/examples/emt/capacitor_bank_inrush/outputs/capacitor_bank_inrush_waveforms.svg"
+state = "retained"
+reason = "Selected figure for the capacitor bank inrush lesson."
+
+[[classification]]
+id = "lightning-along-towers-timeseries-csv"
+path = "AIMORACases/examples/emt/lightning_along_towers/outputs/lightning_along_towers_timeseries.csv"
+state = "retained"
+reason = "Small deterministic samples read by the lightning lesson or its figure, checked against an independent calculation."
+
+[[classification]]
+id = "lightning-along-towers-waveforms-svg"
+path = "AIMORACases/examples/emt/lightning_along_towers/outputs/lightning_along_towers_waveforms.svg"
+state = "retained"
+reason = "Selected figure for the lightning lesson."

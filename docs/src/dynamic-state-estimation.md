@@ -2,11 +2,9 @@
 
 Estimate how system states evolve between measurements. Specify the dynamic model, sampling times and uncertainty in the observations.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
-`AIMORA.DynamicStateEstimationStudy` provides DAE-consistent nonlinear dynamic state estimation using Extended Kalman Filtering (`:ekf` with Joseph-form stabilized covariance updates), scaled Unscented Kalman Filtering (`:ukf`), and deterministic Ensemble Kalman Filtering (`:enkf`), supporting multirate PMU and SCADA measurement streams, missing packet dropouts, Mahalanobis/Huber outlier handling, discrete topology/fault events, and synchronous machine, dynamic load, inverter-based resource (IBR), and custom DAE equipment models.
+The method described for `AIMORA.DynamicStateEstimationStudy` covers DAE-consistent nonlinear dynamic state estimation using Extended Kalman Filtering (`:ekf` with Joseph-form stabilized covariance updates), scaled Unscented Kalman Filtering (`:ukf`), and deterministic Ensemble Kalman Filtering (`:enkf`), supporting multirate PMU and SCADA measurement streams, missing packet dropouts, Mahalanobis/Huber outlier handling, discrete topology/fault events, and synchronous machine, dynamic load, inverter-based resource (IBR), and custom DAE equipment models.
 
 ## Capabilities
 

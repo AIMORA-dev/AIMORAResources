@@ -22,4 +22,4 @@ Find the study in the [study index](generated/study-catalog.md). Check its statu
 
 ## Next steps
 
-[Prepare a network study](getting-started.md) · [Select equipment](model-reference.md) · [Find a case](example-catalog.md)
+[Prepare a network study](prepare-study.md) · [Select equipment](model-reference.md) · [Find a case](example-catalog.md)

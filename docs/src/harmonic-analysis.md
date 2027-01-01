@@ -2,11 +2,9 @@
 
 Use frequency scans to locate resonances. Use harmonic injections to determine the voltage distortion at specific buses.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
-`AIMORA.HarmonicStudy` provides sparse multi-frequency harmonic load flow, driving-point impedance frequency scans with automatic parallel and series resonance detection, IEEE 519-2022 voltage distortion screening, IEEE C57.110-2018 transformer $K$-factor thermal derating, and passive single-tuned, damped high-pass, and zero-fundamental-loss C-type filter design (`HarmonicResult`).
+The method described for `AIMORA.HarmonicStudy` covers sparse multi-frequency harmonic load flow, driving-point impedance frequency scans with automatic parallel and series resonance detection, IEEE 519-2022 voltage distortion screening, IEEE C57.110-2018 transformer $K$-factor thermal derating, and passive single-tuned, damped high-pass, and zero-fundamental-loss C-type filter design (`HarmonicResult`).
 
 ## Key Physics & Standards
 

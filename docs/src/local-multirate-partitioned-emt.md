@@ -1,4 +1,8 @@
-# Local Multirate and Partitioned EMT
+# Network partitioning
+
+Split a large network into regions and give each region its own time step. Fast parts get small steps and slow parts get larger ones.
+
+## Technical overview
 
 AIMORA can execute one fixed-step instantaneous-EMT study as explicitly declared local regions with exact commensurate substeps. Each physical model and every mutable state owner belongs to exactly one region. Regions meet only through declared, oriented interface ports and synchronize at exact rational communication points. Monolithic fixed-step execution remains the default; partition execution is selected explicitly and never inferred from topology.
 

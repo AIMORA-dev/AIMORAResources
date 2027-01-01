@@ -2,11 +2,9 @@
 
 Define outage events, restoration assumptions and the population of customers or equipment represented by each reported index.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
-`AIMORA.ReliabilityProbabilisticStudy` provides canonical distribution and generation-adequacy reliability assessment (`REQ-RELIABILITY-001`) alongside correlated probabilistic AC power flow and scenario reduction (`REQ-PROBABILISTIC-001`).
+The method described for `AIMORA.ReliabilityProbabilisticStudy` covers canonical distribution and generation-adequacy reliability assessment alongside correlated probabilistic AC power flow and scenario reduction.
 
 ## Distribution Reliability and HL-I Adequacy
 

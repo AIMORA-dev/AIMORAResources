@@ -8,5 +8,5 @@
 - `samples`: 11
 - `nodes`: 2
 - `output_channels`: 4
-- `maximum_absolute_voltage_pu`: 99.9999999999984
+- `maximum_absolute_voltage_pu`: 104.68121344711572
 - `interpretation`: The negative physical resistance is accepted because the trapezoidal R–L companion denominator remains finite and nonsingular, producing a bounded Julia waveform.

@@ -2,6 +2,8 @@
 
 [All examples](../../README.md) · [Classic cases](../README.md) · [Source record](../SOURCE.md) · [Recorded outputs](outputs/)
 
+> **Corrected input.** The upstream cards 42 and 45 named the nodes `CAP1 S` and `CAP2 8`. They now name phase B, so both delta banks are complete.
+
 ## Purpose
 
 This three-phase case switches two delta-connected capacitor banks onto the

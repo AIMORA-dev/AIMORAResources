@@ -6,6 +6,9 @@ RENUMBER BYPASS
   BUS1  BUS2                     1.0       0.0       0.0
   BUS2                           1.0       0.0       0.0
   BUS3                           1.0       0.0       0.0
+C Damping resistors, 2L/dt = 100 ohm, prevent sign changes after opening
+  BUS2                     100.0
+  BUS3                     100.0
 BLANK CARD ENDING BRANCHES
 76BUS2  BUS3   2.000E-05 8.000E-05 5.000E-02 5.000E-06                         0
 BLANK CARD ENDING SWITCHES

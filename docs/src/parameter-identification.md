@@ -2,13 +2,11 @@
 
 Estimate model parameters from recorded responses. Select the channels, time window and parameter bounds before fitting the model.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
-`AIMORA.ParameterIdentificationStudy` provides typed Maximum A Posteriori (MAP) parameter calibration from measured waveforms (`domain = :waveform`) and phasor trajectories (`domain = :phasor`) with physical box bounds, Gaussian priors, event onset alignment, Fisher-information identifiability analysis, posterior covariance and 95% uncertainty intervals, leave-one-event-out cross-validation, and frozen held-out event validation.
+The method described for `AIMORA.ParameterIdentificationStudy` covers typed Maximum A Posteriori (MAP) parameter calibration from measured waveforms (`domain = :waveform`) and phasor trajectories (`domain = :phasor`) with physical box bounds, Gaussian priors, event onset alignment, Fisher-information identifiability analysis, posterior covariance and 95% uncertainty intervals, leave-one-event-out cross-validation, and frozen held-out event validation.
 
-## Supported Equipment Families
+## Equipment Families
 
 1. `:line_transformer` — Instantaneous RL waveform calibration `(R, L)` and two-end synchronized phasor Pi-line/transformer calibration `(R, X, B_ch, tap)`.
 2. `:zip_dynamic_load` — Composite static ZIP plus Karlsson–Hill exponential-recovery dynamic load calibration `(P0, Q0, z_p, i_p, p_p, T_p, alpha_t, z_q)`.

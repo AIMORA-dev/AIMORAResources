@@ -1,4 +1,8 @@
-# Real-time and HIL interfaces
+# Real-time interfaces
+
+Run a simulation in step with a clock and connect it to controller software. This feature needs Linux.
+
+## Technical overview
 
 AIMORA provides a native-Linux soft-real-time fixed-step execution contract around the accepted EMT mutation order. Deadline pressure never changes equations, fidelity, timestep, events, tasks, controls, or outputs, and it never skips or duplicates a scientific step.
 

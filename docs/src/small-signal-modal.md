@@ -2,8 +2,6 @@
 
 Identify oscillation frequencies, damping and participating states around an operating point. A change in the operating point can change the modes.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
 `AIMORA.SmallSignalStudy` performs descriptor-system small-signal stability and modal analysis on the exact same accepted `AIMORA.RMSDynamics` or `AIMORA.PhasorDAEModelAPI` equilibrium without re-formulating equipment equations.
@@ -25,6 +23,6 @@ When `G_y` is nonsingular (index-1), sparse LU elimination yields the exact redu
 - **Transfer Residues & Sensitivities:** modal controllability `W^T * B`, observability `C * V`, residues `R_i = (C * v_i)(w_i^T * B)` (`compute_modal_residues`), and exact first-order eigenvalue sensitivities `d(lambda_i)/dp = w_i^T (dA/dp) v_i` (`compute_eigenvalue_sensitivity`).
 - **Nonlinear Small-Perturbation Cross-Check:** `compare_linear_vs_nonlinear_small_perturbation` compares the exact matrix-exponential linearized response against the full nonlinear `AIMORA.RMSDynamics` trajectory.
 
-## Runnable Example
+## Model example
 
 See `AIMORACases/examples/phasor/small_signal_kundur/run_example.jl` for the Kundur 2-area 4-machine 11-bus inter-area mode study (mode shapes, PSS stabilization, controller participation, and linearized vs nonlinear small-perturbation comparison).

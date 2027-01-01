@@ -4,13 +4,13 @@ Use the study functions to find a calculation by name or application. Use the so
 
 | Function | Description |
 | --- | --- |
-| [available_studies](study-functions.md) | List all study definitions. |
-| [implemented_studies](study-functions.md) | List the study types with an execution path. |
-| [studies_by_domain](study-functions.md) | Select studies for a particular engineering domain. |
-| [studies_by_status](study-functions.md) | Select studies by implementation status. |
-| [solver_available](solver-functions.md) | Check whether a solver is active. |
-| [solver_status](solver-functions.md) | Get the current operating mode and solver information. |
-| [require_solver](solver-functions.md) | Stop a script if a solver is required and none is active. |
+| [`available_studies`](study-functions.md) | List all study definitions. |
+| [`implemented_studies`](study-functions.md) | List the study types with an execution path. |
+| [`studies_by_domain`](study-functions.md) | Select studies for a particular engineering domain. |
+| [`studies_by_status`](study-functions.md) | Select studies by implementation status. |
+| [`solver_available`](solver-functions.md) | Check whether a solver is active. |
+| [`solver_status`](solver-functions.md) | Get the current operating mode and solver information. |
+| [`require_solver`](solver-functions.md) | Stop a script if a solver is required and none is active. |
 
 ## Install the engineering package
 

@@ -2,11 +2,9 @@
 
 Identify the energy sources connected to the faulted bus. Choose whether the required result is a current estimate or its time history.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
-`AIMORA.DCShortCircuitStudy` provides two explicitly separated, cross-checkable DC short-circuit formulations emitting the canonical reusable `AIMORA.FaultDuty.FaultDutyResult` plus typed `DCFaultWaveformDetail` trajectories:
+The method described for `AIMORA.DCShortCircuitStudy` covers two explicitly separated, cross-checkable DC short-circuit formulations emitting the canonical reusable `AIMORA.FaultDuty.FaultDutyResult` plus typed `DCFaultWaveformDetail` trajectories:
 
 1. **IEC 61660-1:1997 Standard Approximation (`:iec_61660_1997`):**
    - Evaluates the two-segment IEC 61660-1 §2.2 approximation function for stationary batteries (`§4.2`), smoothing / DC-link capacitors (`§4.3` exact underdamped/critically-damped/overdamped RLC peak), uncontrolled & current-limited rectifiers/converters (`§4.1`), and separately excited DC motors (`§4.4`).
@@ -20,4 +18,4 @@ Identify the energy sources connected to the faulted bus. Choose whether the req
 - Lumped-parameter RLC DC grid representation; does not model distributed traveling-wave cable reflections or sub-microsecond power-electronic IGBT switching.
 - Reports `conformance_claim = :analytical_implementation`; external statutory certification is not claimed.
 
-See `AIMORAResources/AIMORACases/examples/phasor/short_circuit_dc/run.jl` for a runnable 750 V BESS/traction substation example.
+See `AIMORAResources/AIMORACases/examples/phasor/short_circuit_dc/run.jl` for a 750 V BESS/traction substation example.

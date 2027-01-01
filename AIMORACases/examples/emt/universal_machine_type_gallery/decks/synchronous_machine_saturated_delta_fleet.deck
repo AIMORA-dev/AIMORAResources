@@ -6,7 +6,7 @@ C 345678901234567890123456789012345678901234567890123456789012345678901234567890
 C  dT  >< Tmax >< Xopt >< Copt ><Epsiln>
 C SECNDS SECONDS    0=MH    0=UF
 C                  F(HZ)   F(HZ)
- 200.E-6      .2     60.       0
+ 200.E-6      .2     60.     60.
 C
 C SECOND MISCELLANEOUS DATA CARD
 C 345678901234567890123456789012345678901234567890123456789012345678901234567890
@@ -97,9 +97,9 @@ C < n 1>< n 2>< Tclose ><Top/Tde ><   Ie   ><Vf/CLOP ><  type  >
 BLANK CARD ENDING SWITCH DATA
 C INFINITE BUS SOURCE VOLTAGE
 C < n 1><>< Ampl.  >< Freq.  ><Phase/T0><   A1   ><   T1   >< TSTART >< TSTOP  >
-14BUS0 A  408248.290      60.       0.                                      -1.
-14BUS0 B  408248.290      60.     240.                                      -1.
-14BUS0 C  408248.290      60.     120.                                      -1.
+14BUS0 A  408248.290      60.       0.                             -1.
+14BUS0 B  408248.290      60.     240.                             -1.
+14BUS0 C  408248.290      60.     120.                             -1.
 C GENERATOR INPUT DATA
 C 345678901234567890123456789012345678901234567890123456789012345678901234567890
 C   PEAK TERMINAL VOLTS. FREQUENCY, ANGLE

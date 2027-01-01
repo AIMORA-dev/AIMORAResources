@@ -1,4 +1,8 @@
-# Extended VSC Controls and Filters
+# Converter controls and filters
+
+Choose the control method, the filter and a three-wire or four-wire connection for a voltage-source converter.
+
+## Technical overview
 
 AIMORA extends its carrier-switching-detailed two-level voltage-source converter with four controller families, three passive-filter families, and three- or four-wire network forms. Every selection executes the same B200 bridge and compatible D200 devices through the normal instantaneous-EMT network, task, event, transaction, initialization, checkpoint, and result owners. The established known-angle three-wire L-filter model remains available as a separate compatibility family.
 

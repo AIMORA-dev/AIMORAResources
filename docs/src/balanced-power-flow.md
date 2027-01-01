@@ -2,13 +2,11 @@
 
 Use a positive-sequence model to find steady-state bus voltages, branch flows and losses. Specify the reference bus, load demand and generator limits for each island.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
 `AIMORA.BalancedPowerFlow` defines the inputs for radial and meshed networks. The model uses a common power base, a voltage base at each bus and a positive-sequence representation. The operating point is represented by `BalancedOperatingPointResult`.
 
-## Supported Capabilities
+## Model scope
 
 - **Bus & generator controls:** `:slack`, `:pv`, `:pq`, multi-generator buses, active-set reactive power limits (`[q_min_mvar, q_max_mvar]`) with PV↔PQ switching and voltage-restoration release, and distributed slack participation (`slack_weight`).
 - **Topology & apparatus:** General meshed and radial networks, multiple electrical islands, $\pi$-model transmission lines and cables, two-winding off-nominal tap and phase-shifting transformers (`a = tap_ratio * exp(j * shift_rad)` on `from_bus`), fixed bus shunts (`g_mw`, capacitive `b_mvar`), constant-power / constant-current / constant-impedance (ZIP) loads, and ideal zero-impedance closed breakers solved via exact supernode contraction and leaf-peeling KCL current recovery without any small-impedance proxy.
@@ -28,8 +26,8 @@ On system three-phase base $S_{\mathrm{base}}$ (`base_mva`) and bus line-to-line
 
 ## Validity Boundaries and Exclusions
 
-This study solves balanced three-phase fundamental-frequency sinusoidal steady state. Phase unbalance, explicit neutral conductors, harmonics, and dynamic electromechanical transients belong to `REQ-PF-UNBALANCED-001`, harmonic studies, and `REQ-RMS-DYNAMICS-001`.
+The formulation describes balanced three-phase fundamental-frequency sinusoidal steady state. Phase unbalance, explicit neutral conductors, harmonics, and dynamic electromechanical transients belong to unbalanced power flow, harmonic studies, and RMS dynamics.
 
-## Public Example
+## Model example
 
-See `AIMORACases/examples/phasor/balanced_power_flow/run_example.jl` for runnable IEEE 14-bus (Newton-Raphson & Fast Decoupled XB) and SI radial feeder examples.
+See `AIMORACases/examples/phasor/balanced_power_flow/run_example.jl` for IEEE 14-bus (Newton-Raphson & Fast Decoupled XB) and SI radial feeder examples.

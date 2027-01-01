@@ -2,11 +2,9 @@
 
 Separate states that evolve over time from algebraic network quantities. Both sets must satisfy the model at initialization.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
-AIMORA provides a sparse hybrid differential-algebraic equation (DAE) kernel and compositional dynamic model interface in `AIMORA.PhasorDAEModelAPI` for dynamic phasor and electromechanical transient simulations.
+The method describes a sparse hybrid differential-algebraic equation (DAE) kernel and compositional dynamic model interface in `AIMORA.PhasorDAEModelAPI` for dynamic phasor and electromechanical transient simulations.
 
 ## Mathematical Formulation
 
@@ -51,6 +49,6 @@ When an active solver backend advertising `:phasor_dae_kernel` is loaded:
 - **Open-core behavior:** Without an active production solver backend, `run_phasor_dae`, `linearize_phasor_dae`, and `run_phasor_dae_batch` return typed `SolverUnavailableResult` while problem validation, layout assembly, and SHA-256 signature verification remain available.
 - **Full network equipment libraries:** Multi-machine synchronous generators, exciters, governors, induction motors, IBRs, and FACTS/HVDC equipment models build directly on this compositional API in subsequent dynamic-phasor modules.
 
-## Example
+## Method example
 
 See `AIMORACases/examples/phasor/phasor_dae/run_example.jl` for an executable SMIB disturbance, anti-windup limit localization, descriptor linearization, and checkpoint cold-restart workflow.

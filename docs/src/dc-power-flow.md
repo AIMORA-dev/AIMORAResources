@@ -2,11 +2,9 @@
 
 Choose the formulation from the network itself. A linearized AC study solves for voltage angles. A resistive DC network study solves for terminal voltages.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
-AIMORA provides two strictly separate static network formulations under `AIMORA.DCPowerFlowStudy`:
+The method describes two strictly separate static network formulations under `AIMORA.DCPowerFlowStudy`:
 
 1. **AC Linearized ("DC") Power Flow** (`ACLinearizedPowerFlowCase` / `run_ac_linearized_power_flow`), representation `StaticPhasor`, fidelity `LinearizedACApproximation`.
 2. **Physical DC Network Power Flow** (`PhysicalDCNetworkCase` / `run_physical_dc_power_flow`), representation `StaticDCNetwork`, fidelity `NonlinearResistiveDC`.
@@ -31,7 +29,7 @@ Prepared studies (`AIMORA.prepare_study(case, AC_LINEARIZED_POWER_FLOW_STUDY)`) 
 
 ### Validity Domain and Exclusions
 
-The AC linearized formulation assumes flat unit voltage magnitudes ($|V_i| = 1.0\,\text{pu}$), negligible series resistance ($R \ll X$), small angle differences ($\sin\Delta\theta \approx \Delta\theta$), zero reactive-power flow, and zero series $I^2 R$ line losses. It does not substitute for full nonlinear AC power flow (`REQ-PF-BALANCED-001`) or physical DC circuit analysis.
+The AC linearized formulation assumes flat unit voltage magnitudes ($|V_i| = 1.0\,\text{pu}$), negligible series resistance ($R \ll X$), small angle differences ($\sin\Delta\theta \approx \Delta\theta$), zero reactive-power flow, and zero series $I^2 R$ line losses. It does not substitute for full nonlinear AC power flow or physical DC circuit analysis.
 
 ## 2. Physical DC Network Power Flow
 
@@ -47,6 +45,6 @@ All quantities are formulated in physical SI units (`V`, `A`, `Ω`, `S`, `W`), w
 
 Every converged solution satisfies nodal KCL, nodal power balance, and global energy conservation $\sum P_{\mathrm{gen}} - \sum P_{\mathrm{load}} - \sum P_{\mathrm{shunt}} - \sum P_{\mathrm{loss}} = 0$. Operating points beyond the maximum transferable DC power (voltage-collapse nose point) are detected and reported as `:not_converged` with typed diagnostics.
 
-## 3. Public Example
+## 3. Model example
 
-See `AIMORACases/examples/phasor/dc_power_flow/run_example.jl` for runnable IEEE 14-bus AC linearized and 5-bus multi-voltage physical DC microgrid examples.
+See `AIMORACases/examples/phasor/dc_power_flow/run_example.jl` for IEEE 14-bus AC linearized and 5-bus multi-voltage physical DC microgrid examples.

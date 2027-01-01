@@ -1,4 +1,8 @@
-# Deck and Card Reference
+# Input cards
+
+An input card is one line of a text input file, with each value in a fixed position. This page explains how to write the lines and which units to use.
+
+## Technical overview
 
 AIMORA supports typed deck parsing for reusable engineering input and classic fixed-field compatibility. The generated [Deck and Card Declaration Index](generated/deck-card-index.md) scans every public parser owner and lists all detected card/parser declarations and fields. This chapter explains how those declarations are used safely.
 

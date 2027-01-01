@@ -1,4 +1,8 @@
-# Nonlinear and Discontinuity-Safe EMT
+# Nonlinear circuits
+
+Use this page for circuits with arresters, diodes, saturable cores or other parts whose current does not follow the voltage in a straight line.
+
+## Technical overview
 
 AIMORA's licensed instantaneous-EMT engine can couple public device-owned current laws and analytic Jacobians to linear companion networks and ideal voltage constraints. The public model boundary owns terminals, constitutive parameters, physical scaling, accepted device state, and typed results; the separately distributed numerical component owns scaled KCL/MNA assembly, safeguarded Newton iteration, dense/sparse factorization, conditioning, refinement, rollback, and discontinuity-safe history updates.
 

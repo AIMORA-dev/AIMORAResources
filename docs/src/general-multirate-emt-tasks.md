@@ -1,4 +1,8 @@
-# General Multirate EMT Tasks
+# Multirate control
+
+Controllers and relays often run more slowly than the network calculation. Use tasks to give each one its own sample time and delay.
+
+## Technical overview
 
 AIMORA's general task platform provides exact deterministic logical-time execution for protection, carrier, converter-control, mechanical, source, thermal, interface, and user-defined task families. It schedules task-owned equations inside fixed-step instantaneous EMT; it does not supply or qualify those equations.
 
