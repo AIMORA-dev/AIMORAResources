@@ -1,50 +1,49 @@
-# Prepare a network study
+# Get started
 
-Start with the quantity you need to report. For a switching study, the voltage across an open breaker and the voltage from a bus to ground answer different questions. Decide where to measure before you select the model.
+How high does the voltage across a capacitor rise when you apply a 1 V step? Calculate the response of a series RLC circuit and plot the first three milliseconds. You can complete this exercise without an account or a license.
 
-For a guided exercise, [find the recovery voltage across a breaker](generated/breaker-voltage.md). The exercise uses recorded data and takes you from the three pole voltages to the largest peak.
+## Install AIMORA
 
-## Before you begin
+Install [Julia 1.10 or later](https://julialang.org/downloads/). Start Julia in a writable folder and paste the following commands at the Julia prompt. The first run downloads the public package.
 
-Gather the single-line diagram, equipment ratings, operating point and sequence of events. You can inspect the [case library](example-catalog.md) and its recorded results without installing software. To prepare inputs programmatically, follow the [package setup](api.md). Network calculations require a compatible [solver](solver-reference.md).
-
-## 1. Select the study
-
-Use an electromagnetic transient (EMT) study when the waveform within a cycle matters. If you need the impedance of the cable over a frequency range, start with [line and cable parameters](wideband-line-parameters.md). The [study reference](study-reference.md) lists the available calculation paths.
-
-## 2. Define the network
-
-| Input | What to specify | Why it matters |
-| --- | --- | --- |
-| Source | Voltage, frequency, phase and equivalent impedance | Sets the driving voltage and available current. |
-| Connections | Buses, phase order, grounding and switch positions | Determines the conducting paths before the event. |
-| Equipment | Electrical parameters, terminal order and units | Determines the sign and scale of each result. |
-| Initial state | Stored charge, winding current and operating point | Determines the response immediately after switching. |
-
-Check whether voltage ratings are phase-to-ground or line-to-line and whether they are peak or RMS values. For per-unit quantities, record the base voltage and power.
-
-## 3. Schedule the event
-
-Specify the initial switch position, command time and operating rule. Leave enough time before the command to inspect the initial state. Extend the run until the response of interest has finished.
-
-Choose the integration step to resolve the fastest behavior retained by the model. The output interval controls how much of that behavior appears in a saved waveform. Record both settings.
-
-## 4. Select outputs
-
-For a breaker, record the voltage on each side, pole current and switch state. Use the same terminal order throughout the study. For each phase, the voltage across the pole is
-
-```math
-v_{\mathrm{pole}}(t) = v_{\mathrm{bus}}(t) - v_{\mathrm{bank}}(t).
+```julia
+using Pkg
+Pkg.activate("aimora-study")
+Pkg.add(url="https://github.com/AIMORA-dev/AIMORA.jl")
+using AIMORA
 ```
 
-Reversing the terminal order changes the sign. Use the absolute value only when the requested result is a magnitude.
+## Run the circuit example
 
-## 5. Review the run
+[Download the Julia script](generated/rlc-step.jl) and save it in the folder printed by `pwd()`. Run this command in the same session.
 
-Check that the initial values agree with the intended operating point. Locate the command, current interruption and voltage recovery separately. A command time alone cannot establish when a pole stopped carrying current.
+```julia
+include("rlc-step.jl")
+```
 
-Save the case revision, operating conditions, event record, channel units and calculation settings with the report.
+The script evaluates the analytical step response with a 10 Ω resistor, a 5 mH inductor and a 5 μF capacitor. It prints the peak voltage and its time and saves **rlc-step.svg** beside the script.
 
-## Related topics
+## Read the waveform
 
-[Engineering workflow](professional-workflow.md) · [Initial conditions](consistent-emt-initialization.md) · [Read a breaker record](results-and-reporting.md) · [Troubleshooting](troubleshooting.md)
+Open **rlc-step.svg** in your browser. The voltage rises past 1 V because current in the inductor continues to charge the capacitor. Look for a first peak near **1.6 V at 0.5 ms**.
+
+![Capacitor voltage rises above the applied step and oscillates toward 1 V.](generated/rlc-step.svg)
+
+Change `R = 10.0` to `R = 20.0` in the script and run it again. The higher resistance reduces the peak. The [worked example](generated/rlc-step.md) explains the equations and both traces.
+
+## Check solver access
+
+```julia
+AIMORA.solver_status()
+```
+
+A fresh public installation reports no active production solver. This is expected. The exercise above calculates the response directly in Julia. You can also [inspect recorded studies](example-catalog.md) and [prepare your own network](prepare-study.md).
+
+## Apply for a license
+
+Running production network studies requires an approved license. The Windows runtime is in pilot testing. There is no public installer.
+
+- [Apply for noncommercial research access](https://aimora-access.ahmelkholy.workers.dev/research) with your university email.
+- [Contact AIMORA about industrial use](https://aimora-access.ahmelkholy.workers.dev/contact).
+
+[Next · Prepare a network study](prepare-study.md) · [Study availability](generated/availability.md)

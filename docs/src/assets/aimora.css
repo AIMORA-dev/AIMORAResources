@@ -272,3 +272,11 @@ html:root #documenter nav.docs-sidebar ul.docs-menu li.is-active ul.internal a.t
   color:var(--chapter-link);background:var(--chapter-hover)
 }
 html:root #documenter nav.docs-sidebar ul.docs-menu .tocitem:focus-visible{outline-offset:-3px}
+
+#documenter-page .study-status{padding:1rem 1.2rem;margin:1.2rem 0 1.6rem;background:var(--wash);border-inline-start:4px solid var(--accent);line-height:1.65;color:var(--ink);overflow-wrap:anywhere}
+#documenter-page .study-status strong{display:block;color:var(--accent);font-size:1.05rem}
+#documenter-page .study-status a{white-space:nowrap;margin-inline-start:.35em}
+html:root #documenter-page .table-scroll table :is(td,th){text-align:left!important}
+html:root #documenter-page .table-scroll table .numeric{text-align:right!important;font-variant-numeric:tabular-nums}
+#documenter-page .table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#documenter-page .table-hint{font-size:.875rem;color:var(--muted);margin:0}

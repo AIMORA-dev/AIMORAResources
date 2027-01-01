@@ -2,11 +2,9 @@
 
 Define the load cycle and ambient conditions. Examine the duration of a thermal excursion as well as the maximum temperature.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
-`AIMORA.EquipmentSizingThermalStudy` provides multi-constraint electrical cable sizing (`REQ-SIZING-001`, `REQ-CABLE-SIZING-001`) and dynamic transformer thermal & insulation aging assessment (`REQ-TRANSFORMER-SIZING-001`, `REQ-TRANSFORMER-THERMAL-001`).
+The method described for `AIMORA.EquipmentSizingThermalStudy` covers multi-constraint electrical cable sizing and dynamic transformer thermal & insulation aging assessment.
 
 ## Cable Ampacity and Multi-Constraint Sizing
 

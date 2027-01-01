@@ -31,6 +31,26 @@
       frame.className = "table-scroll";
       table.before(frame);
       frame.append(table);
+      const rows = [...table.rows];
+      for (const header of rows[0]?.cells || []) {
+        const cells = rows.slice(1).map(row => row.cells[header.cellIndex]);
+        if (cells.length && cells.every(cell => cell && /^[+−-]?[0-9][0-9,.]*(?:e[+-]?\d+)?%?$/i.test(cell.textContent.trim()))) {
+          for (const cell of [header, ...cells]) cell.classList.add("numeric");
+        }
+      }
+      const hint = document.createElement("p");
+      hint.className = "table-hint";
+      hint.textContent = "Scroll sideways to see all columns →";
+      frame.before(hint);
+      function fit() {
+        const wide = frame.scrollWidth > frame.clientWidth + 1;
+        hint.hidden = !wide;
+        frame.tabIndex = wide ? 0 : -1;
+        if (wide) frame.setAttribute("aria-label", hint.textContent);
+        else frame.removeAttribute("aria-label");
+      }
+      fit();
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(frame);
     }
     const headings = [...page.querySelectorAll(":scope > h2[id]")];
     if (headings.length < 3 || page.querySelector("#AIMORA-documentation, #Examples, #case-browser")) return;

@@ -2,11 +2,9 @@
 
 Estimate distance to a fault from terminal measurements and line parameters. Record the reference end so the reported distance has an unambiguous origin.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
-`AIMORA.FaultLocationStudy` implements all four canonical fault-location method families with first-order measurement, timing, and line-parameter uncertainty propagation (`sigma_km`, 95% confidence intervals) and explicit topology/sensor disambiguation:
+The method described for `AIMORA.FaultLocationStudy` covers all four canonical fault-location method families with first-order measurement, timing, and line-parameter uncertainty propagation (`sigma_km`, 95% confidence intervals) and explicit topology/sensor disambiguation:
 
 1. **Single-Ended Impedance (`run_single_ended_fault_location`):**
    - `:simple_reactance`, `:takagi` (superimposed current removes fault-resistance error in homogeneous grids), and `:modified_takagi` (remote-infeed phase-angle compensation $e^{-j T}$).

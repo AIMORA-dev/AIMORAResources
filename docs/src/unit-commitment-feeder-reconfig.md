@@ -2,11 +2,9 @@
 
 Specify the planning horizon, demand and available equipment. Keep changes in generator commitment separate from changes in network topology.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
-AIMORA provides deterministic multi-period operational optimization and distribution topology switching through `AIMORA.UnitCommitmentReconfigStudy`:
+The method describes deterministic multi-period operational optimization and distribution topology switching through `AIMORA.UnitCommitmentReconfigStudy`:
 
 - **Multi-Period Unit Commitment & Economic Dispatch (`run_unit_commitment`, `run_economic_dispatch`):** Combines quadratic fuel costs, carbon-price emissions, startup/shutdown costs, minimum up/down time chronology, ramp-up/ramp-down limits, spinning reserve margins, battery energy storage state-of-charge chronology (charge/discharge efficiencies and terminal energy targets), and optional DC PTDF network congestion limits. Every unit commitment run reports a mathematically certified Lagrangian Relaxation dual lower bound (`dual_lower_bound`) alongside the feasible integer primal schedule and explicit `optimality_gap_pct`.
 - **Distribution Feeder Reconfiguration (`run_feeder_reconfiguration`):** Minimizes three-phase balanced AC $I^2 R$ network losses via Baran–Wu / Civanlar branch-exchange search over exact Forward–Backward Sweep radial power flow, strictly enforcing spanning-forest radiality, bus voltage bounds (`v_min_pu`, `v_max_pu`), conductor ampacity limits (`max_loading_pct`), locked switches, and maximum switching operation counts (`max_switch_operations`).

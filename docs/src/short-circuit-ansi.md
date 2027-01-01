@@ -2,11 +2,9 @@
 
 Match the calculation interval to the equipment duty under study. Keep momentary, interrupting and delayed currents distinct in the report.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
-`AIMORA.ANSIShortCircuitStudy` implements AC short-circuit and circuit-breaker duty evaluation per **IEEE Std C37.010-2016** (symmetrical rating basis), **IEEE Std C37.5** (total-current rating basis), and **IEEE Std C37.13** (low-voltage power circuit breakers), emitting the canonical reusable `AIMORA.FaultDuty.FaultDutyResult` plus typed `ANSIBusDutyDetail` diagnostics.
+The method described for `AIMORA.ANSIShortCircuitStudy` covers AC short-circuit and circuit-breaker duty evaluation per **IEEE Std C37.010-2016** (symmetrical rating basis), **IEEE Std C37.5** (total-current rating basis), and **IEEE Std C37.13** (low-voltage power circuit breakers), emitting the canonical reusable `AIMORA.FaultDuty.FaultDutyResult` plus typed `ANSIBusDutyDetail` diagnostics.
 
 ## Key Distinctions from IEC 60909
 

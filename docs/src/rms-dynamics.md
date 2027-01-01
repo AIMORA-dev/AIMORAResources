@@ -2,11 +2,9 @@
 
 Begin with a steady operating point. Track rotor angles, speed and bus voltage through a disturbance and the recovery period.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
-`AIMORA.RMSDynamics` provides consistent dynamic operating-point initialization (`REQ-DAE-INITIALIZATION-001`) and network-coupled positive-sequence RMS transient stability and dynamic security simulation (`REQ-RMS-DYNAMICS-001`), built directly on `AIMORA.BalancedPowerFlow` and `AIMORA.PhasorDAEModelAPI`.
+The method described for `AIMORA.RMSDynamics` covers consistent dynamic operating-point initialization and network-coupled positive-sequence RMS transient stability and dynamic security simulation, built directly on `AIMORA.BalancedPowerFlow` and `AIMORA.PhasorDAEModelAPI`.
 
 ## Operating-Point Binding and Zero-Artificial-Settling Initialization
 
@@ -39,6 +37,6 @@ Begin with a steady operating point. Track rotor angles, speed and bus voltage t
 - Positive-sequence fundamental-frequency phasor representation; unbalanced phase-domain faults and sub-cycle electromagnetic transients belong to dedicated short-circuit and EMT studies.
 - Grid-following/grid-forming IBRs and FACTS/HVDC phasor models extend this framework in subsequent dynamic-phasor modules.
 
-## Example
+## Method example
 
 See `AIMORACases/examples/phasor/rms_dynamics/run_example.jl` for an executable IEEE 9-bus fault-clearing, CCT, and cold-restart workflow.

@@ -16,7 +16,7 @@ const outcomes = Dict(m.captures[1] => m.captures[2] for m in eachmatch(
 function execution(c)
     c["requires_solver"] && return "Licensed"
     result = get(outcomes, c["id"], "Untested")
-    return result == "Completed" ? "Public run passed" : result == "Needs review" ? "Import failed" : result
+    return result == "Completed" ? "Public run passed" : result == "Needs review" ? "Script unavailable" : result
 end
 const groups = Dict("emt"=>"Electromagnetic transients", "core"=>"Study setup",
     "line_constants"=>"Overhead line constants", "cable_constants"=>"Cable constants",
@@ -57,7 +57,7 @@ function render(io)
     total = length(entries)
     @assert total == length(ids)
     passed = count(c -> execution(c) == "Public run passed", entries)
-    failed = count(c -> execution(c) == "Import failed", entries)
+    failed = count(c -> execution(c) == "Script unavailable", entries)
     licensed = count(c -> execution(c) == "Licensed", entries)
     println(io, """# Case library
 
@@ -111,7 +111,7 @@ function render(io)
     println(io, """</section>
     ```
 
-    “Public run passed” means a script produced files on the tested revision. “Import failed” means the script stopped before calculation. The recorded data can still be viewed. “Licensed” applies to running the case. Its published inputs and results remain viewable. See the [full case index](case-catalog.md) for identifiers and execution details.""")
+    “Public run passed” means a script produced files on the tested revision. “Script unavailable” means the public package lacks a module imported by the original script. See the [affected cases](../public-case-run.md#Why-six-cases-stopped). The recorded data can still be viewed. “Licensed” applies to running the case. Its published inputs and results remain viewable. See the [full case index](case-catalog.md) for identifiers and execution details.""")
 end
 
 function availability(io)
@@ -138,6 +138,10 @@ function availability(io)
         folder = dirname(c["entrypoint"])
         url = "$repo/tree/$revision/AIMORACases/$folder"
         req = execution(c)
+        if req == "Script unavailable"
+            req = "[Script unavailable](../public-case-run.md#Why-six-cases-stopped)"
+            id == "emt_line_models" && (req *= " · [Read saved samples](wave-arrival.md)")
+        end
         data = isdir(joinpath(cases,folder,"outputs")) ? "[$result]($url/outputs)" : result
         println(io,"| $name | [Case]($url) | $req | $data |")
     end
@@ -149,7 +153,7 @@ function availability(io)
 
     | Study | Package status | Public material |
     | --- | --- | --- |""")
-    for (id,name,page) in [("emt","Electromagnetic transients","getting-started"),
+    for (id,name,page) in [("emt","Electromagnetic transients","prepare-study"),
         ("line_constants","Overhead line constants","wideband-line-parameters"),
         ("cable_constants","Cable constants","wideband-line-parameters"),
         ("transformer_parameters","Transformer parameters","transformer-reactor-hierarchy"),

@@ -2,11 +2,9 @@
 
 Specify the connection point, operating mode and disturbance sequence. Record the quantities used to assess the transition between modes.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
-`AIMORA.RenewableMicrogridComplianceStudy` delivers four coupled renewable and DER engineering capabilities (`REQ-PV-SOURCE-001`, `REQ-BESS-PLANT-001`, `REQ-MICROGRID-001`, `REQ-DER-COMPLIANCE-001`):
+The method described for `AIMORA.RenewableMicrogridComplianceStudy` covers four coupled renewable and DER engineering capabilities:
 
 1. **Single- and Two-Diode PV Source Physics (`run_pv_source_eval`):** De Soto / IEC 60891 irradiance and cell-temperature scaling with exact Newton-Raphson diode residual closure, series-parallel string aggregation, partial-shading bypass diode clamping, global multi-peak MPP tracking, and inverter AC clipping.
 2. **1-RC Electrochemical-Thermal BESS Plant (`run_bess_plant_cycle`):** Coupled 1-RC Thevenin polarization voltage, lumped pack thermal ODE, SoC/voltage/temperature BMS power curtailment, exact electrical port energy conservation, and equivalent-full-cycle SOH degradation.

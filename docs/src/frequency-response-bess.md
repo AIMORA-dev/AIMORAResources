@@ -2,11 +2,9 @@
 
 Follow the change in frequency and battery power after a disturbance. Mark when a control limit or energy constraint affects the response.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
-AIMORA provides reduced dynamic-phasor Grid-Following (GFL) and Grid-Forming (GFM) inverter-based resource (IBR) models in `AIMORA.RMSDynamics` (`REQ-PHASOR-IBR-001`) and end-to-end frequency-response / battery fast frequency response (BESS FFR) workflows in `AIMORA.FrequencyResponseStudy` (`REQ-FREQUENCY-RESPONSE-001`).
+The method describes reduced dynamic-phasor Grid-Following (GFL) and Grid-Forming (GFM) inverter-based resource (IBR) models in `AIMORA.RMSDynamics` and end-to-end frequency-response / battery fast frequency response (BESS FFR) workflows in `AIMORA.FrequencyResponseStudy`.
 
 ## Grid-Following and Grid-Forming Phasor IBR Realizations
 
@@ -44,6 +42,6 @@ AIMORA provides reduced dynamic-phasor Grid-Following (GFL) and Grid-Forming (GF
 - Reduced fundamental-frequency positive-sequence phasor IBR realizations do not model PWM switching harmonics, sub-cycle phase-domain converter faults, or unbalanced negative-sequence current control loops (which belong to detailed EMT studies).
 - Matched EMT cross-fidelity comparison against detailed converter models remains bounded by each EMT model's admitted operating envelope.
 
-## Example
+## Method example
 
 See `AIMORACases/examples/phasor/frequency_response_39bus/run_example.jl` for an executable 60 Hz IEEE 39-bus 7-site 303 MW BESS FFR and 20 ms PMU inertia-attribution workflow.

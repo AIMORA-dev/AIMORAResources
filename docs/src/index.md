@@ -2,7 +2,7 @@
 
 Build a network model, set up a transient study and interpret the voltages and currents at equipment terminals.
 
-- [Get started](getting-started.md) Define a network, specify a switching event and choose the signals to record.
+- [Get started](getting-started.md) Install AIMORA and plot a capacitor voltage without an account.
 - [Explore examples](example-catalog.md) Open a worked study, download its data and follow the calculation.
 - [Search the case library](generated/case-library.md) Find network models by equipment, study type and execution requirements.
 

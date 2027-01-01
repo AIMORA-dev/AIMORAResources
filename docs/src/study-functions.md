@@ -1,4 +1,4 @@
-# studies_by_domain
+# `studies_by_domain`
 
 Find the study types that belong to an engineering domain.
 
@@ -74,4 +74,4 @@ A vector of study definitions. Read `s.id` for the identifier, `s.name` for the 
 
 ## See also
 
-[Study index](generated/study-catalog.md) · [solver_status](solver-functions.md) · [Line and cable parameters](wideband-line-parameters.md)
+[Study index](generated/study-catalog.md) · [`solver_status`](solver-functions.md) · [Line and cable parameters](wideband-line-parameters.md)

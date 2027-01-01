@@ -2,11 +2,9 @@
 
 Select the disturbance window and measurement region. Keep power and frequency records on the same time base.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
-`AIMORA.InertiaEstimationStudy` provides typed regional active-power balance and PMU-based inertia estimation workflows supporting both external PMU measurements (`:external_pmu`) and simulated PMU measurements (`:simulated_pmu`), with explicit separation between **physical synchronous inertia** and **apparent effective inertia**.
+The method described for `AIMORA.InertiaEstimationStudy` covers typed regional active-power balance and PMU-based inertia estimation workflows supporting both external PMU measurements (`:external_pmu`) and simulated PMU measurements (`:simulated_pmu`), with explicit separation between **physical synchronous inertia** and **apparent effective inertia**.
 
 ## Governing Equations and Sign Convention
 

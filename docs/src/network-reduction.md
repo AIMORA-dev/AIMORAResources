@@ -2,11 +2,9 @@
 
 Choose the buses to retain and the external network to reduce. Define which terminal quantities the equivalent must preserve.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
-
 ## Formulation and scope
 
-`AIMORA.NetworkReductionStudy` provides typed static, dynamic coherency, frequency-dependent rational, and measurement-fitted network reduction workflows with explicit preserved-port, operating-point, frequency-range, passivity, stability, and error validity contracts.
+The method described for `AIMORA.NetworkReductionStudy` covers typed static, dynamic coherency, frequency-dependent rational, and measurement-fitted network reduction workflows with explicit preserved-port, operating-point, frequency-range, passivity, stability, and error validity contracts.
 
 ## Capabilities
 
