@@ -4,14 +4,30 @@ import os, re, subprocess, tempfile
 
 docs = Path(__file__).resolve().parent
 snippets = re.findall(r'```julia\n(.*?)```', (docs/'src/getting-started.md').read_text(), re.S)
-assert len(snippets) == 3
+assert len(snippets) == 5
 with tempfile.TemporaryDirectory() as temp:
     root = Path(temp)
     script = docs/'build/generated/rlc-step.jl'
     (root/script.name).write_bytes(script.read_bytes())
-    cmd = '\n'.join(snippets) + '\n@assert !AIMORA.solver_available()'
+    # Run the analytical lesson before package installation in its own process.
+    env = {**os.environ, 'JULIA_DEPOT_PATH': str(root/'depot') + ':',
+           'JULIA_LOAD_PATH': '@:@stdlib'}
+    subprocess.run(['julia', '--startup-file=no', '-e', snippets[0]],
+                   cwd=root, env=env, check=True)
+    cmd = '\n'.join(snippets[1:]) + """
+using Test
+@test !AIMORA.solver_available()
+@test isapprox(r1, 0.18287524555; atol=1e-8, rtol=0)
+@test r2 > r1
+for model in (base, changed)
+    Z, Y = model.impedance_matrix_ohm, model.admittance_matrix_s
+    @test size(Z) == size(Y) == (2, 2)
+    @test all(isfinite, Z) && all(isfinite, Y)
+    @test Z * Y ≈ [1.0 0.0; 0.0 1.0] atol=1e-8 rtol=0
+end
+@test_throws ArgumentError winding_model(-1.0)
+"""
     subprocess.run(['julia', '--startup-file=no', '-e', cmd], cwd=root,
-                   env={**os.environ, 'JULIA_DEPOT_PATH': str(root/'depot') + ':',
-                        'JULIA_LOAD_PATH': '@:@stdlib'}, check=True)
+                   env=env, check=True)
     assert (root/'rlc-step.svg').read_bytes() == script.with_suffix('.svg').read_bytes()
-    print("New public environment produced the documented SVG without a solver")
+    print("Public RLC SVG and transformer conversion passed without a solver")

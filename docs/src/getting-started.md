@@ -1,23 +1,16 @@
 # Get started
 
-How high does the voltage across a capacitor rise when you apply a 1 V step? Calculate the response of a series RLC circuit and plot the first three milliseconds. You can complete this exercise without an account or a license.
+Choose the result you want. All three exercises are free and require no account.
 
-To see a full study first, open the [capacitor bank switching study](https://aimora-dev.github.io/switching/) and play the recording. There is nothing to install.
-
-## Install AIMORA
-
-Install [Julia 1.10 or later](https://julialang.org/downloads/). Start Julia in a writable folder and paste the following commands at the Julia prompt. The first run downloads the public package.
-
-```julia
-using Pkg
-Pkg.activate("aimora-study")
-Pkg.add(url="https://github.com/AIMORA-dev/AIMORA.jl")
-using AIMORA
-```
+| Task | What you need | What you get |
+| --- | --- | --- |
+| [Inspect a breaker opening](https://aimora-dev.github.io/switching/) | Browser | Replay of recorded pole voltages |
+| [Plot a capacitor response](generated/rlc-step.md) | Julia 1.10 or later | Analytical waveform with adjustable resistance |
+| [Convert transformer test data](#Calculate-transformer-parameters) | Julia and the public AIMORA package | New winding matrices calculated from your inputs |
 
 ## Run the circuit example
 
-[Download the Julia script](generated/rlc-step.jl) and save it in the folder printed by `pwd()`. Run this command in the same session.
+Install [Julia 1.10 or later](https://julialang.org/downloads/). [Download the Julia script](generated/rlc-step.jl) into a writable folder. Start Julia there or save the file in the directory shown by `pwd()`. Run this command at the Julia prompt. No packages are needed.
 
 ```julia
 include("rlc-step.jl")
@@ -33,13 +26,66 @@ Open **rlc-step.svg** in your browser. The voltage rises past 1 V because curren
 
 Change `R = 10.0` to `R = 20.0` in the script and run it again. The higher resistance reduces the peak. The [worked example](generated/rlc-step.md) explains the equations and both traces.
 
+## Calculate transformer parameters
+
+How does a change in measured load loss affect a transformer model? Use a two-winding short-circuit test to calculate the impedance and admittance matrices. This conversion requires no production solver.
+
+Start in a writable folder. These commands create a project environment and install the public package. Keep the generated manifest to reproduce the installed version.
+
+```julia
+using Pkg
+Pkg.activate("aimora-study")
+Pkg.add(url="https://github.com/AIMORA-dev/AIMORA.jl")
+using AIMORA
+```
+
+### Enter the test data
+
+The two windings are rated 132 and 33 kV. The measured impedance is 10.5% and the magnetizing current is 0.8%. Both use a 100 MVA rating. The first pair loss is 420 kW.
+
+```julia
+using AIMORA.TransformerParameters
+
+function winding_model(loss_kw)
+    test = TransformerShortCircuitCase(
+        1, [132.0, 33.0], [Float64(loss_kw)], [10.5], [100.0],
+        0.8, 100.0, [(:H1, :H0), (:X1, :X0)])
+    model = transformer_short_circuit_parameters(test)
+    model.physical_checks_passed || error("Check the transformer test data")
+    return model
+end
+
+base = winding_model(420.0)
+display(base.impedance_matrix_ohm)
+display(base.admittance_matrix_s)
+```
+
+### Read the matrices
+
+Rows and columns follow winding order, high voltage first. Diagonal elements describe each winding and off-diagonal elements describe coupling. Impedance is in ohms and admittance is in siemens. The real part of the first diagonal impedance should be about **0.182875 Ω** for this [stored test case](https://github.com/AIMORA-dev/AIMORAResources/blob/854f306/AIMORACases/examples/transformer_parameters/two_winding_short_circuit/outputs/impedance_matrix_ohm.csv). It is one matrix entry, distinct from the total short-circuit resistance referred to the high side.
+
+### Change one measurement
+
+Keep the impedance magnitude fixed. Change the loss to 500 kW and inspect the change in the real part of the first diagonal element.
+
+```julia
+changed = winding_model(500.0)
+r1 = real(base.impedance_matrix_ohm[1, 1])
+r2 = real(changed.impedance_matrix_ohm[1, 1])
+println((original_ohm=r1, changed_ohm=r2, difference_ohm=r2-r1))
+```
+
+At the same rated current, higher load loss implies a larger resistive component. Try another positive loss consistent with the impedance test. To see input validation, enter `winding_model(-1.0)` separately. A negative loss raises an `ArgumentError`. Correct the sign or check the units before retrying.
+
+This exercise converts test data. To investigate inrush you would also need a magnetic model, initial flux, switching conditions and a transient calculation.
+
 ## Check solver access
 
 ```julia
 AIMORA.solver_status()
 ```
 
-A fresh public installation reports no active production solver. This is expected. The exercise above calculates the response directly in Julia. You can also [inspect recorded studies](example-catalog.md) and [prepare your own network](prepare-study.md).
+A fresh public installation reports no active production solver. You can still [inspect recorded studies](example-catalog.md) and [prepare your own network](prepare-study.md).
 
 ## Apply for a license
 
