@@ -4,7 +4,7 @@ Choose the result you want. All three exercises are free and require no account.
 
 | Task | What you need | What you get |
 | --- | --- | --- |
-| [Inspect a breaker opening](https://aimora-dev.github.io/switching/) | Browser | Interactive plots of recorded pole voltages |
+| [Inspect a breaker opening](https://aimora-dev.github.io/switching/) | Browser | Selectable plots of recorded pole voltages |
 | [Plot a capacitor response](generated/rlc-step.md) | Julia 1.10 or later | Analytical waveform with adjustable resistance |
 | [Convert transformer test data](#Calculate-transformer-parameters) | Julia and the public AIMORA package | New winding matrices calculated from your inputs |
 
