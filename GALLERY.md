@@ -23,7 +23,8 @@
 These entries had input mistakes or were affected by solver faults. Each one was corrected and run again:
 
 - **Input corrected:** classic cases 0008, 0009, 0012 and 0014, the two detailed machine inputs, the switch gallery and the type-16 DC simulator.
-- **Needs the matching AIMORA.jl or solver correction:** the four converter cases, machine types 6 and 7, user-defined devices and the multirate network.
+- **Needs the matching AIMORA.jl or solver correction:** the four converter cases, user-defined devices and the multirate network.
+- **Single-phase machines:** [Types 6 and 7](AIMORACases/examples/emt/universal_machine_type_gallery/#check-the-single-phase-machine-start) include full-duration voltage and current checks. Reproduction requires the corrected automatic initialization.
 - **Read the limits:** classic case 0013 gives repeatable peaks, not a repeatable wave shape after about 30 ms.
 
 ## Reading the evidence
