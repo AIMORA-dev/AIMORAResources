@@ -45,7 +45,7 @@ A fresh public installation reports no active production solver. This is expecte
 
 Running production network studies requires an approved license. The Windows runtime is in pilot testing. There is no public installer.
 
-- [Apply for noncommercial research access](https://aimora-access.ahmelkholy.workers.dev/research) with your university email.
+- [Apply for noncommercial research access](https://aimora-access.ahmelkholy.workers.dev/research). Sign in, enter your university email, describe your research and its funding, and confirm noncommercial use.
 - [Contact AIMORA about industrial use](https://aimora-access.ahmelkholy.workers.dev/contact).
 
 ## Where to go next
