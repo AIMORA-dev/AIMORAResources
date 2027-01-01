@@ -2,6 +2,10 @@
 
 [All examples](../../README.md) · [Classic cases](../README.md) · [Source record](../SOURCE.md) · [Recorded outputs](outputs/)
 
+> **Use the first 2.1 µs only.** The input connects towers 2 to 4 to nodes ending in `GRNO`, while their footing resistances use `GRND`. Those tower bases are therefore open. Reflections from tower 2 reach tower 1 after about 2.15 µs. The corrected network is in [lightning_along_towers](../../emt/lightning_along_towers/). The source peak is 1 A, so the recorded values are volts per ampere.
+
+> **Corrected input.** The upstream cards for towers 2 to 4 named the bases `T2GRNO`, `T3GRNO` and `T4GRNO`. They now name `T2GRND`, `T3GRND` and `T4GRND`, so each tower is grounded.
+
 ## Purpose
 
 A fast current source strikes the top of the first tower in a 230 kV line

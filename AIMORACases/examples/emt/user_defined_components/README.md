@@ -4,6 +4,8 @@
 
 This AIMORA-authored public example implements three native Julia component types outside the Engine repository, registers their exact package UUID, namespace, semantic type/version, API version, implementation symbol, and SHA-256 content identity explicitly, binds them to callback-free `AIMORAProject.ExtensionDeclaration` records, and executes them through the existing private numerical owners. Project data contains no source text, closure, module path, library path, `eval` input, loading instruction, or private repository metadata.
 
+> **Version note.** This case needs the `refresh_accepted_dependents!` correction in AIMORA.jl. Earlier versions stop with a missing-method error.
+
 ## Components and equations
 
 `PublicSampledSaturatingLag` is a zero-order-held control with exact task interval `h_task`: `a=1-exp(-h_task/tau)`, `x[k+1]=x[k]+a*(u[k]-x[k])`, and `y[k]=clamp(gain*x[k],y_min,y_max)`. In this case the declared control unit is ampere, `tau=0.5 ms`, the exact period is `100 us`, and the computational delay is `20 us`. Its held output is consumed by the existing nodal `CurrentInjection`; the extension does not own network assembly or the task calendar.

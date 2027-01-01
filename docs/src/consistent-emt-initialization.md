@@ -1,4 +1,8 @@
-# Consistent EMT Initialization
+# Initial conditions
+
+A simulation needs correct starting voltages and currents. Otherwise the first milliseconds show a false transient. AIMORA solves the steady state first and starts the run from it.
+
+## Technical overview
 
 AIMORA initializes an EMT study by solving a declared harmonic equilibrium, constructing every model-owned continuous, discrete, delayed-history, scheduler, output, energy, and checkpoint state required before the first advance, and probing the resulting state through the same timestep path used by the study. Initialization is atomic: an accepted result contains a prepared study and a complete report, while a refused result contains a typed failure and no mutable prepared study.
 

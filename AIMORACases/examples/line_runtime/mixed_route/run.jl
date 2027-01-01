@@ -18,15 +18,15 @@ function main()
             ),
         ],
         alternative_fit_path_sets=[[
-            joinpath(
-                @__DIR__,
-                "inputs",
-                "overhead_segment_soil_110_ohm_m_fit.toml",
+            coupled_line_runtime_fit_path(
+                "mixed_route",
+                "outputs",
+                "overhead_segment_alternative_1_fit.toml",
             ),
-            joinpath(
-                @__DIR__,
-                "inputs",
-                "cable_segment_soil_110_ohm_m_fit.toml",
+            coupled_line_runtime_fit_path(
+                "mixed_route",
+                "outputs",
+                "cable_segment_alternative_1_fit.toml",
             ),
         ]],
         from_node_orders=[[1, 2, 3], [6, 4, 5]],

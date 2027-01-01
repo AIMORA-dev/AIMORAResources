@@ -1,6 +1,6 @@
 # AIMORA Documentation
 
-This directory builds the [AIMORA engineering manual](https://aimora-dev.github.io/AIMORAResources/). Start with [network study setup](src/getting-started.md), then use the [study guide](src/study-reference.md) to check model availability and limits.
+This directory builds the [AIMORA engineering manual](https://aimora-dev.github.io/AIMORAResources/). Start with [network study setup](src/prepare-study.md), then use the [study guide](src/study-reference.md) to check model availability and limits.
 
 [Worked examples](https://aimora-dev.github.io/AIMORAResources/example-catalog/) · [Search cases](https://aimora-dev.github.io/AIMORAResources/generated/case-library/) · [API reference](https://aimora-dev.github.io/AIMORAResources/api/)
 

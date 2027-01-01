@@ -20,11 +20,15 @@ const COUPLED_LINE_RUNTIME_SOURCE_CONDUCTANCE_S = 10_000.0
 const COUPLED_LINE_RUNTIME_LOAD_CONDUCTANCE_S = 0.02
 
 function coupled_line_runtime_fit_path(parts...)
-    return normpath(joinpath(
+    path = normpath(joinpath(
         COUPLED_LINE_RUNTIME_EXAMPLE_ROOT,
         "line_fitting",
         parts...,
     ))
+    isfile(path) || error(
+        "missing line fit $(path); run examples/line_fitting/$(first(parts))/run.jl first",
+    )
+    return path
 end
 
 function _runtime_source_phasors(source_nodes)

@@ -3,7 +3,7 @@ C     AUTOMATICALLY INITIALIZED SINGLE-PHASE STATOR AND TWO-PHASE ROTOR MACHINE
 POWER FREQUENCY                     60.0
 ABSOLUTE U.M. DIMENSIONS              20       2      50      60
 C PRINTED NUMBER WIDTH  13  2
- .000002    .001
+ .000020    .060
        1       1       1       1       1      -1                               1
        5       5      20      20     100     100
 C  --------- STORED POWER-TERMINAL EXTERNAL RESISTANCES

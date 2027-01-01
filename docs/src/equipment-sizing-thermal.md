@@ -2,7 +2,7 @@
 
 Define the load cycle and ambient conditions. Examine the duration of a thermal excursion as well as the maximum temperature.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+> **Planned study** · This page explains the method. AIMORA cannot run it from the study list yet. See [what you can run](generated/availability.md).
 
 ## Formulation and scope
 

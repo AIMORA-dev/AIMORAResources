@@ -4,7 +4,11 @@
 
 This public synthetic case executes the extended switching-detailed VSC with virtual inertia, damping, impedance and current filtering, a four-wire LCL filter and explicit neutral, exact sampled control and PWM, typed plant requests, unbalance and zero sequence, disturbances, commanded block/restart, and DC/AC energy accounting.
 
-The converter uses the canonical B200 four-leg two-level topology, selected D200 device state, S210 task boundaries, I200-compatible initialization, and the private production nonlinear backend. Generic non-standard protection bounds keep the demonstration inside its declared voltage, current, and frequency domain while the swing equation, virtual impedance, voltage loop, and current limit remain fully active. Four-wire execution owns the neutral R-L branch and reports neutral current and its KCL closure explicitly.
+The converter uses the canonical B200 four-leg two-level topology, selected D200 device state, S210 task boundaries, I200-compatible initialization, and the private production nonlinear backend. The undervoltage limit allows the short dip when the island starts, while the swing equation, virtual impedance, voltage loop, and current limit remain fully active. Four-wire execution owns the neutral R-L branch and reports neutral current and its KCL closure explicitly.
+
+**Result.** After the restart, the island and the reconnection, the converter stays close to 50 Hz and its current settles. The run covers 100 ms.
+
+> **Version note.** This case needs the blocked-converter and filter-current corrections in AIMORA.jl. Earlier versions restart out of step with the grid.
 
 ## Run
 

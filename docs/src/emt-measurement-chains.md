@@ -1,4 +1,8 @@
-# EMT Instruments and Measurement Chains
+# Measurements
+
+Relays and controllers see the output of an instrument, not the real current or voltage. Choose one of seven measurement models to include that effect.
+
+## Technical overview
 
 AIMORA provides seven explicitly selected fixed-step measurement products: linear current transformer, saturating/remanent current transformer, inductive voltage transformer, coupling-capacitor voltage transformer, electronic current sensor, electronic voltage sensor, and a complete three-phase sampled chain. Each selection is a physical-to-digital contract. It cannot silently become an ideal ratio, a nonloading observation, an offline whole-trace reducer, a controller-local signal, or another instrument family.
 

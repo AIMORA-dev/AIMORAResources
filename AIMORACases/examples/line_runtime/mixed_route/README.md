@@ -8,7 +8,7 @@ This public example executes an overhead segment followed by a cable segment as 
 
 ## Run
 
-Run `make run` from this directory. Both exact L205 artifacts are discretized at 10 µs, initialized through one coupled frequency-domain network operating point, advanced through a receiving-end fault and clearing, snapshotted independently, and replayed exactly through the same junction network. Outputs contain waveforms, energy/KCL diagnostics, reports, typed snapshots, and curated SVGs.
+First run `make run` in `line_fitting/mixed_route`. It writes the line fits that this case reads. Then run `make run` from this directory. Both exact L205 artifacts are discretized at 10 µs, initialized through one coupled frequency-domain network operating point, advanced through a receiving-end fault and clearing, snapshotted independently, and replayed exactly through the same junction network. Outputs contain waveforms, energy/KCL diagnostics, reports, typed snapshots, and curated SVGs.
 
 ## Outputs and interpretation
 

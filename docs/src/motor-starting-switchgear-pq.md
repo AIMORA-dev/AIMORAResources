@@ -2,7 +2,7 @@
 
 Trace the motor current and bus voltage through acceleration. Note both the depth of the voltage dip and how long it lasts.
 
-> **Method reference** · Check the [study index](generated/study-catalog.md) for implementation status and the [solver guide](solver-reference.md) for execution requirements.
+> **Planned study** · This page explains the method. AIMORA cannot run it from the study list yet. See [what you can run](generated/availability.md).
 
 ## Formulation and scope
 

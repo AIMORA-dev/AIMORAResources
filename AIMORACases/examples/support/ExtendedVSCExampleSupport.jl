@@ -62,43 +62,55 @@ function run_extended_vsc_public_case(
     args=ARGS,
 )
     AIMORA.require_solver()
+    grid_following = controller_family in (
+        VSC.SynchronousPLLGridFollowing,
+        VSC.StationaryResonantGridFollowing,
+    )
+    # A grid-following converter needs a grid, so only grid-forming cases island.
     scenario = VSC.ExtendedVSCScenarioParameters(
         zero_sequence_voltage_ratio=wire_form === VSC.FourWireForm ? 0.03 : 0.0,
+        island_start_s=grid_following ? Inf : 28.0e-3,
+        reconnect_time_s=grid_following ? Inf : 34.0e-3,
+        end_time_s=100.0e-3,
     )
-    controller = controller_family === VSC.StationaryResonantGridFollowing ?
+    # The sequence filter delays the PLL by half a cycle, so the PLL is slow.
+    # The voltage loop suits the 20 uF filter and stays below the current loop.
+    controller = if grid_following
         VSC.ExtendedVSCControlParameters(
             family=controller_family,
-            resonant_gain_v_per_a=5.0,
-        ) : VSC.ExtendedVSCControlParameters(family=controller_family)
+            pll_proportional_gain_rad_per_s=60.0,
+            pll_integral_gain_rad_per_s2=900.0,
+            resonant_gain_v_per_a=20.0,
+        )
+    else
+        VSC.ExtendedVSCControlParameters(
+            family=controller_family,
+            voltage_proportional_gain_a_per_v=0.02,
+            voltage_integral_gain_a_per_vs=5.0,
+            virtual_damping_w_s_per_rad=1.0e4,
+            virtual_inertia_w_s2_per_rad=40.0,
+        )
+    end
     filter = controller_family === VSC.StationaryResonantGridFollowing ?
         VSC.ExtendedVSCFilterParameters(
             family=filter_family,
             shunt_damping_conductance_s=0.1,
         ) : VSC.ExtendedVSCFilterParameters(family=filter_family)
-    protection = controller_family === VSC.VirtualSynchronousGridForming ?
-        VSC.ExtendedVSCProtectionParameters(
-            ac_overcurrent_a=500.0,
-            dc_undervoltage_v=500.0,
-            dc_overvoltage_v=1200.0,
-            minimum_frequency_hz=40.0,
-            maximum_frequency_hz=70.0,
-            minimum_phase_rms_voltage_v=50.0,
-            maximum_phase_rms_voltage_v=600.0,
-        ) : VSC.ExtendedVSCProtectionParameters()
+    # The island starts with a short voltage dip while the converter picks up load.
+    protection = grid_following ? VSC.ExtendedVSCProtectionParameters() :
+        VSC.ExtendedVSCProtectionParameters(minimum_phase_rms_voltage_v=40.0)
     parameters = VSC.ExtendedVSCParameters(
         controller=controller,
         filter=filter,
         wire_form=wire_form,
         protection=protection,
         scenario=scenario,
+        grid_source_resistance_ohm=filter_family === VSC.ShuntLCFilter ? 0.5 : 0.08,
     )
-    plant_request = controller_family === VSC.StationaryResonantGridFollowing ?
-        VSC.ExtendedVSCPlantRequest(
-            available_active_power_w=parameters.rated_power_va,
-            active_power_reference_w=5.0e3,
-        ) : VSC.ExtendedVSCPlantRequest(
-            available_active_power_w=parameters.rated_power_va,
-        )
+    plant_request = VSC.ExtendedVSCPlantRequest(
+        available_active_power_w=parameters.rated_power_va,
+        active_power_reference_w=grid_following ? 20.0e3 : 0.0,
+    )
     trace = validate_public_trace(EMT.simulate_extended_vsc(
         parameters;
         plant_request,

@@ -9,17 +9,17 @@
 - `rejected_windows`: 0
 - `regional_local_steps`: (256, 128, 64, 64, 64, 64, 64, 64)
 - `topology_and_machine_event_time_s`: 8.0e-5
-- `maximum_interface_voltage_residual_v`: 1.125980638816415e-5
+- `maximum_interface_voltage_residual_v`: 1.1259806340202516e-5
 - `maximum_interface_kcl_residual_a`: 0.0
-- `maximum_interface_energy_defect_j`: 1.0118484538793705e-11
-- `maximum_communication_error_estimate_v`: 0.006891316273137285
-- `passive_two_region_endpoint_errors`: (6.14120953225044e-6, 1.2282427135794328e-6, 3.6755290898296665e-14)
-- `accepted_to_equal_accuracy_monolithic_difference_v`: 0.11310493223173523
-- `equal_step_to_monolithic_difference_v`: 0.0029432356530962878
+- `maximum_interface_energy_defect_j`: 1.0118484630200962e-11
+- `maximum_communication_error_estimate_v`: 0.006891316273135172
+- `passive_two_region_endpoint_errors`: (6.14120953197422e-6, 1.228242713303213e-6, 3.66282665176442e-14)
+- `accepted_to_equal_accuracy_monolithic_difference_v`: 0.11310493223172813
+- `equal_step_to_monolithic_difference_v`: 0.0029432356531060577
 - `coarse_10_microsecond_boundary_refused`: true
 - `split_restart_exact`: true
 - `checkpoint_time_s`: 5.0e-6
-- `checkpoint_signature_sha256`: c8ee2db0e96ea26a4d63d8f77816b525a488deed414d4f3638112f5c60438f37
-- `deterministic_signature_sha256`: e91628ead699673c13415aa789e58fa467c65fc346164e12e408bc374ab73b30
+- `checkpoint_signature_sha256`: de1c8457ad2be71512ce7b09e098681383d2b84bef63e23174cf233efb005d93
+- `deterministic_signature_sha256`: d2c76f5dee0a5fadca12d66c72c5a8d2f8dccd888715e4aa949a93e4de7d238b
 - `private_solver_required`: true
 - `unsupported`: automatic partition inference, noncommensurate or variable global steps, distributed protocols, network transport, GPU, DASSL, real-time/HIL, universal active-interface stability, standards, and certification

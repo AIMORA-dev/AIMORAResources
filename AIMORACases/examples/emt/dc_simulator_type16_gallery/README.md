@@ -19,7 +19,7 @@ is
 G(s)=K\frac{1+sT_n}{(1+sT_1)(1+sT_2)}.
 \]
 
-AIMORA discretizes the supplied coefficients at the declared 1 ms timestep,
+AIMORA discretizes the supplied coefficients at the declared 50 µs timestep,
 initializes the controller from the terminal-voltage difference, creates the
 bridge/reference nodes, two positive resistances, an isolation branch, a timed
 switch, successor source state, and balancing sources. The balancing
@@ -35,7 +35,8 @@ declared output unit.
 - `fixed_field_type16.deck` uses positional fixed columns.
 - `free_field_type16.deck` uses comma-separated fields and Fortran-style `D`
   exponents as accepted electrical input syntax; it contains no Fortran code.
-- Both decks run for 4 ms and are expected to produce identical typed physical
+- A 100 V source feeds `P1` through 10 Ω, and a 12 Ω load connects `P2` to ground.
+- Both decks run for 10 ms with 50 µs steps and are expected to produce identical typed physical
   parameters despite their different text layouts.
 
 ## Run

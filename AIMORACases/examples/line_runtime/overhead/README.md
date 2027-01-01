@@ -8,7 +8,7 @@ This public example consumes the exact accepted generic overhead-line parameter 
 
 ## Run
 
-Run `make run` from this directory. The 2 ms trajectory applies a phase-A receiving-end fault from 0.75 ms through 1.25 ms, retains every mutual companion term, writes terminal waveform and energy/KCL data, creates two curated SVGs, writes a typed portable snapshot, and proves exact continuation from the midpoint snapshot.
+First run `make run` in `line_fitting/overhead`. It writes the line fits that this case reads. Then run `make run` from this directory. The 2 ms trajectory applies a phase-A receiving-end fault from 0.75 ms through 1.25 ms, retains every mutual companion term, writes terminal waveform and energy/KCL data, creates two curated SVGs, writes a typed portable snapshot, and proves exact continuation from the midpoint snapshot.
 
 ## Outputs and interpretation
 

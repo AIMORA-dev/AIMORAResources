@@ -1,4 +1,8 @@
-# Modern EMT Machine Families
+# Rotating machines
+
+Choose one of six machine types, set its parameters and start it from a steady operating point.
+
+## Technical overview
 
 AIMORA provides six explicitly selected fixed-step instantaneous-EMT machine families: wound-field synchronous, cage induction, wound-rotor induction, permanent-magnet synchronous, doubly fed induction, and synchronous-condenser operation. Selection is a typed physical contract, not an instruction to infer missing windings or substitute a retained BPA machine. The public engine loads and prepares every family without the private solver; production network execution requires an explicitly activated backend.
 

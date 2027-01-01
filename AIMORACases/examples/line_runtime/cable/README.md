@@ -8,7 +8,7 @@ This public example consumes the exact accepted generic three-single-core cable 
 
 ## Run
 
-Run `make run` from this directory. The fixed-step trajectory uses exact discrete sinusoidal initialization, applies and clears a phase-A receiving-end fault, records currents, voltages, energy and KCL, writes curated SVGs, and proves exact typed snapshot restart.
+First run `make run` in `line_fitting/cable`. It writes the line fits that this case reads. Then run `make run` from this directory. The fixed-step trajectory uses exact discrete sinusoidal initialization, applies and clears a phase-A receiving-end fault, records currents, voltages, energy and KCL, writes curated SVGs, and proves exact typed snapshot restart.
 
 ## Outputs and interpretation
 

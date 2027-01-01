@@ -1,4 +1,8 @@
-# Studies and Models
+# Network data
+
+Enter each piece of equipment once and reuse it in different studies. Each study asks only for the data it needs.
+
+## Technical overview
 
 A physical asset has one identity, topology, rating, and provenance. Each study adds a typed parameter facet, analogous to study tabs in commercial power-system tools:
 

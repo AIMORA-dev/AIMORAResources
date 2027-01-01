@@ -1,4 +1,8 @@
-# Generic Bridge Topologies
+# Bridge topologies
+
+Build bridges, choppers and multilevel converter legs from individual switches.
+
+## Technical overview
 
 AIMORA provides dependency-light public contracts for composing accepted semiconductor switches and passive branches into named switching-detailed bridge hardware. The aggregate preserves each constituent device as the physical owner and supplies a stable oriented incidence, admissible gate-state groups, fault/block state, deterministic signatures, public terminal traces, passive charge and flux, and aggregate power and energy accounting.
 

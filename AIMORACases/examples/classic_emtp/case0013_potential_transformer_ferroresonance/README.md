@@ -2,6 +2,8 @@
 
 [All examples](../../README.md) · [Classic cases](../README.md) · [Source record](../SOURCE.md) · [Recorded outputs](outputs/)
 
+> **What you can rely on.** In the first 60 ms the phase peaks are 282, 607 and 625 kV. Six runs with steps from 25 to 5 µs agree within 1%. After about 30 ms the exact wave shape still changes with the step, because ferroresonance is very sensitive. Use the peaks, not single samples, and keep the step at 25 µs or less.
+
 ## Purpose
 
 This case studies ferroresonance of a potential transformer connected to a
@@ -39,7 +41,7 @@ timestep and preserves state across the switch event.
 make run
 ```
 
-The full 0.2 s deck is executed at 25 µs. Inspect the post-20 ms waveform for
+The runner computes the first 60 ms of the 0.2 s deck at 25 µs. Inspect the post-20 ms waveform for
 non-sinusoidal voltage, amplitude modulation, or sustained nonlinear
 oscillation. `summary.md` reports observed extrema without claiming that every
 parameter choice must enter ferroresonance.

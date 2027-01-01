@@ -4,6 +4,8 @@ C Current-zero switch opening through the primary Julia timestep runtime
        1       1       1       1       1       0       0       0
 C < n1 >< n2 ><ref1><ref2>< R  >< L  >< C  >
   BUS2                           1.0       0.0       0.0
+C Damping resistor, 2L/dt = 40 ohm, prevents sign changes after opening
+  BUS2                      40.0
 BLANK CARD ENDING BRANCHES
  0BUS1  BUS2        -1.0     0.003       0.0       0.0CLOSED                  03
 BLANK CARD ENDING SWITCHES

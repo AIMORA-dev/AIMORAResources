@@ -1,0 +1,20 @@
+C Close a 50 Hz source onto an uncharged capacitor at a chosen angle.
+BEGIN NEW DATA CASE
+C   dT >< Tmax >
+  10.E-6     .05
+   20000       1       1       1       1       0       0       0
+C < n1 >< n2 ><ref1><ref2>< R  >< L  >< C  >   ohm, mH, uF
+  SRC   BUS                   .5    5.
+  CAP                                  50.
+BLANK CARD ENDING BRANCHES
+C < n 1>< n 2>< Tclose >< Topen  >
+  BUS   CAP         .010        1.
+BLANK CARD ENDING SWITCHES
+C The source is sin(wt), so 10 ms is a voltage zero.
+14SRC             1.       50.      -90.                           -1.
+BLANK CARD ENDING SOURCES
+  CAP
+BLANK CARD ENDING NODE VOLTAGE OUTPUT
+BLANK CARD ENDING PLOTS
+BEGIN NEW DATA CASE
+BLANK CARD ENDING THE CASE

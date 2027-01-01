@@ -6,6 +6,8 @@ This redistributable Julia case executes one analytic passive two-region boundar
 
 The eight regions communicate through seven oriented voltage/current ports. Their local steps use three exact commensurate rates. The 80 microsecond physical transition is both a topology event and a machine event; every region and interface rolls back together if a window fails. The runner checkpoints the accepted state at that transition and proves byte-stable result equality after a split restore, including line histories, machine state, measurement state, PWM scheduling, bridge state, topology, interface traces, and deterministic signatures.
 
+> **Version note.** This case needs the device-count correction in the licensed solver. Earlier versions can crash Julia 1.12 on an Apple silicon Mac.
+
 ## Run
 
 From this directory, run `make run`. The equivalent direct command is `julia --project=../../.. run.jl outputs`. Execution requires an explicitly activated AIMORA production backend. Public package loading, plan construction, project inspection, result types, and documentation remain solver-free.

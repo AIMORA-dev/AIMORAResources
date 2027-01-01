@@ -1,50 +1,51 @@
-# Prepare a network study
+# Get started
 
-Start with the quantity you need to report. For a switching study, the voltage across an open breaker and the voltage from a bus to ground answer different questions. Decide where to measure before you select the model.
+See a result, run a free example, then decide whether you need a license. The first two steps need no account.
 
-For a guided exercise, [find the recovery voltage across a breaker](generated/breaker-voltage.md). The exercise uses recorded data and takes you from the three pole voltages to the largest peak.
+## 1. See what AIMORA does
 
-## Before you begin
+Open the [capacitor bank switching study](https://aimora-dev.github.io/switching/). Play the recording and see which breaker pole gets the highest voltage. There is nothing to install.
 
-Gather the single-line diagram, equipment ratings, operating point and sequence of events. You can inspect the [case library](example-catalog.md) and its recorded results without installing software. To prepare inputs programmatically, follow the [package setup](api.md). Network calculations require a compatible [solver](solver-reference.md).
+## 2. Run a free example
 
-## 1. Select the study
+1. Install [Julia](https://julialang.org/downloads/) 1.10 or later.
+2. Open the [series RLC circuit](generated/rlc-step.md) and download its script.
+3. In a terminal, go to the folder with the script and run:
 
-Use an electromagnetic transient (EMT) study when the waveform within a cycle matters. If you need the impedance of the cable over a frequency range, start with [line and cable parameters](wideband-line-parameters.md). The [study reference](study-reference.md) lists the available calculation paths.
-
-## 2. Define the network
-
-| Input | What to specify | Why it matters |
-| --- | --- | --- |
-| Source | Voltage, frequency, phase and equivalent impedance | Sets the driving voltage and available current. |
-| Connections | Buses, phase order, grounding and switch positions | Determines the conducting paths before the event. |
-| Equipment | Electrical parameters, terminal order and units | Determines the sign and scale of each result. |
-| Initial state | Stored charge, winding current and operating point | Determines the response immediately after switching. |
-
-Check whether voltage ratings are phase-to-ground or line-to-line and whether they are peak or RMS values. For per-unit quantities, record the base voltage and power.
-
-## 3. Schedule the event
-
-Specify the initial switch position, command time and operating rule. Leave enough time before the command to inspect the initial state. Extend the run until the response of interest has finished.
-
-Choose the integration step to resolve the fastest behavior retained by the model. The output interval controls how much of that behavior appears in a saved waveform. Record both settings.
-
-## 4. Select outputs
-
-For a breaker, record the voltage on each side, pole current and switch state. Use the same terminal order throughout the study. For each phase, the voltage across the pole is
-
-```math
-v_{\mathrm{pole}}(t) = v_{\mathrm{bus}}(t) - v_{\mathrm{bank}}(t).
+```
+julia rlc-step.jl
 ```
 
-Reversing the terminal order changes the sign. Use the absolute value only when the requested result is a magnitude.
+The script prints the first voltage peak and its time. Change the resistance and run it again to see the peak change. This script uses Julia alone.
 
-## 5. Review the run
+## 3. Install the AIMORA package
 
-Check that the initial values agree with the intended operating point. Locate the command, current interruption and voltage recovery separately. A command time alone cannot establish when a pole stopped carrying current.
+Start Julia in a folder you can write to and run:
 
-Save the case revision, operating conditions, event record, channel units and calculation settings with the report.
+```julia
+using Pkg
+Pkg.activate("aimora-study")
+Pkg.add(url="https://github.com/AIMORA-dev/AIMORA.jl")
+using AIMORA
+AIMORA.solver_status()
+```
 
-## Related topics
+You can now build models, prepare study data and browse the study list. The status shows that no solver is active. This is normal for the public package.
 
-[Engineering workflow](professional-workflow.md) · [Initial conditions](consistent-emt-initialization.md) · [Read a breaker record](results-and-reporting.md) · [Troubleshooting](troubleshooting.md)
+## 4. Run your own network
+
+Network simulations need the licensed solver.
+
+| You are | What to do |
+| :--- | :--- |
+| A university researcher | [Apply for a free research license](https://aimora-access.ahmelkholy.workers.dev/research) for noncommercial work. |
+| A company or consultant | [Request a quote](https://aimora-access.ahmelkholy.workers.dev/contact). |
+
+The Windows version is in pilot testing and there is no public installer yet. AIMORA arranges delivery with each approved user.
+
+## Where to go next
+
+- [What you can run](generated/availability.md) lists the free, licensed and planned calculations.
+- [Examples](example-catalog.md) answer real engineering questions step by step.
+- [Prepare a study](prepare-study.md) explains which data to collect for your own network.
+- [Troubleshooting](troubleshooting.md) helps when something does not work.

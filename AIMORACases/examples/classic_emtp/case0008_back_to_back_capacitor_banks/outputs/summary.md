@@ -8,8 +8,8 @@
 - `deck_requested_duration_s`: 0.04
 - `plotted_duration_s`: 0.04
 - `recorded_samples`: 2001
-- `nodes`: 20
+- `nodes`: 18
 - `output_channels`: 21
-- `maximum_absolute_voltage_pu`: 1.4574550819412782
-- `maximum_absolute_output_pu`: 1.4574550819412782
+- `maximum_absolute_voltage_pu`: 1.6516857718722808
+- `maximum_absolute_output_pu`: 1.6516857718722808
 - `interpretation`: The first bank closes at 0.5 ms and the second at 17.2 ms; the current-limiting reactors bound the high-frequency exchange between banks.

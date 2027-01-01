@@ -12,10 +12,11 @@ i_s(t)=-n\,i_p(t),\qquad
 v_pi_p+v_si_s=0.
 \]
 
-Here the turns ratio is \(n=2\). A 100 V constant source feeds the constrained
-nodes through a resistive network, so the resulting node waveforms visibly
+Here the turns ratio is \(n=2\). A 100 V constant source in series with the primary drives a resistive network, so the resulting node waveforms visibly
 show the imposed voltage relationship and the network loading. Resistances are
 ohms, time is seconds, and the timestep is 50 µs.
+
+> **Corrected result.** The source is in series with the primary, so the ratio applies to P1 plus the 100 V source. The recorded values are P1 = -45.45 V, S1 = -40.91 V and S2 = -13.64 V. Then P1 + 100 = 54.55 V, which is twice the 27.27 V across the secondary. The secondary polarity is reversed.
 
 ## Assumptions
 
@@ -40,4 +41,4 @@ AIMORA's Julia runtime.
 
 ## Interpretation
 
-Divide primary voltage by secondary voltage away from zero crossings and confirm a ratio of two. The instantaneous powers should cancel within solve tolerance. Any persistent ratio or power-balance error indicates a constraint/stamp problem; oscillation caused by omitted leakage or saturation is not expected from this deliberately ideal model.
+Add the 100 V source to P1, divide by the voltage across S1 and S2, and confirm a magnitude of two. The instantaneous powers should cancel within solve tolerance. Any persistent ratio or power-balance error indicates a constraint/stamp problem; oscillation caused by omitted leakage or saturation is not expected from this deliberately ideal model.

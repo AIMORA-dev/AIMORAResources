@@ -2,6 +2,8 @@
 
 [All examples](../../README.md) · [Classic cases](../README.md) · [Source record](../SOURCE.md) · [Recorded outputs](outputs/)
 
+> **Input corrected.** Two fields were wrong: the source start time was in the wrong column, and capacitors were read in microfarads instead of micromhos at 60 Hz. Earlier results grew to 26 MV. Without the fault, the corrected case stays steady. Peak shaft torque still changes by about 30% between time steps of 200 and 20 µs, so use a smaller step for torque studies.
+
 ## Purpose
 
 This is the IEEE second benchmark-style self-excitation problem with 55%

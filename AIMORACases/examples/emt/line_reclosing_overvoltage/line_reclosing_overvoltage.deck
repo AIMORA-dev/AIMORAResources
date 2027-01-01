@@ -1,0 +1,26 @@
+C Energize, open and reclose a 60 km lossless line with an open far end.
+BEGIN NEW DATA CASE
+C   dT >< Tmax >
+   2.E-6    .028
+   20000       1       1       1       1       0       0       0
+C < n1 >< n2 ><ref1><ref2>< R  >< L  >< C  >
+C First energization path. 300 ohms matches the line and avoids ringing.
+  PRER  SEND                300.
+C Reclosing path. Replace .001 with 300. to model a closing resistor.
+  CONT  SEND                .001
+  FAR                       1.E9
+C < n1 >< n2 ><ref1><ref2>< R  ><Zc  >< v  ><Leng>   ohm, km/s, km
+-1SEND  FAR                   0.  300.  3.E5   60. 1
+BLANK CARD ENDING BRANCHES
+C < n 1>< n 2>< Tclose >< Topen  >
+  SUP   PRER         -1.      .012
+  SUP   CONT        .025        1.
+BLANK CARD ENDING SWITCHES
+C < n 1><>< Ampl.  >< Freq.  ><Phase   >
+14SUP             1.       50.      -90.                           -1.
+BLANK CARD ENDING SOURCES
+  SEND  FAR
+BLANK CARD ENDING NODE VOLTAGE OUTPUT
+BLANK CARD ENDING PLOTS
+BEGIN NEW DATA CASE
+BLANK CARD ENDING THE CASE

@@ -8,5 +8,5 @@
 - `samples`: 41
 - `nodes`: 5
 - `output_channels`: 5
-- `maximum_absolute_voltage_pu`: 82.35294117647064
+- `maximum_absolute_voltage_pu`: 45.45454545454554
 - `interpretation`: The Julia source-routing and ideal-transformer constraint preserve the requested turns ratio through the network solve and output trace.

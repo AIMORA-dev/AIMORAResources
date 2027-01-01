@@ -11,7 +11,7 @@ AIMORA Resources brings together the engineering manual, network cases, equipmen
 - [Lightning on a 230 kV line](https://aimora-dev.github.io/AIMORAResources/generated/tower-surge/) — Calculate the voltage across a tower insulator from two recorded channels.
 - [Series RLC circuit](https://aimora-dev.github.io/AIMORAResources/generated/rlc-step/) — Change the resistance and calculate a new analytical response.
 
-[Download the eight lessons](https://aimora-dev.github.io/AIMORAResources/generated/aimora-examples.zip) with scripts, data and plots. Seven lessons analyze archived samples. The RLC lesson evaluates the circuit equations. See the [public run report](https://aimora-dev.github.io/AIMORAResources/public-case-run/) before running a network case.
+[Download the twelve lessons](https://aimora-dev.github.io/AIMORAResources/generated/aimora-examples.zip) with scripts, data and plots. Eleven lessons analyze saved results. The RLC lesson evaluates the circuit equations. See the [public run report](https://aimora-dev.github.io/AIMORAResources/public-case-run/) before running a network case.
 
 ## Find engineering material
 
@@ -40,6 +40,10 @@ Follow the [documentation build guide](docs/), [contribution terms](CONTRIBUTING
 - Examples use AIMORA Julia APIs; compiled historical programs and private oracle data are not runtime dependencies.
 - A public example demonstrates a declared case, not universal compatibility or certification.
 - Publisher-, standard-, client-, manufacturer-, logo-, font-, and artwork-specific templates require exact rights and compatibility evidence.
+
+## Using AI tools
+
+AI tools and agents may help you learn AIMORA, run studies and build noncommercial projects. Commercial use, including commercial AI training, needs written permission. Keep license and attribution notices, and do not use AI to bypass activation or obtain the private solver. See the [AI use policy](https://github.com/AIMORA-dev/.github/blob/main/AI-USE.md).
 
 ## Licence
 

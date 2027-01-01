@@ -316,6 +316,23 @@ examples_root = joinpath(ROOT, "examples")
 example_directories = String[]
 for study_root in sort(filter(isdir, readdir(examples_root; join = true)))
     basename(study_root) == "support" && continue
+    # Phasor folders are short printed samples. They are not qualified catalog
+    # cases, so they need a runnable script and a README with a run command.
+    if basename(study_root) == "phasor"
+        for sample_root in sort(filter(isdir, readdir(study_root; join = true)))
+            label = relpath(sample_root, examples_root)
+            scripts = filter(
+                name -> isfile(joinpath(sample_root, name)),
+                ("run.jl", "run_example.jl"),
+            )
+            length(scripts) == 1 || fail("sample $(label) needs one run script")
+            sample_readme = joinpath(sample_root, "README.md")
+            isfile(sample_readme) || fail("missing README.md for sample $(label)")
+            occursin(only(scripts), read(sample_readme, String)) ||
+                fail("README for sample $(label) has no run command")
+        end
+        continue
+    end
     for example_root in sort(filter(isdir, readdir(study_root; join = true)))
         push!(example_directories, example_root)
     end

@@ -1,4 +1,28 @@
-# Transformer and Reactor Hierarchy
+# Transformers and reactors
+
+Choose one of seven transformer models. Start with the simplest one that gives the quantity you need.
+
+## Which model should I use?
+
+| You need | Use |
+| --- | --- |
+| Terminal voltage and current near power frequency | Low-frequency terminal |
+| A three-phase or three-winding model from factory test data | BCTRAN terminal |
+| Saturation, inrush or remanence | Hybrid transformer |
+| Flux in each part of the core | Magnetic-equivalent circuit |
+| High-frequency behaviour at the terminals only | Wideband black box |
+| Voltage at selected points inside a winding | Grey-box ladder |
+| Voltage along winding sections, from geometry | White-box winding |
+
+## How to start
+
+1. Pick the first model in the table that gives the result you need.
+2. Run its example, such as the [BCTRAN transformer](https://github.com/AIMORA-dev/AIMORAResources/tree/main/AIMORACases/examples/emt/transformer_bctran), with a licensed solver.
+3. Replace the example data with your test report or geometry data.
+
+A detailed model needs more data and a smaller time step. It is not more accurate if that data is missing.
+
+## Technical overview
 
 AIMORA provides seven explicitly selected fixed-step instantaneous-EMT transformer tiers. A tier is a physical and numerical contract, not a quality label: users should select the least expensive tier that represents the quantities and phenomena required by the study. AIMORA never promotes a lower-tier state to a higher-tier interpretation, infers missing vendor data, or fills an unavailable internal quantity with zero.
 
