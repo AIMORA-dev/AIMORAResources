@@ -6,7 +6,7 @@
 | Julia cannot find AIMORA | The project environment is missing or inactive. | [Open the installed project](#Julia-cannot-find-AIMORA). |
 | The transformer calculation rejects a measurement | The loss, units or excitation may be inconsistent. | [Check the test values](getting-started.md#Change-one-measurement). |
 | The plot still shows the original curve | The documentation image is a fixed example. | [Open the new SVG from your folder](#The-plot-has-not-changed). |
-| Solver status reports public mode | The calling session may be separate from the licensed study. | [Check which process is running](#A-network-calculation-reports-no-active-solver). |
+| `solver_status()` shows `:open_core` | This is normal in a public session. Check the source field for the reason. | [Check which process is running](#A-network-calculation-reports-no-active-solver). |
 
 ## Worked examples
 
@@ -45,7 +45,14 @@ If the folder does not contain a project file, return to the [installation instr
 
 ### A network calculation reports no active solver
 
-Run `AIMORA.solver_status()` after loading the package. The mode `:open_core` applies to this session. A [licensed study launched from Julia](solver-reference.md#Launch-a-licensed-study-from-Julia) runs in a separate process. Check access inside that study with `AIMORA.require_solver()`. If the launcher stops before the script starts, check the device activation and account in Center. For a first installation, [review pilot access](getting-started.md#Apply-for-a-license).
+Run `state = AIMORA.solver_status()` in the Julia session where you saw the message. If `state.mode` is `:open_core`, inspect `state.source` before changing the installation.
+
+| Source | Meaning | Next step |
+| --- | --- | --- |
+| `:not_installed` | This session has no loaded solver. A licensed runtime may still be installed on the computer. | With an authorized installation, [launch your study from Julia](solver-reference.md#Launch-a-licensed-study-from-Julia). Otherwise [review pilot access](getting-started.md#Apply-for-a-license). |
+| `:access_denied` | The loaded solver failed its access check. Several errors can cause this status. | Run `AIMORA.require_solver()` in the same session and follow the specific diagnostic. |
+
+A study launched with `AIMORA.run_licensed("study.jl")` runs in a separate process. The original Julia session can stay in public mode after a successful study.
 
 ### A study is unavailable
 
