@@ -8,6 +8,8 @@ Choose the result you want. All three exercises are free and require no account.
 | [Plot a capacitor response](generated/rlc-step.md) | Julia 1.10 or later | Analytical waveform with adjustable resistance |
 | [Convert transformer test data](#Calculate-transformer-parameters) | Julia and the public AIMORA package | New winding matrices calculated from your inputs |
 
+For production simulations, [ask about pilot access](#Apply-for-a-license). Sign-in and approval are required.
+
 ## Run the circuit example
 
 Install [Julia 1.10 or later](https://julialang.org/downloads/). [Download the Julia script](generated/rlc-step.jl) into a writable folder. Start Julia there or save the file in the directory shown by `pwd()`. Run this command at the Julia prompt. No packages are needed.
@@ -96,6 +98,7 @@ At the same rated current, higher load loss implies a larger resistive component
 
 | Input | Why AIMORA rejects it | How to correct it |
 | --- | --- | --- |
+| Set `magnetizing_percent` to `0.0` and rerun the model | The two-winding admittance becomes singular. | Use the measured positive magnetizing current in percent. Restore `0.8` for the supplied example. |
 | `winding_model(-1.0)` | Load loss cannot be negative. | Check the measurement sign and enter the loss in kW. |
 | `winding_model(12000.0)` | On a 100 MVA base this loss implies 12% resistance, greater than the specified 10.5% impedance magnitude. | Verify kW versus W, the MVA base and the measured impedance. |
 
@@ -111,7 +114,7 @@ A fresh public installation reports no active production solver. You can still [
 
 ## Apply for a license
 
-Running production network studies requires an approved license. The Windows runtime is in pilot testing. There is no public installer.
+The desktop runtime is in private testing. There is no public installer. Sign in to AIMORA Center to request access. An account alone does not activate the solver.
 
 - [Apply for noncommercial research access](https://aimora-access.ahmelkholy.workers.dev/research). Sign in, enter your university email, describe your research and its funding, and confirm noncommercial use.
 - [Contact AIMORA about industrial use](https://aimora-access.ahmelkholy.workers.dev/contact).

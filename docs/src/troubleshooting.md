@@ -1,6 +1,12 @@
 # Troubleshooting
 
-Find the first step that failed. Start with the script or input file, then check the package environment and the calculation settings.
+| What you see | Likely cause | What to do |
+| --- | --- | --- |
+| The browser displays Julia code | It opened the script as text. | [Save the file with its .jl extension](#The-browser-shows-code-instead-of-downloading-a-file). |
+| Julia cannot find AIMORA | The project environment is missing or inactive. | [Open the installed project](#Julia-cannot-find-AIMORA). |
+| The transformer calculation rejects a measurement | The loss, units or excitation may be inconsistent. | [Check the test values](getting-started.md#Change-one-measurement). |
+| The plot still shows the original curve | The documentation image is a fixed example. | [Open the new SVG from your folder](#The-plot-has-not-changed). |
+| Solver status reports public mode | The calling session may be separate from the licensed study. | [Check which process is running](#A-network-calculation-reports-no-active-solver). |
 
 ## Worked examples
 
@@ -35,11 +41,11 @@ Pkg.instantiate()
 using AIMORA
 ```
 
-If the folder does not contain a project file, return to the [installation instructions](api.md). The standalone scripts in [Examples](example-catalog.md) run without installing AIMORA.
+If the folder does not contain a project file, return to the [installation instructions](api.md). The [analytical RLC script](generated/rlc-step.md) requires only Julia. The [transformer calculation](getting-started.md#Calculate-transformer-parameters) requires the AIMORA package.
 
 ### A network calculation reports no active solver
 
-Run `AIMORA.solver_status()` after loading the package. The mode `:open_core` means that no production solver is active in this session. Follow the activation instructions supplied with your distribution or [request access](https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md).
+Run `AIMORA.solver_status()` after loading the package. The mode `:open_core` applies to this session. A [licensed study launched from Julia](solver-reference.md#Launch-a-licensed-study-from-Julia) runs in a separate process. Check access inside that study with `AIMORA.require_solver()`. If the launcher stops before the script starts, check the device activation and account in Center. For a first installation, [review pilot access](getting-started.md#Apply-for-a-license).
 
 ### A study is unavailable
 

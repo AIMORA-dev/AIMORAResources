@@ -21,7 +21,7 @@ Loading a backend selects a calculation engine for the current process. The sele
 
 ### Activate a Windows device
 
-The production runtime is in pilot testing. It is distributed separately from the public workspace. Follow the [access guide](https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md) to apply and arrange delivery. Use the same account in Center and Studio.
+The desktop runtime is in private testing. There is no public installer. [Request access](getting-started.md#Apply-for-a-license) through AIMORA Center. The following Windows instructions apply only if you already have an authorized installation. Use the same account in Center and Studio.
 
 ### First study with browser activation
 

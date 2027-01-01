@@ -3,6 +3,15 @@ from pathlib import Path
 import os, re, subprocess, tempfile
 
 docs = Path(__file__).resolve().parent
+# Existing documentation checks verify local files but skip fragment targets.
+for page in ('getting-started', 'troubleshooting', 'solver-reference', 'example-catalog'):
+    source = (docs/'src'/f'{page}.md').read_text()
+    for target, fragment in re.findall(r'\]\((?:([\w-]+)\.md)?#([^)]+)\)', source):
+        route = target or page
+        built = docs/'build'/route/'index.html' if os.getenv('CI') == 'true' else docs/'build'/f'{route}.html'
+        if f'id="{fragment}"' not in built.read_text():
+            raise ValueError(f'{page}.md links to missing section {route}#{fragment}')
+
 snippets = re.findall(r'```julia\n(.*?)```', (docs/'src/getting-started.md').read_text(), re.S)
 assert len(snippets) == 5
 with tempfile.TemporaryDirectory() as temp:
