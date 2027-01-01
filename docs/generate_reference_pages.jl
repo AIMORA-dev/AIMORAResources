@@ -284,7 +284,6 @@ function _write_case_catalog(path::AbstractString, repository_root::AbstractStri
     isfile(catalog_path) || error("Case catalog not found at $(catalog_path)")
     parsed = TOML.parsefile(catalog_path)
     cases = collect(get(parsed, "case", Any[]))
-    filter!(case -> case["id"] != "emt_performance_execution_modes", cases)
     sort!(cases; by = case -> (string(get(case, "study", "")), string(get(case, "id", ""))))
     study_counts = Dict{String,Int}()
     for case in cases
@@ -294,7 +293,7 @@ function _write_case_catalog(path::AbstractString, repository_root::AbstractStri
     open(path, "w") do io
         println(io, "# Complete Case Catalog")
         println(io)
-        println(io, "This page is generated from the canonical `aimora-examples-v2` catalog. It documents registered AIMORA cases. The independent performance fixture is listed only in the [execution audit](../public-case-run.md) and is excluded here. This catalog describes case inputs without inventing numerical results. Case-specific reports and committed artifacts remain the authority for actual values.")
+        println(io, "This page is generated from the canonical `aimora-examples-v2` catalog. It retains every registry ID for audit. Use the [case library](case-library.md) to browse AIMORA examples. Case-specific reports and committed artifacts remain the authority for actual values.")
         println(io)
         println(io, "- Registered cases: **$(length(cases))**")
         println(io, "- Study groups: **$(length(study_counts))**")
@@ -331,6 +330,10 @@ function _write_case_catalog(path::AbstractString, repository_root::AbstractStri
             println(io)
             println(io, "## `$(id)`")
             println(io)
+            if id == "emt_performance_execution_modes"
+                println(io, "Registry audit only. This independent matrix check is excluded from AIMORA examples. See the [execution record](../public-case-run.md).")
+                continue
+            end
             println(io, description)
             println(io)
             println(io, "| Property | Value |")
