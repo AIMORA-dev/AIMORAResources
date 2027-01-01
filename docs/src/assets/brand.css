@@ -17,8 +17,11 @@
   .aimora-site .theme-choice{grid-column:3/5;grid-row:1;justify-self:end}
 }
 .aimora-site nav a[href$="/account"]{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.aimora-site nav img.aimora-avatar{display:block;width:32px;height:32px;margin:0;border:2px solid var(--mint);border-radius:50%;object-fit:cover;box-sizing:border-box}
+.aimora-site nav .aimora-avatar{display:block;width:32px;height:32px;margin:0;border:2px solid var(--mint);border-radius:50%;object-fit:cover;box-sizing:border-box}
 @media(max-width:720px){
   .aimora-site nav a[href$="/account"]:has(.aimora-avatar){font-size:0;gap:0}
-  .aimora-site nav img.aimora-avatar{width:26px;height:26px}
+  .aimora-site nav .aimora-avatar{width:26px;height:26px}
 }
+
+.aimora-site nav .aimora-avatar{overflow:hidden;flex:none;background:radial-gradient(circle at 50% 35%,#85f0da 18%,transparent 19%),radial-gradient(circle at 50% 95%,#85f0da 32%,#184d5d 33%)}
+.aimora-site nav .aimora-avatar img{display:block;width:100%;height:100%;margin:0;object-fit:cover}

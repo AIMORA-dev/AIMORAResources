@@ -64,7 +64,7 @@
   let generation = 0, expires, objectURL, refreshTimer;
   function clearPhoto(link) {
     clearTimeout(expires);
-    link.querySelector("img")?.remove();
+    link.querySelector(".aimora-avatar")?.remove();
     if (objectURL) URL.revokeObjectURL(objectURL);
     objectURL = undefined;
   }
@@ -90,11 +90,15 @@
       }
       const issued = response.headers.get("X-Photo-Key");
       if (issued) try { sessionStorage.setItem(storage, issued); } catch {}
+      const avatar = document.createElement("span");
+      avatar.className = "aimora-avatar";
+      avatar.setAttribute("aria-hidden", "true");
+      link.prepend(avatar);
       const image = new Image(32, 32);
       image.alt = "";
       image.referrerPolicy = "no-referrer";
-      image.className = "aimora-avatar";
-      image.onload = () => { if (run === generation) link.prepend(image); };
+      image.onerror = () => image.remove();
+      image.onload = () => { if (run === generation) avatar.append(image); };
       expires = setTimeout(() => {
         if (run === generation) { generation++; clearPhoto(link); }
       }, Math.min(ttl, 1200000));
