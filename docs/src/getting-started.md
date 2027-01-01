@@ -79,7 +79,7 @@ display(base.admittance_matrix_s)
 
 ### Recover the series impedance
 
-The quantity of interest is the **effective series resistance of both windings referred to the 132 kV side** at the test conditions. The first diagonal entry of the impedance matrix also depends on the magnetizing branch. It cannot be read as this series resistance.
+Rows and columns follow winding order, high side first. Impedance is in ohms and admittance is in siemens. The quantity of interest is the **effective series resistance of both windings referred to the 132 kV side** at the test conditions. The first diagonal entry of the impedance matrix also depends on the magnetizing branch. It cannot be read as this series resistance.
 
 In [this two-winding model](https://github.com/AIMORA-dev/AIMORA.jl/blob/8333f86/src/models/transformer_parameters.jl#L462-L484), the magnetizing term appears only on the diagonal of the admittance matrix. Divide the high-to-low voltage ratio by the off-diagonal entry `Y[1, 2]` in siemens to obtain the series impedance in ohms. The positive sign follows AIMORA’s convention for this conversion, `Y * Z = -I`. With the opposite admittance convention the formula needs a minus sign.
 
@@ -103,7 +103,7 @@ println((original_magnitude_ohm=abs(z1), changed_magnitude_ohm=abs(z2)))
 
 ### Check the answer by hand
 
-The high-side impedance base is 132² / 100 = 174.24 Ω. Multiply this by the per-unit loss at rated current to obtain the resistive component. Convert kW to MW before dividing by MVA.
+The high-side impedance base is 132² / 100 = 174.24 Ω. Multiply this by the per-unit loss at rated current to obtain the resistive component. Convert kW to MW before dividing by MVA. For a different test, substitute your high-side voltage, test rating, impedance percentage and total loss.
 
 | Quantity | Hand calculation | Expected value |
 | --- | --- | ---: |

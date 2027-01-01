@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | The browser displays Julia code | It opened the script as text. | [Save the file with its .jl extension](#The-browser-shows-code-instead-of-downloading-a-file). |
 | Julia cannot find AIMORA | The project environment is missing or inactive. | [Open the installed project](#Julia-cannot-find-AIMORA). |
-| The transformer calculation rejects a measurement | The loss, units or excitation may be inconsistent. | [Check the test values](getting-started.md#Change-one-measurement). |
+| The transformer calculation rejects a measurement | The loss, units or excitation may be inconsistent. | [Check the test values](getting-started.md#Correct-invalid-inputs). |
 | The plot still shows the original curve | The documentation image is a fixed example. | [Open the new SVG from your folder](#The-plot-has-not-changed). |
 | `solver_status()` shows `:open_core` | This is normal in a public session. Check the source field for the reason. | [Check which process is running](#A-network-calculation-reports-no-active-solver). |
 
