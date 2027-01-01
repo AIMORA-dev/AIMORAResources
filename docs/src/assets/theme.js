@@ -73,7 +73,7 @@
     if (!link || document.hidden) return;
     const run = ++generation;
     let key = "";
-    try { key = sessionStorage.getItem(storage) || ""; } catch {}
+    try { key = sessionStorage.getItem(storage) || localStorage.getItem(storage) || ""; } catch {}
     const body = ticket || key;
     ticket = undefined;
     try {
@@ -85,11 +85,20 @@
       clearPhoto(link);
       const ttl = Number(response.headers.get("X-Photo-Expires")) * 1000 - Date.now();
       if (response.status !== 200 || !(ttl > 0)) {
-        try { sessionStorage.removeItem(storage); } catch {}
+        if (response.status === 204) try {
+          sessionStorage.removeItem(storage);
+          if (localStorage.getItem(storage) === key) localStorage.removeItem(storage);
+        } catch {}
         return;
       }
       const issued = response.headers.get("X-Photo-Key");
-      if (issued) try { sessionStorage.setItem(storage, issued); } catch {}
+      // This key can display only an avatar. Center checks the session on every use.
+      if (issued) try {
+        sessionStorage.removeItem(storage);
+        localStorage.removeItem(storage);
+        const store = ttl > 1200000 ? localStorage : sessionStorage;
+        store.setItem(storage, issued);
+      } catch {}
       const avatar = document.createElement("span");
       avatar.className = "aimora-avatar";
       avatar.setAttribute("aria-hidden", "true");
@@ -100,7 +109,10 @@
       image.onerror = () => image.remove();
       image.onload = () => { if (run === generation) avatar.append(image); };
       expires = setTimeout(() => {
-        if (run === generation) { generation++; clearPhoto(link); }
+        if (run !== generation) return;
+        generation++;
+        clearPhoto(link);
+        if (ttl > 1200000) schedule();
       }, Math.min(ttl, 1200000));
       const type = response.headers.get("Content-Type") || "";
       if (type.startsWith("application/json")) {
