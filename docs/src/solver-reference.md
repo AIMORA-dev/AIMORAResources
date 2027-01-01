@@ -31,6 +31,20 @@ The production runtime is in pilot testing. It is distributed separately from th
 
 The assistant verifies the signed license before replacing any installed file. A script started through OpenWorkspace continues after successful activation. Studio and scripts reuse the same activation in your Windows profile.
 
+### Launch a licensed study from Julia
+
+You can import the public package, inspect the study catalog and prepare inputs before activating a license. Install the authorized Windows runtime separately and open a new Julia session so that it can find the installation.
+
+```julia
+using AIMORA
+AIMORA.activate_license!()
+AIMORA.run_licensed("study.jl")
+```
+
+The first call opens Center. To use a signed file instead, replace the activation call with `AIMORA.activate_license!(file="aimora.lic")`. Subsequent studies need only the launch call while the license remains valid. Keep activation outside the study script.
+
+The launcher starts a separate process with the verified runtime. The script runs only after access checks pass. The original Julia session stays in public mode. A call to `AIMORA.solver_status()` in that session reports its own backend. Check the runtime from inside the study with `AIMORA.require_solver()`. A missing or invalid license stops the study before its first instruction.
+
 ### Renew or change computers
 
 Accept the renewal in Center and choose **License → Install renewal** in Studio or run `aimora-open renew`. A remembered sign-in does not extend the license. Batch jobs need prior activation.
