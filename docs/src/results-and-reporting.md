@@ -16,7 +16,7 @@ In the [capacitor bank case](https://github.com/AIMORA-dev/AIMORAResources/tree/
 | B | 7.05 ms | 1.85059 pu |
 | C | 2.90 ms | 2.51504 pu |
 
-The threshold marks visible voltage separation. To determine current interruption, inspect pole current and breaker state. The largest phase A value falls on the last sample, so a longer record is needed to establish a later maximum. [Source data and calculation](https://github.com/AIMORA-dev/.github/blob/main/examples/network.md)
+The threshold marks visible voltage separation. To determine current interruption, inspect pole current and breaker state. The largest magnitude on pole A occurs at the last sample (50 ms). The crests at 16.65 and 33.35 ms also round to 1.881 pu. The record ends at 50 ms. [Source data and calculation](https://github.com/AIMORA-dev/.github/blob/main/examples/network.md)
 
 ## Result identity
 

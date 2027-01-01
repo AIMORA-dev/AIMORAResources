@@ -4,7 +4,7 @@
 
 The six studies below use recorded data. Open a study to see the inputs, the waveform and the calculation behind the answer.
 
-- [![Three breaker pole voltages](generated/breaker-voltage.svg)](generated/breaker-voltage.md) [Capacitor bank switching](generated/breaker-voltage.md) Which breaker pole sees the highest voltage? Pole C reaches 2.515 pu, and a one-cycle recording would miss it. **Recorded result**
+- [![Three breaker pole voltages](generated/breaker-voltage.svg)](generated/breaker-voltage.md) [Capacitor bank switching](generated/breaker-voltage.md) Which breaker pole sees the highest voltage? Pole C reaches 2.515 pu within the first cycle. Inspect the bus and bank voltages to see why. **Recorded result**
 
 - [![Far-end voltage for three closings](generated/line-reclosing.svg)](generated/line-reclosing.md) [Reclosing a charged line](generated/line-reclosing.md) Why can reclosing triple the voltage? Trapped charge gives 3 pu. A closing resistor cuts it to 1 pu. **Recorded result**
 
