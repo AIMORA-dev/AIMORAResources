@@ -4,6 +4,8 @@ Use [Calculation availability](generated/availability.md) to find which examples
 
 ## Select a calculation path
 
+Use this table to locate the engineering inputs. Before choosing a method, check its exact identifier in the [study catalog](generated/study-catalog.md). Entries marked `planned` cannot run in that revision, even with an active license.
+
 | Study | Public material | Calculation requirements |
 | --- | --- | --- |
 | Electromagnetic transients | [Input cards](deck-card-reference.md) and [recorded cases](example-catalog.md) | Network execution requires the EMT capability and compatible equipment models. |
@@ -12,8 +14,6 @@ Use [Calculation availability](generated/availability.md) to find which examples
 | Power flow | [Balanced](balanced-power-flow.md) and [DC](dc-power-flow.md) formulations | Check the study identifier and available network solution method. |
 | Short circuit | [AC](short-circuit-iec.md) and [DC](short-circuit-dc.md) inputs | Check the fault type and source representation for the selected method. |
 | Protection | [Coordination](protection-coordination.md) and [EMT logic](emt-protection-breaker.md) | Static coordination and time-domain relay operation use different inputs. |
-
-Topic pages describe the methods and data. A study marked planned in the index has no production execution path for that revision.
 
 ## How to read the study index
 

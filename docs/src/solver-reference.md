@@ -17,7 +17,17 @@ using AIMORA
 AIMORA.solver_status()
 ```
 
-An authorized backend distribution provides its own explicit activation call. Activation is process-local; it does not modify project data or install hidden global licence state, and the public packages never download or activate a licensed backend automatically.
+Loading a backend selects a calculation engine for the current process. The selection leaves project data unchanged. A backend can be present even when your license has expired.
+
+### Activate a Windows device
+
+The production runtime is in pilot testing. It is distributed separately from the public workspace. Follow the [access guide](https://github.com/AIMORA-dev/.github/blob/main/ACCESS.md) to apply and arrange delivery. Use the same account in Center and Studio.
+
+1. Open the activation assistant in the authorized Windows installation. Enter the device code in Center and review your approved agreement.
+2. Accept the agreement and download the license. The assistant checks its signature, device and dates before installing it under `LocalAppData/AIMORA`.
+3. Start your study. If activation fails, check your account, device and system clock. A free Studio account alone does not grant production access.
+
+A new interactive OpenWorkspace study can start the assistant when activation is missing. Automated jobs require prior activation. For an approved extension, download the new file and run `aimora-open renew`.
 
 ## Calculation capabilities
 
