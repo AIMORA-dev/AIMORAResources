@@ -43,11 +43,11 @@ using AIMORA
 
 [Download the transformer script](transformer-parameters.jl) and save it in the directory shown by `pwd()`. Run `include("transformer-parameters.jl")` at the same Julia prompt. To explore this example, change only the second loss. To model a different transformer, replace all test values at the top of the script, including both ratings. Use loss values measured at the same rated current and on the stated test base.
 
-Alternatively, enter the next two blocks in order. The first calculates the original matrices. The second shows how the first diagonal resistance changes.
+Alternatively, enter the next two blocks in order. The first calculates the original matrices. The second shows how the effective series resistance changes.
 
 ### Enter the test data
 
-The two windings are rated 132 and 33 kV. The measured impedance is 10.5% and the magnetizing current is 0.8%. Both use a 100 MVA rating. The load loss is 420 kW.
+Assume a balanced three-phase test. Use line-to-line ratings of 132 and 33 kV and total three-phase power and loss. The measured impedance is 10.5% and the magnetizing current is 0.8%. Both use a 100 MVA rating. The total load loss is 420 kW at rated current. Use the same reference temperature for both loss values.
 
 ```julia
 winding_kv = [132.0, 33.0]  # high side, low side
@@ -62,10 +62,10 @@ using AIMORA
 using AIMORA.TransformerParameters
 println((julia_version=VERSION, aimora_version=pkgversion(AIMORA)))
 
-function winding_model(loss_kw)
+function winding_model(loss_kw; rating_mva=test_rating_mva)
     test = TransformerShortCircuitCase(
         1, winding_kv, [Float64(loss_kw)], [impedance_percent],
-        [test_rating_mva], magnetizing_percent, magnetizing_rating_mva,
+        [rating_mva], magnetizing_percent, magnetizing_rating_mva,
         [(:H1, :H0), (:X1, :X0)])
     model = transformer_short_circuit_parameters(test)
     model.physical_checks_passed || error("Check the transformer test data")
@@ -77,24 +77,45 @@ display(base.impedance_matrix_ohm)
 display(base.admittance_matrix_s)
 ```
 
-### Read the matrices
+### Recover the series impedance
 
-Rows and columns follow winding order, high voltage first. Diagonal elements describe each winding and off-diagonal elements describe coupling. Impedance is in ohms and admittance is in siemens. The real part of the first diagonal impedance should be about **0.182875 Ω** for this [stored test case](https://github.com/AIMORA-dev/AIMORAResources/blob/854f306/AIMORACases/examples/transformer_parameters/two_winding_short_circuit/outputs/impedance_matrix_ohm.csv). It is one matrix entry, distinct from the total short-circuit resistance referred to the high side.
+The quantity of interest is the **effective series resistance of both windings referred to the 132 kV side** at the test conditions. The first diagonal entry of the impedance matrix also depends on the magnetizing branch. It cannot be read as this series resistance.
 
-The [conversion routine](https://github.com/AIMORA-dev/AIMORA.jl/blob/8333f86/src/models/transformer_parameters.jl#L577-L587) stores impedance as the negative inverse of the returned admittance. When checking these particular matrices, multiply admittance by impedance and expect the negative identity matrix.
+In [this two-winding model](https://github.com/AIMORA-dev/AIMORA.jl/blob/8333f86/src/models/transformer_parameters.jl#L462-L484), the magnetizing term appears only on the diagonal of the admittance matrix. Divide the high-to-low voltage ratio by the off-diagonal entry `Y[1, 2]` in siemens to obtain the series impedance in ohms. The positive sign follows AIMORA’s convention for this conversion, `Y * Z = -I`. With the opposite admittance convention the formula needs a minus sign.
 
 ### Change one measurement
 
-Keep the impedance magnitude fixed. Change the loss to 500 kW and inspect the change in the real part of the first diagonal element.
+Keep the impedance magnitude fixed and increase the loss to 500 kW.
 
 ```julia
+function high_side_ohm(model)
+    high, low = model.input.winding_voltages_kv
+    return (high / low) / model.admittance_matrix_s[1, 2]
+end
+
 changed = winding_model(changed_loss_kw)
-r1 = real(base.impedance_matrix_ohm[1, 1])
-r2 = real(changed.impedance_matrix_ohm[1, 1])
-println((original_ohm=r1, changed_ohm=r2, difference_ohm=r2-r1))
+z1 = high_side_ohm(base)
+z2 = high_side_ohm(changed)
+println((original_ohm=real(z1), changed_ohm=real(z2),
+         difference_ohm=real(z2)-real(z1)))
+println((original_magnitude_ohm=abs(z1), changed_magnitude_ohm=abs(z2)))
 ```
 
-At the same rated current, higher load loss implies a larger resistive component. To check how the function handles invalid data, try these calls separately with the original ratings and impedance.
+### Check the answer by hand
+
+The high-side impedance base is 132² / 100 = 174.24 Ω. Multiply this by the per-unit loss at rated current to obtain the resistive component. Convert kW to MW before dividing by MVA.
+
+| Quantity | Hand calculation | Expected value |
+| --- | --- | ---: |
+| Resistance at 420 kW | 174.24 × 0.420 / 100 | 0.731808 Ω |
+| Resistance at 500 kW | 174.24 × 0.500 / 100 | 0.871200 Ω |
+| Impedance magnitude in both cases | 174.24 × 10.5 / 100 | 18.2952 Ω |
+
+The resistance increases while the magnitude stays fixed, so the leakage reactance decreases. These are per-phase wye-equivalent values. They do not measure an individual winding’s DC resistance. This linear example omits vector-group phase shift. Agreement checks the conversion arithmetic only.
+
+### Correct invalid inputs
+
+To check how the function handles invalid data, try these calls separately with the original ratings and impedance.
 
 | Input | Why AIMORA rejects it | How to correct it |
 | --- | --- | --- |
