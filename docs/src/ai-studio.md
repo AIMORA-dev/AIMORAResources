@@ -41,17 +41,39 @@ Inspect the overview and dashed detail before choosing **Apply annotation**. Che
 
 ## Command reference
 
-From the installed skill directory, replace `REVIEW_FOLDER` with the exact path shown by Studio. Use **inspect** first. Then run only one proposal command for the chosen mode. On Windows use `py -3` in place of `python3`.
+Run these commands from the installed skill directory. Replace `REVIEW_FOLDER` with the exact path Studio displays. On Windows, use `py -3` in place of `python3`.
+
+### Inspect the selected target
 
 ```text
 python3 -I scripts/propose.py "REVIEW_FOLDER" inspect
-python3 -I scripts/propose.py "REVIEW_FOLDER" demand 45 18
-python3 -I scripts/propose.py "REVIEW_FOLDER" line 10 20 80 20
-python3 -I scripts/propose.py "REVIEW_FOLDER" rectangle 10 20 80 60
 ```
+
+Check the returned view, revision, visible corners and selected load against your request. Keep the returned `stamp` for this review only. In the following examples, replace `REVIEW_STAMP` with its exact value. Submit **one** proposal per review.
+
+### Change the demand of L35 in Base
+
+Continue only if inspection shows L35 in Base at 35 kW and 15 kvar. The following command requests 45 kW and 18 kvar. If Studio shows Peak, cancel and start a new review for Base. Never change the target to match an unintended selection.
+
+```text
+python3 -I scripts/propose.py "REVIEW_FOLDER" demand 45 18 --expect "REVIEW_STAMP" --load L35 --scenario Base
+```
+
+### Draw a line or rectangle
+
+Start a separate **Drawing annotation** review and inspect it first. Choose one command. Check that the endpoints are visible and the annotation leaves room for labels and conductors.
+
+```text
+python3 -I scripts/propose.py "REVIEW_FOLDER" line 10 20 80 20 --expect "REVIEW_STAMP"
+python3 -I scripts/propose.py "REVIEW_FOLDER" rectangle 10 20 80 60 --expect "REVIEW_STAMP"
+```
+
+If the stamp, selection or coordinates are rejected, stop and inspect a new review. Keep all checks enabled. If inspection returns no stamp, update the installed skill before continuing.
 
 | Argument | Meaning |
 |:--|:--|
+| `--expect` | Stamp for the exact inspected context. A changed context requires a new inspection. |
+| `--load` and `--scenario` | Requested load ID and operating point. For demand, supply both with the stamp. |
 | demand | Active kW followed by reactive kvar. Use decimal notation. Active demand must be nonnegative. |
 | line | Two distinct endpoints in the order x1, y1, x2, y2. |
 | rectangle | Two opposite corners with nonzero width and height. |
