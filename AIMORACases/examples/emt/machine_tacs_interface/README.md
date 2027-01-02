@@ -1,6 +1,6 @@
 # Machine–TACS Signal Interface
 
-> **Execution status** — The [public test](https://github.com/AIMORA-dev/.github/actions/runs/53043260804) stopped at a module import before this case produced results. Files in `outputs/` are archived records.
+> **Execution status** The [public check](https://github.com/AIMORA-dev/AIMORAResources/actions/runs/53220269915) confirms that the public package cannot run this case. Read the records in `outputs/`. Execution with a compatible runtime remains unverified.
 
 [Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
 

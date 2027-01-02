@@ -13,6 +13,12 @@ const audit = read(joinpath(@__DIR__, "src", "public-case-run.md"), String)
 const outcomes = Dict(m.captures[1] => m.captures[2] for m in eachmatch(
     r"(?m)^\| \[`([a-z0-9_]+)`\]\([^\n]+?\) \| (Completed|Needs review) \|", audit))
 @assert length(outcomes) == 14 "The pinned execution record must contain exactly 14 distinct cases"
+for m in eachmatch(r"(?m)^\| `(emt_[a-z0-9_]+)` \|", audit)
+    id = m.captures[1]
+    @assert outcomes[id] == "Needs review"
+    outcomes[id] = "Completed"
+end
+@assert count(==("Needs review"), values(outcomes)) == 2
 function execution(c)
     c["requires_solver"] && return "Licensed"
     result = get(outcomes, c["id"], "Untested")
@@ -101,7 +107,7 @@ function render(io)
 
     Start with **$(length(selected)) selected cases**. Each one answers a clear engineering question. Choose **Technical archive** to browse the other $(total-length(selected)) cases, which are records of individual models and software checks.
 
-    You can view every input and saved result here. Running a case may need a license: **$passed** cases completed in the [public run](../public-case-run.md), **$licensed** need a licensed solver and **$failed** have a [script that is unavailable](../public-case-run.md#Why-six-cases-stopped) in the public package.
+    You can view every input and saved result here. Running a case may need a license: **$passed** cases completed across the [public checks](../public-case-run.md), **$licensed** need a licensed solver and **$failed** have a [script that is unavailable](../public-case-run.md#Why-six-cases-stopped) in the public package.
 
     For 28 additional AIMORA input scripts outside the registry, whose execution was not covered by the public check, see the [phasor collection](https://github.com/AIMORA-dev/AIMORAResources/tree/main/AIMORACases/examples/phasor). For step-by-step lessons, open [Guided examples](../example-catalog.md). For study status, see [What you can run](availability.md).
 
@@ -160,7 +166,7 @@ function render(io)
 
     ## What the labels mean
 
-    “Public run passed” means a script produced files on the tested revision. “Script unavailable” means the public package lacks a module imported by the original script. See the [affected cases](../public-case-run.md#Why-six-cases-stopped). The recorded data can still be viewed. “Licensed” applies to running the case. Its published inputs and results remain viewable. See the [full case index](case-catalog.md) for identifiers and execution details.""")
+    “Public run passed” means a script produced files on the tested revision. “Script unavailable” means required runtime modules are absent in the public package. See the [affected cases](../public-case-run.md#Why-six-cases-stopped). The recorded data can still be viewed. “Licensed” applies to running the case. Its published inputs and results remain viewable. See the [full case index](case-catalog.md) for identifiers and execution details.""")
 end
 
 function availability(io)

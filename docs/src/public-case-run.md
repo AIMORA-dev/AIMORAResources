@@ -1,5 +1,20 @@
 # Public case execution record
 
+## Current results
+
+Eleven AIMORA examples have completed public runs across two checks. The [follow-up regression](https://github.com/AIMORA-dev/AIMORAResources/actions/runs/53220269915) ran four previously blocked scripts. The [current regression workflow](https://github.com/AIMORA-dev/AIMORAResources/blob/main/.github/workflows/public-inputs.yml) selects the [AIMORA.StudyTools package revision](https://github.com/AIMORA-dev/AIMORA.jl/tree/073d4e04f10925e49b6906a782bc0399a999839b) for subsequent checks. Each started in an empty output folder. The test matched headers and 926 rows across seven CSV files with a relative tolerance of `1e-9` and an absolute tolerance of `1e-12`. These checks establish repeatability against archived examples.
+
+| Updated example | Verified output |
+| --- | --- |
+| `emt_fault_equivalent_fitting` | Admittance matrix and fault equivalent fit |
+| `emt_nonlinear_characteristic_gallery` | Saturation, hysteresis and zinc oxide characteristics |
+| `emt_source_waveform_gallery` | Seven waveform channels over 801 samples |
+| `emt_tabulated_and_analytic_sources` | Tabulated and analytic source values over 81 samples |
+
+The line and machine scripts still require runtime modules. The follow-up verified that both stop without producing files when those modules are absent. Licensed execution is unverified. Their original public catalog flags alone do not establish availability.
+
+## Initial run
+
 This audit retains every tested script. Seven completed scripts use AIMORA. The eighth, `emt_performance_execution_modes`, solves a matrix independently and is excluded from the example library.
 
 [GitHub Actions run](https://github.com/AIMORA-dev/.github/actions/runs/53216118008) · Ubuntu x86-64 · Julia 1.10.14
@@ -33,7 +48,7 @@ The check covers execution only. The licensed network solver was absent.
 
 ## Why six cases stopped
 
-The catalog lists the six scripts below as public. Each stopped on line 8 because the public package did not load the first required module. The original scripts depend on modules loaded by the licensed runtime. Execution with that runtime remains unverified. If you see an undefined module error, use the saved data below. The error by itself does not indicate a problem with your account.
+In the initial run, all six scripts stopped on line 8 because the public package did not load a required module. The follow-up above covers the revised scripts. An import error alone does not establish a problem with your account.
 
 These CSV files were saved before this check. Each link opens the original record. The observations describe those files only.
 
@@ -46,7 +61,7 @@ These CSV files were saved before this check. Each link opens the original recor
 | [Source waveforms](https://github.com/AIMORA-dev/AIMORAResources/blob/854f306bde6d72d395dcb3f3df046da3f53cadfc/AIMORACases/examples/emt/source_waveform_gallery/outputs/source_waveforms.csv) | `Sources` | At 10 ms the ramp stays at 1 while the ramp with a falling slope reaches 0.9. |
 | [Source interpolation](https://github.com/AIMORA-dev/AIMORAResources/blob/854f306bde6d72d395dcb3f3df046da3f53cadfc/AIMORACases/examples/emt/tabulated_and_analytic_sources/outputs/source_program.csv) | `EMTStudy` | At 2.5 ms the interpolated table gives 0.4755 in slot 1 and the analytical ramp gives 0.5 in slot 2. |
 
-The line example also imports `Lines`, the machine example imports `Machines`, and the interpolation example imports `Sources`. Fixing the first import would leave these dependencies to check.
+The line case needs `EMTStudy` and `Lines`. The machine case needs `Companion` and `Machines`.
 
 ## What the waveforms represent
 

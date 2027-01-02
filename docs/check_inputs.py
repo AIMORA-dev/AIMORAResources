@@ -23,8 +23,8 @@ def verify(case, expected, out):
     result = subprocess.run(['julia', '--startup-file=no', '--project=engine',
                              folder/'run.jl', out], env=env, text=True, capture_output=True)
     if not expected:
-        assert result.returncode and 'Study unavailable in this installation' in result.stderr, result.stderr
-        assert 'UndefVarError' not in result.stderr and not list(out.iterdir())
+        assert result.returncode and 'Required study modules are not loaded' in result.stderr, result.stderr
+        assert 'AIMORA.run_licensed' in result.stderr and 'UndefVarError' not in result.stderr and not list(out.iterdir())
         print(case, 'unavailable as expected, no result produced')
         return
     assert result.returncode == 0, result.stderr
@@ -38,8 +38,8 @@ def verify(case, expected, out):
         for i, (row, old) in enumerate(zip(current[1:], prior[1:]), 2):
             assert len(row) == len(old) == len(prior[0])
             for j, (value, ref) in enumerate(zip(row, old)):
-                if ref.startswith('node_'):
-                    assert value == ref
+                if f.name == 'network_admittance.csv' and j == 0:
+                    assert ref.startswith('node_') and value == ref
                     continue
                 assert math.isfinite(float(value)) and math.isclose(
                     float(value), float(ref), rel_tol=1e-9, abs_tol=1e-12

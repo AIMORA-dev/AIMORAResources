@@ -13,16 +13,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           repository: AIMORA-dev/AIMORA.jl
-          ref: 5a26662870443c4bfe263c2d21f9e8fd1fd68a12
+          ref: 073d4e04f10925e49b6906a782bc0399a999839b
           path: engine
           persist-credentials: false
-      - uses: julia-actions/setup-julia@v2
+      - uses: julia-actions/setup-julia@v3
         with:
           version: '1.10'
       - run: julia --startup-file=no --project=engine -e 'using Pkg; Pkg.instantiate(); using AIMORA; @assert !AIMORA.solver_available()'
