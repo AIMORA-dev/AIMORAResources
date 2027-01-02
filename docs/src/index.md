@@ -4,6 +4,7 @@ Inspect a recorded switching event, calculate winding parameters or prepare a ne
 
 - [Get started](getting-started.md) Convert transformer test data with AIMORA or inspect a recorded switching event.
 - [Examples](example-catalog.md) Follow real engineering questions from the circuit to the answer.
+- [AI assistants](ai-assistants.md) Find an archived waveform or review a Studio drawing with AIMORA Skills.
 - [What you can run](generated/availability.md) See what is free, what needs a license and what is planned.
 
 ## What do you want to study?

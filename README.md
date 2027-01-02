@@ -7,6 +7,8 @@ AIMORA Resources brings together the engineering manual, network cases, equipmen
 
 ## Explore a study
 
+[Use an AI assistant](https://github.com/AIMORA-dev/AIMORASkills) to search the case library and inspect recorded samples.
+
 - [Capacitor bank switching](https://aimora-dev.github.io/switching/) — Select a breaker pole and replay 50 ms of archived voltages in your browser.
 - [Lightning on a 230 kV line](https://aimora-dev.github.io/AIMORAResources/generated/tower-surge/) — Calculate the voltage across a tower insulator from two recorded channels.
 - [Transformer parameters](https://aimora-dev.github.io/AIMORAResources/getting-started/#Calculate-transformer-parameters) — Use AIMORA to convert short-circuit test data into winding matrices.

@@ -24,6 +24,7 @@ const PAGES = [
     "Home" => "index.md",
     "Get started" => [
         "First steps" => "getting-started.md",
+        "AI assistants" => "ai-assistants.md",
         "What you can run" => "generated/availability.md",
         "Choose a study" => "professional-manual.md",
         "Prepare a study" => "prepare-study.md",
