@@ -5,7 +5,13 @@ using Printf
 include(normpath(joinpath(@__DIR__, "..", "..", "load_aimora.jl")))
 include(normpath(joinpath(@__DIR__, "..", "..", "support", "ExampleSupport.jl")))
 
-using AIMORA.EMTStudy
+import AIMORA
+if !isdefined(AIMORA, :StudyTools)
+    error("This example needs a public AIMORA package with StudyTools. Update AIMORA or inspect outputs/.")
+end
+using AIMORA.StudyTools: FaultSequenceBranch,
+    fault_sequence_admittance_matrix,
+    fit_fault_generator_equivalent
 using .ExampleSupport
 
 function main()

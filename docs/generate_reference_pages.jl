@@ -280,6 +280,9 @@ function _write_case_catalog(path::AbstractString, repository_root::AbstractStri
     audit = read(joinpath(@__DIR__, "src", "public-case-run.md"), String)
     stopped = Set(m.captures[1] for m in eachmatch(
         r"(?m)^\| \[`([a-z0-9_]+)`\]\([^\n]+?\) \| Needs review \|", audit))
+    for m in eachmatch(r"(?m)^\| `(emt_[a-z0-9_]+)` \|", audit)
+        delete!(stopped, m.captures[1])
+    end
     catalog_path = joinpath(repository_root, "AIMORACases", "examples", "catalog.toml")
     isfile(catalog_path) || error("Case catalog not found at $(catalog_path)")
     parsed = TOML.parsefile(catalog_path)

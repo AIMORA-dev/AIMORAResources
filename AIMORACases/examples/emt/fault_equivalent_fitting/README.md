@@ -1,6 +1,6 @@
 # Fault Generator-Equivalent Fitting
 
-> **Execution status** — The [public test](https://github.com/AIMORA-dev/.github/actions/runs/53043260804) stopped at a module import before this case produced results. Files in `outputs/` are archived records.
+> **Execution status** Use a public AIMORA checkout with `AIMORA.StudyTools`. The [public regression](https://github.com/AIMORA-dev/AIMORAResources/actions/runs/53220269915) reproduced the archived CSV values.
 
 [Case gallery](../../../../GALLERY.md) · [Study guide](../../../../docs/src/study-reference.md) · [Catalog](../../catalog.toml)
 

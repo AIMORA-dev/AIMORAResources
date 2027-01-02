@@ -1,0 +1,29 @@
+name: Public input examples
+on:
+  pull_request:
+    paths:
+      - 'AIMORACases/examples/**'
+      - '.github/workflows/public-inputs.yml'
+      - 'docs/check_inputs.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: AIMORA-dev/AIMORA.jl
+          ref: 073d4e04f10925e49b6906a782bc0399a999839b
+          path: engine
+          persist-credentials: false
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: '1.10'
+      - run: julia --startup-file=no --project=engine -e 'using Pkg; Pkg.instantiate(); using AIMORA; @assert !AIMORA.solver_available()'
+      - run: python3 docs/check_inputs.py

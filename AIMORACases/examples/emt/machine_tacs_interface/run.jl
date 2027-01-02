@@ -5,6 +5,14 @@ using Printf
 include(normpath(joinpath(@__DIR__, "..", "..", "load_aimora.jl")))
 include(normpath(joinpath(@__DIR__, "..", "..", "support", "ExampleSupport.jl")))
 
+import AIMORA
+if !all(m -> isdefined(AIMORA, m), (:Companion, :Machines))
+    error("Required study modules are not loaded. This case needs AIMORA.Companion and AIMORA.Machines. " *
+          "For a compatible licensed installation, use AIMORA.run_licensed(script). " *
+          "Otherwise inspect the saved data in outputs/. No calculation ran.")
+end
+AIMORA.require_solver()
+
 using AIMORA.Companion
 using AIMORA.Machines
 using .ExampleSupport

@@ -5,7 +5,12 @@ using Printf
 include(normpath(joinpath(@__DIR__, "..", "..", "load_aimora.jl")))
 include(normpath(joinpath(@__DIR__, "..", "..", "support", "ExampleSupport.jl")))
 
-using AIMORA.Sources
+import AIMORA
+if !isdefined(AIMORA, :StudyTools)
+    error("This example needs a public AIMORA package with StudyTools. Update AIMORA or inspect outputs/.")
+end
+using AIMORA.StudyTools: sinusoidal_value,
+    analytic_source_value
 using .ExampleSupport
 
 function main()
@@ -28,9 +33,9 @@ function main()
         for t in time_s
     ]
     harmonic = [
-        sin(2.0 * pi * 60.0 * t) +
-        0.20 * sin(3.0 * 2.0 * pi * 60.0 * t) +
-        0.10 * sin(5.0 * 2.0 * pi * 60.0 * t)
+        sinusoidal_value(t, 1.0, 60.0) +
+        0.20 * sinusoidal_value(t, 1.0, 180.0) +
+        0.10 * sinusoidal_value(t, 1.0, 300.0)
         for t in time_s
     ]
     series = [

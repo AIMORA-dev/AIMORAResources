@@ -19,7 +19,7 @@ To run the series RLC network with a configured production EMT solver, work in a
 make -C examples/emt/rlc_energization run
 ```
 
-The [public execution record](https://aimora-dev.github.io/AIMORAResources/public-case-run/) identifies scripts with known import failures.
+The [public execution record](https://aimora-dev.github.io/AIMORAResources/public-case-run/) lists verified calculations and the two cases that still require compatible runtime modules.
 
 ## Find the source
 

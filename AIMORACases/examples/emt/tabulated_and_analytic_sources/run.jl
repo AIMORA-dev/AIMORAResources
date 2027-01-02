@@ -5,8 +5,16 @@ using Printf
 include(normpath(joinpath(@__DIR__, "..", "..", "load_aimora.jl")))
 include(normpath(joinpath(@__DIR__, "..", "..", "support", "ExampleSupport.jl")))
 
-using AIMORA.EMTStudy
-using AIMORA.Sources
+import AIMORA
+if !isdefined(AIMORA, :StudyTools)
+    error("This example needs a public AIMORA package with StudyTools. Update AIMORA or inspect outputs/.")
+end
+using AIMORA.StudyTools: TabulatedSourceSignalProvider,
+    AnalyticSourceSignal,
+    SourceSignalProgram,
+    AnalyticSourceSlot,
+    source_signal_values,
+    source_signal_analytic_values
 using .ExampleSupport
 
 const INPUT_PATH = joinpath(@__DIR__, "source_signals.csv")
