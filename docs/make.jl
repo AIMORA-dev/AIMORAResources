@@ -25,6 +25,7 @@ const PAGES = [
     "Get started" => [
         "First steps" => "getting-started.md",
         "AI assistants" => "ai-assistants.md",
+        "Review a Studio proposal" => "ai-studio.md",
         "What you can run" => "generated/availability.md",
         "Choose a study" => "professional-manual.md",
         "Prepare a study" => "prepare-study.md",
