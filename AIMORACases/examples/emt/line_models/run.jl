@@ -5,6 +5,13 @@ using Printf
 include(normpath(joinpath(@__DIR__, "..", "..", "load_aimora.jl")))
 include(normpath(joinpath(@__DIR__, "..", "..", "support", "ExampleSupport.jl")))
 
+import AIMORA
+if !all(m -> isdefined(AIMORA, m), (:EMTStudy, :Lines))
+    error("Study unavailable in this installation. This case needs AIMORA.EMTStudy and AIMORA.Lines. " *
+          "Inspect the saved data in outputs/ or contact AIMORA Center about compatible installations. No calculation ran.")
+end
+AIMORA.require_solver()
+
 using AIMORA.EMTStudy
 using AIMORA.Lines
 using .ExampleSupport

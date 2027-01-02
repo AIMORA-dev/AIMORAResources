@@ -5,7 +5,13 @@ using Printf
 include(normpath(joinpath(@__DIR__, "..", "..", "load_aimora.jl")))
 include(normpath(joinpath(@__DIR__, "..", "..", "support", "ExampleSupport.jl")))
 
-using AIMORA.Nonlinear
+import AIMORA
+if !isdefined(AIMORA, :StudyTools)
+    error("This example needs a public AIMORA package with StudyTools. Update AIMORA or inspect outputs/.")
+end
+using AIMORA.StudyTools: saturation_from_incremental_inductance,
+    normalized_hysteresis_loop,
+    zinc_oxide_piecewise_fit
 using .ExampleSupport
 
 function main()
