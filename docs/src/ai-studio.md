@@ -70,6 +70,10 @@ A successful submission confirms delivery to the review folder. Only Studio can 
 | View or revision changed | Reopen the review and check the new values. Discard the previous proposal. |
 | No nominal calculation | Check Service availability and the selected load. Stop if the calculation cannot be verified. |
 
+### If the temporary folders differ
+
+Check the parent directory of the review path Studio displays. Start your local assistant from a terminal configured to use that same trusted temporary root for this session. On macOS or Linux, set `TMPDIR`. On Windows, set both `TEMP` and `TMP`. Use the parent directory, never the temporary review folder itself. Start a new review. If your assistant is isolated by a sandbox, use the saved-project workflow and retain the sandbox restrictions.
+
 ## Data handling
 
 The review folder contains a one-time identifier and the selected context. It excludes the full project, sign-in credentials and activation files. Studio removes the folder on receipt or normal exit from the review. Store no other files there. Check your assistant provider's data policy before sharing engineering values.

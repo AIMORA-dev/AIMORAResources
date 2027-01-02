@@ -8,6 +8,8 @@ Use [AIMORA Skills](https://github.com/AIMORA-dev/AIMORASkills) to search cases,
 
 Use Git and Python 3.9 or later. Open a terminal in the working folder where you use your assistant. Choose a directory **outside** any AIMORA project package. For example, keep your feeder in a subdirectory and install skills in the parent workspace.
 
+The skills use the [PolyForm Noncommercial 1.0.0 license](https://github.com/AIMORA-dev/AIMORASkills/blob/main/LICENSE). For commercial use, [contact AIMORA Center](https://aimora-access.ahmelkholy.workers.dev/contact).
+
 Clone the public repository once. Review the instructions and scripts before installation.
 
 ```text
